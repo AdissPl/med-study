@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Mikrobiologia · Pracownia egzaminacyjna</title>
+<style>:root{color-scheme:dark;--bg:#101817;--panel:#182220;--lift:#202c28;--side:#121c1a;--ink:#edf2e9;--muted:#a6b5ab;--line:#37453e;--accent:#cbec9b;--accent2:#aacd7f;--on:#162419;--good:#b5edb4;--bad:#ffb5a3;--gold:#eacd8a;--shadow:#0004;--hero:#152a22;--radius:20px}
+:root[data-theme=light]{color-scheme:light;--bg:#f1f4ed;--panel:#fbfcf8;--lift:#e9efe5;--side:#e9eee5;--ink:#182820;--muted:#485e51;--line:#c5d0c1;--accent:#376231;--accent2:#487441;--on:#fff;--good:#285d29;--bad:#a93824;--gold:#745616;--shadow:#28412516;--hero:#e2eddb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.57 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+button, a, input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,5.4vw,3.25rem);letter-spacing:-.055em}
+h2{font-size:clamp(1.35rem,3.4vw,1.75rem);letter-spacing:-.035em}
+h3{font-size:1.07rem;letter-spacing:-.018em}
+p+p{margin-top:.7rem}
+small,.muted{color:var(--muted)}
+.skip{position:fixed;left:1rem;top:-5rem;background:var(--panel);padding:.75rem;z-index:100}
+.skip:focus{top:1rem}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100dvh}
+.sidebar{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;background:var(--side);border-right:1px solid var(--line);padding:30px 17px 20px;z-index:5;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px;margin:0 0 38px;white-space:nowrap}
+.brand strong{font-size:1.05rem;display:block;letter-spacing:-.025em}
+.brand small{font-size:.72rem;display:block}
+.emblem{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--accent);border-radius:50%;position:relative}
+.emblem i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.emblem i:nth-child(1){left:8px;top:8px;width:7px;height:7px}
+.emblem i:nth-child(2){left:20px;top:15px}
+.emblem i:nth-child(3){left:12px;top:23px;width:5px;height:5px}
+nav{display:grid;gap:5px}
+.nav-btn{border:0;background:transparent;color:var(--muted);text-align:left;min-height:47px;padding:8px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:625;white-space:nowrap}
+.nav-btn:hover,.nav-btn[aria-current=page]{background:var(--lift);color:var(--ink)}
+.nav-btn[aria-current=page]{box-shadow:inset 3px 0 var(--accent)}
+.ico{width:23px;display:inline-grid;place-items:center;color:var(--accent);font-size:18px}
+.sidebar-foot{margin-top:auto;padding-top:24px;display:grid;gap:12px;color:var(--muted);font-size:.78rem}
+.sidebar-foot .btn{justify-self:start}
+.sidebar-foot span{padding:0 10px}
+.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 3.5%;color:var(--muted);font-size:.85rem;gap:8px}
+.top-actions{display:flex;gap:5px}
+.workspace{min-width:0}
+main{max-width:1260px;margin:auto;padding:28px 4% 60px;min-width:0}
+.page{display:grid;gap:20px}
+.page-title{display:grid;gap:10px;margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;min-height:43px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:675;text-decoration:none;text-align:center;line-height:1.25;transition:background .16s,border-color .16s}
+.btn:hover:not(:disabled){background:var(--lift);border-color:var(--accent2)}
+.btn.primary{background:var(--accent);color:var(--on);border-color:transparent}
+.btn.primary:hover:not(:disabled){background:var(--accent2)}
+.btn.subtle{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.subtle:hover:not(:disabled){background:var(--lift);color:var(--ink)}
+.btn.danger{color:var(--bad)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.actions.between{justify-content:space-between}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:282px;padding:clamp(22px,4vw,46px);border-radius:26px;border:1px solid var(--line);background:radial-gradient(ellipse at 98% 0%,var(--lift),transparent 70%),var(--hero);display:flex;align-items:center}
+.hero-content{max-width:630px;display:grid;gap:18px;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);text-transform:uppercase;font-size:.7rem;letter-spacing:.16em;font-weight:740}
+.hero p{color:var(--muted);max-width:49ch}
+.petri{position:absolute;right:3%;top:50%;width:clamp(128px,24vw,302px);aspect-ratio:1;transform:translateY(-50%) rotate(-17deg);border-radius:50%;border:1px solid var(--accent2);opacity:.54;background:radial-gradient(circle at 40% 47%,transparent 59%,#90bf7544 60% 62%,transparent 64%),radial-gradient(circle at 65% 43%,#95b96b33,transparent 63%);box-shadow:0 0 0 8px #93ba6c1a,inset 0 0 45px #8cc37448}
+.petri:before,.petri:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed #9db97f64}
+.petri:after{inset:-9%;border-style:solid;opacity:.65}
+.petri i{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;border-radius:50%;background:var(--accent);opacity:var(--o,.8);box-shadow:0 0 9px #b6ee7e55}
+.metrics,.grid2,.grid3{display:grid;gap:13px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,24px);min-width:0;box-shadow:0 3px 16px var(--shadow)}
+.stack{display:grid;gap:13px;align-content:start}
+.metric strong{display:block;font-size:clamp(1.65rem,4.2vw,2.65rem);font-weight:630;letter-spacing:-.065em;line-height:1.1;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.metric:nth-child(4) strong{color:var(--accent)}
+.metric small{font-size:.83rem}
+.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.progress{height:7px;background:var(--lift);border-radius:100px;overflow:hidden;border:1px solid var(--line)}
+.progress span{display:block;height:100%;background:var(--accent);border-radius:100px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.divider{border-top:1px solid var(--line);padding-top:13px}
+.tag{border:1px solid var(--line);background:var(--lift);color:var(--muted);padding:3px 8px;border-radius:8px;font-size:.77rem;font-weight:650}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.good{color:var(--good)}
+.bad{color:var(--bad)}
+.warn{color:var(--gold)}
+.chip{border:1px solid var(--line);background:var(--lift);padding:5px 9px;border-radius:99px;color:var(--muted);font-size:.78rem}
+.label{display:grid;gap:6px;font-weight:650;min-width:0}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-height:43px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:100px}
+input:is([type=radio],[type=checkbox]){width:19px;height:19px;accent-color:var(--accent2);flex:0 0 19px;margin:0}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{font-weight:700;margin-bottom:8px}
+.checkbox{display:flex;align-items:flex-start;gap:8px;padding:5px 0}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.filters .wide{grid-column:span 3}
+.list{display:grid;gap:7px}
+.list-item{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);min-width:0}
+.list-item>div{min-width:0;overflow-wrap:anywhere}
+.list-item:first-child{border-top:0}
+.list-title{font-weight:680}
+.question{display:grid;gap:16px}
+.question h2{max-width:52ch}
+.options{display:grid;gap:8px}
+.option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:10px 12px;border-radius:11px;min-height:54px}
+.option:has(:checked){border-color:var(--accent2);background:var(--lift)}
+.option.correct{border-color:var(--good);color:var(--good)}
+.option.incorrect{border-color:var(--bad);color:var(--bad)}
+.option .letter{width:1.75rem;flex:0 0 1.75rem;text-align:center;border-radius:6px;border:1px solid var(--line);font-size:.84rem;font-weight:800}
+.feedback{padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent2);background:var(--lift);border-radius:10px;display:grid;gap:9px;line-height:1.6;overflow-wrap:anywhere}
+.feedback.good,.feedback.bad,.feedback.warn{border-left-color:currentColor}
+.feedback p:not(:first-child){margin:0;color:var(--ink)}
+.feedback ol{margin:0;padding-inline-start:25px;color:var(--ink)}
+.numrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.q-tools .btn{font-size:.83rem}
+.pager{display:flex;flex-wrap:wrap;gap:5px}
+.pager .btn{min-width:43px;padding:7px;font-variant-numeric:tabular-nums}
+.pager .current{border-color:var(--accent)}
+.pager .answered{background:var(--lift);color:var(--accent)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px}
+details summary{cursor:pointer;padding:5px 0;font-weight:680;overflow-wrap:anywhere}
+details[open]>summary{margin-bottom:10px}
+.scroll-table{overflow:auto;max-width:100%;margin:.4rem 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.82rem}
+table td:first-child{font-weight:640}
+.toast{position:fixed;z-index:20;max-width:min(460px,calc(100% - 24px));bottom:18px;right:12px;padding:11px 17px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 20px var(--shadow);border-radius:12px}
+.toast:empty{display:none}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(460px,calc(100vw - 26px));box-shadow:0 12px 35px var(--shadow)}
+dialog::backdrop{background:#06110cb7}
+dialog p{margin:12px 0 20px}
+.mobile-theme{display:none}
+.work-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.work-group{border:1px solid var(--line);border-radius:11px;padding:9px;display:grid;gap:6px}
+.work-group .actions{gap:4px}
+.work-group .btn{min-width:39px;padding:5px}
+.chart{min-height:125px;display:flex;align-items:end;gap:9px;overflow:auto;padding:4px}
+.chart-col{display:grid;justify-items:center;gap:4px;color:var(--muted);font-size:.75rem;min-width:42px;flex:1}
+.chart-bar{display:flex;align-items:end;height:100px;width:100%;max-width:45px;background:var(--lift);border-radius:7px;overflow:hidden}
+.chart-bar span{display:block;background:var(--accent);width:100%;border-radius:7px}
+.reference{display:block;overflow-wrap:anywhere}
+:root[data-theme=light] .petri{opacity:.37}
+@media(max-width:1000px){.petri{right:-2%;opacity:.36}.hero-content{max-width:75%}.layout{grid-template-columns:198px minmax(0,1fr)}.sidebar{padding-inline:11px}}
+@media(max-width:760px){.layout{display:block}.sidebar{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:12px 12px 8px;overflow:visible}.brand{margin:0 0 10px;padding:0}.brand small{font-size:.74rem}.sidebar nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{min-height:40px;padding:7px 10px;gap:5px}.nav-btn[aria-current=page]{box-shadow:inset 0 -2px var(--accent)}.sidebar-foot{display:none}.top{height:46px}.mobile-theme{display:inline-flex}main{padding:15px 3.3% 34px}.hero{min-height:234px}.hero-content{max-width:91%}.petri{right:-8%;opacity:.24}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.toast{bottom:9px}}
+@media(max-width:500px){.grid2,.grid3{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .wide{grid-column:span 2}.work-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.list-item{gap:7px}.numrow{grid-template-columns:1fr}.hero-content{max-width:100%}.chart{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>Mikrobiologia</strong><small>Pracownia egzaminacyjna</small></div></div>
+    <nav id="nav" aria-label="Główna nawigacja"></nav>
+    <div class="sidebar-foot"><button class="btn subtle" id="theme"></button><span id="storage">Zapis lokalny</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="top"><span id="crumb"></span><div class="top-actions"><button class="btn subtle mobile-theme" id="mobile-theme"></button><button class="btn subtle" data-go="settings">Ustawienia</button></div></header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input id="importer" type="file" accept=".json,application/json" hidden>
+<noscript>Włącz JavaScript w przeglądarce, aby uruchomić tę aplikację offline.</noscript>
+<script type="application/json" id="catalog">{"questions":[{"id":"gp01","section":"gp","topic":"Gram i morfologia","source":"GP 3","kind":"M","d":1,"title":"Dlaczego typowy ziarenkowiec Gram-dodatni pozostaje fioletowy po odbarwieniu?","options":["Fuksyna wiąże się z otoczką.","Błona zewnętrzna zatrzymuje safraninę.","Gruby peptydoglikan zatrzymuje kompleks fioletu krystalicznego z jodem.","Safranina barwi gruby peptydoglikan na fioletowo.","LPS utrudnia wypłukanie jodu."],"key":2,"why":"Pierwotne zabarwienie utrzymuje się po odbarwieniu dzięki właściwościom ściany. Safranina jest barwnikiem kontrastowym, a LPS występuje w błonie zewnętrznej bakterii Gram-ujemnych."},{"id":"gp02","section":"gp","topic":"Gram i morfologia","source":"GP 3","kind":"M","d":3,"title":"W kontroli Gram-dodatniej widać liczne różowe ziarniaki. Izolat również jest różowy. Co trzeba rozstrzygnąć w pierwszej kolejności?","options":["Czy próbka zawiera przeciwciała przeciwko otoczce.","Czy kontrola wykazuje hemolizę β.","Czy przebieg barwienia, zwłaszcza etap odbarwiania, był prawidłowy.","Czy oba szczepy wytwarzają LPS.","Czy izolat jest wrażliwy na optochinę."],"key":2,"why":"Różowa kontrola dodatnia podważa wiarygodność całej serii. Nadmierne odbarwianie może usunąć kompleks również z Gram-dodatnich."},{"id":"gp03","section":"gp","topic":"Gram i morfologia","source":"GP 3","kind":"M","d":2,"title":"Który wniosek jest uzasadniony po znalezieniu fioletowych ziarniaków w gronach?","options":["Obraz sugeruje gronkowce, ale potrzebne są dalsze dane.","Grupowanie rozstrzyga wrażliwość na antybiotyki.","Fioletowa barwa dowodzi dodatniej koagulazy.","Grupowanie dowodzi obecności białka A.","Obraz potwierdza S. aureus."],"key":0,"why":"Morfologia i układ komórek są wstępną wskazówką. Gatunek i lekowrażliwość wymagają innych badań."},{"id":"gp04","section":"gp","topic":"Gram i morfologia","source":"GP 3","kind":"M","d":2,"title":"Które pojęcie najlepiej opisuje obecność oportunistycznych ziarniaków na prawidłowej skórze bez objawów?","options":["Zakażenie inwazyjne.","Zakażenie miejscowe o przebiegu bezobjawowym.","Bakteriemia.","Kolonizacja.","Kontaminacja skóry materiałem laboratoryjnym."],"key":3,"why":"Komensale mogą występować na skórze i błonach śluzowych. Izolacja z materiału jałowego lub kontekst zapalny zmieniają znaczenie obserwacji."},{"id":"gp05","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":2,"title":"Która para łączy typowe miejsce nosicielstwa z właściwym gatunkiem?","options":["Sztuczna zastawka — fizjologiczne nosicielstwo S. lugdunensis.","Skóra z gruczołami potowymi — S. pneumoniae.","Przedsionek nosa — S. aureus.","Nosogardło — E. faecium jako główny rezerwuar.","Okrężnica — S. epidermidis jako dominujący komensal."],"key":2,"why":"S. aureus często kolonizuje przedsionek nosa. S. epidermidis zasiedla głównie skórę, a S. hominis i S. haemolyticus mogą bytować w okolicach bogatych w gruczoły potowe."},{"id":"gp06","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":3,"title":"Nagłe wymioty po wspólnym posiłku dotyczą kilku osób. Który mechanizm gronkowcowy najlepiej pasuje do krótkiej inkubacji?","options":["Namnażanie we krwi i działanie TSST-1.","Odłączenie keratynocytów po przecięciu desmogleiny 1.","Spożycie już wytworzonej enterotoksyny.","Szerzenie przez tkankę dzięki hialuronidazie.","Adhezja do sztucznej zastawki przez białko A."],"key":2,"why":"Zatrucie gronkowcowe wynika z obecności preformowanej enterotoksyny w żywności. TSST-1 wiąże się ze wstrząsem toksycznym, a eksfoliatyna ze zmianami skórnymi."},{"id":"gp07","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":3,"title":"Co w zespole skóry oparzonej bezpośrednio powoduje powierzchowne oddzielanie naskórka?","options":["Rozkład DNA przez nukleazę.","Wiązanie fragmentu Fc IgG przez białko A.","Rozkład fibryny przez stafylokinazę.","Aktywacja limfocytów T przez TSST-1.","Proteoliza desmogleiny 1 przez eksfoliatynę."],"key":4,"why":"Eksfoliatyny A i B to proteazy serynowe działające na desmogleinę 1. Slajd 4 błędnie nazywa eksfoliatynę superantygenem."},{"id":"gp08","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":3,"title":"Która para czynnik–działanie prawidłowo łączy zjadliwość S. aureus z mechanizmem?","options":["Lipaza — rozpad H₂O₂ do H₂O i O₂.","Koagulaza wolna — bezpośrednie rozpuszczanie skrzepów.","Białko A — wiązanie fragmentu Fc IgG.","Clumping factor — przecięcie desmogleiny 1.","Stafylokinaza — rozkład kwasu hialuronowego."],"key":2,"why":"Wiązanie Fc przez białko A może osłabiać opsonizację. Stafylokinaza sprzyja fibrynolizie, hialuronidaza działa na kwas hialuronowy, a katalaza rozkłada H₂O₂."},{"id":"gp09","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":2,"title":"Którą funkcję najlepiej przypisać katalazie bakteryjnej?","options":["Rozkład mocznika z wydzieleniem tlenu.","Rozkład nadtlenku wodoru z wydzieleniem tlenu.","Redukcja cytochromu c z wydzieleniem CO₂.","Utlenianie acetoiny z powstaniem pęcherzyków.","Rozkład fibryny z wydzieleniem azotu."],"key":1,"why":"Reakcja 2 H₂O₂ → 2 H₂O + O₂ tłumaczy pęcherzyki i pomaga odróżnić typowe gronkowce od paciorkowców."},{"id":"gp10","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":4,"title":"Szybki test zlepiania jest dodatni, ale probówkowy test koagulazy ujemny. Który gatunek dobrze wyjaśnia ten profil?","options":["Staphylococcus epidermidis jako gatunek typowo silnie CF-dodatni.","Streptococcus pneumoniae.","Staphylococcus lugdunensis.","Enterococcus faecalis.","Streptococcus pyogenes."],"key":2,"why":"S. lugdunensis może wykazywać clumping factor, a pozostaje ujemny w teście koagulazy wolnej. Sam dodatni test zlepiania nie rozpoznaje S. aureus."},{"id":"gp11","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":3,"title":"Jaki wynik pokazuje obecność koagulazy wolnej w teście probówkowym?","options":["Aglutynacja ziarenkowa bez powstania skrzepu.","Powstanie skrzepu w osoczu.","Przejaśnienie agaru z krwią.","Czernienie podłoża z eskuliną.","Pęcherzyki po dodaniu H₂O₂."],"key":1,"why":"Koagulaza wolna tworzy z protrombiną kompleks prowadzący do powstania fibryny. Zlepianie na szkiełku odpowiada wykrywaniu czynnika powierzchniowego."},{"id":"gp12","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":3,"title":"Jaki mechanizm najlepiej wyjaśnia przetrwałe zakażenie protezy naczyniowej przez S. epidermidis?","options":["Adhezja do biomateriału i biofilm.","Opsonizacja przez otoczkę pneumokoka.","Satelityzm zależny od NAD.","Produkcja toksyny złuszczającej.","Aktywacja autolizy w żółci."],"key":0,"why":"Biofilm ułatwia utrzymywanie się drobnoustrojów na materiale obcym. Komensal skóry może być istotnym patogenem przy protezie."},{"id":"gp13","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":4,"title":"Jedna butelka z posiewu krwi dała S. lugdunensis, a pacjent ma protezę i kliniczne podejrzenie zapalenia wsierdzia. Jak potraktować wynik?","options":["Ocenić jego znaczenie łącznie z obrazem klinicznym i innymi zestawami.","Z góry uznać go za kontaminację z powodu ujemnej koagulazy.","Rozpoznać od razu S. aureus, jeśli próba zlepiania jest dodatnia.","Unieważnić wynik z powodu obecności protezy.","Wnioskować o lekowrażliwości na podstawie liczby dodatnich butelek."],"key":0,"why":"Gronkowiec koagulazo-ujemny może powodować zakażenie inwazyjne. S. lugdunensis bywa przyczyną agresywnego IZW, a liczba dodatnich zestawów pomaga, lecz nie wystarcza do interpretacji."},{"id":"gp14","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":3,"title":"Żółte kolonie i fioletowe ziarniaki w preparacie. Który wniosek jest poprawny?","options":["Wygląd potwierdza S. aureus z wytwarzaniem TSST-1.","Żółty pigment potwierdza koagulazę wolną.","Micrococcus i gronkowce mogą wyglądać podobnie na wstępnym etapie.","Żółta kolonia pozwala odróżnić GBS od GAS.","Micrococcus daje z definicji ujemną katalazę."],"key":2,"why":"Micrococcus może kolonizować skórę, zanieczyszczać próbki i rzadziej wywołać zakażenie oportunistyczne. Pigment nie zastępuje identyfikacji."},{"id":"gp15","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":2,"title":"Która manifestacja kliniczna jest bardziej zgodna z inwazyjnym zakażeniem S. aureus niż z izolowanym zatruciem enterotoksyną?","options":["Krótki epizod nudności po kremowym deserze.","Zapalenie szpiku z bakteriemią.","Nagłe wymioty u kilku osób po wspólnym posiłku.","Objawy żołądkowe wyłącznie u osób, które jadły to samo danie.","Gwałtowne wymioty bez cech zajęcia tkanek."],"key":1,"why":"S. aureus może wywoływać zapalenie szpiku, stawów, wsierdzia, płuc oraz zakażenia skóry. Objawy występujące szybko po wspólnym posiłku przemawiają za zatruciem."},{"id":"gp16","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"O","d":4,"title":"Porównaj koagulazę wolną, clumping factor i katalazę. Wyjaśnij możliwą rozbieżność wyników u S. lugdunensis.","model":"Wolna koagulaza prowadzi do powstania fibryny i skrzepu w probówce. Powierzchniowy CF wiąże fibrynogen i daje zlepianie. Katalaza rozkłada H₂O₂, a uwolnienie O₂ daje pęcherzyki. S. lugdunensis może być CF-dodatni mimo ujemnej koagulazy wolnej.","criteria":["Kojarzę koagulazę wolną ze skrzepem.","Odróżniam zlepianie od skrzepu.","Wyjaśniam pochodzenie pęcherzyków.","Interpretuję rozbieżność u S. lugdunensis."]},{"id":"gp17","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"O","d":4,"title":"Porównaj rolę TSST-1, enterotoksyn i eksfoliatyn w chorobach gronkowcowych.","model":"TSST-1 jest superantygenem i wiąże się ze wstrząsem toksycznym. Enterotoksyna obecna w pokarmie przed jego spożyciem powoduje ostre zatrucie. Eksfoliatyny rozcinają desmogleinę 1, co odpowiada za powierzchowne pęcherze w SSSS i liszajcu pęcherzowym.","criteria":["Określam mechanizm TSST-1.","Uwzględniam preformowaną enterotoksynę.","Wskazuję cel eksfoliatyny.","Rozróżniam skutek układowy, pokarmowy i skórny."]},{"id":"gp18","section":"gp","topic":"Hemoliza i grupy Lancefield","source":"GP 8–10","kind":"M","d":1,"title":"Co oznacza zielona obwódka wokół kolonii na agarze z krwią?","options":["Hemolizę γ.","Hemolizę α.","Dodatni odczyn CAMP niezależnie od układu.","Rozkład eskuliny.","Hemolizę β."],"key":1,"why":"Hemoliza α daje zielonkawe zabarwienie, β pełne przejaśnienie, a γ oznacza brak widocznej hemolizy."},{"id":"gp19","section":"gp","topic":"Hemoliza i grupy Lancefield","source":"GP 8–10","kind":"M","d":3,"title":"Izolat jest katalazo-ujemny, β-hemolizujący i wykazuje antygen grupy A. Który gatunek jest klasycznym skojarzeniem?","options":["Enterococcus faecium.","Streptococcus mutans.","Streptococcus pneumoniae.","Streptococcus pyogenes.","Streptococcus agalactiae."],"key":3,"why":"GAS to typowo S. pyogenes. GBS należy do grupy B, a hemoliza β sama nie rozdziela GAS i GBS."},{"id":"gp20","section":"gp","topic":"Hemoliza i grupy Lancefield","source":"GP 8–10","kind":"M","d":3,"title":"Który duet wprost pokazuje, że hemoliza i grupa Lancefield opisują różne cechy?","options":["S. epidermidis i S. aureus należą do grupy B, ale mają różną koagulazę.","S. pneumoniae i S. mutans należą do grupy A, ale mają różną katalazę.","E. faecalis i S. pyogenes są grupą D, ale różnią się optochiną.","S. pyogenes i S. agalactiae mogą być β-hemolizujące, ale należą odpowiednio do A i B.","S. pneumoniae i S. agalactiae są grupą B, ale oba wykazują hemolizę α."],"key":3,"why":"Lancefield opiera się na antygenach grupowych, a hemoliza opisuje efekt widoczny na podłożu. Viridans to grupa opisowa, bez własnej litery."},{"id":"gp21","section":"gp","topic":"Hemoliza i grupy Lancefield","source":"GP 8–10","kind":"M","d":4,"title":"Jaki problem ma odpowiedź „grupa Lancefield viridans”?","options":["Lancefield opisuje wyłącznie obecność otoczki.","Viridans jest nazwą hemolizy β.","Viridans jest określeniem grupy paciorkowców i nie jest odrębną kategorią antygenową Lancefield.","Każdy viridans należy do grupy D.","Viridans to nazwa rodzaju Enterococcus."],"key":2,"why":"Slajd 9 umieszcza viridans obok grup serologicznych. Są to różne osie klasyfikacji."},{"id":"gp22","section":"gp","topic":"Hemoliza i grupy Lancefield","source":"GP 8–10","kind":"M","d":3,"title":"Które skojarzenie jest prawidłowe?","options":["E. faecalis — klasycznie grupa G.","S. pyogenes — klasycznie grupa B.","S. dysgalactiae subsp. equisimilis — może mieć antygen grupy C lub G.","S. agalactiae — klasycznie grupa A.","S. pneumoniae — klasycznie grupa D."],"key":2,"why":"S. dysgalactiae subsp. equisimilis może należeć do C lub G. Materiał podaje C jako przykład."},{"id":"gp23","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"M","d":3,"title":"Które zestawienie wyjaśnia rolę białek powierzchniowych GAS?","options":["Białko M sprzyja unikaniu fagocytozy, białko F uczestniczy w adhezji.","Oba białka odpowiadają za wykrycie NAD.","Białko M jest streptolizyną O, białko F streptokinazą.","Białko M rozcina desmogleinę, białko F rozkłada H₂O₂.","Białko F wytwarza antygen grupy B, białko M czynnik CAMP."],"key":0,"why":"Białko M ma właściwości antyfagocytarne, a F jest adhezyną wiążącą fibronektynę. Otoczka też może sprzyjać unikaniu fagocytozy."},{"id":"gp24","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"M","d":4,"title":"Która odpowiedź poprawnie łączy streptolizyny S i O?","options":["O jest tlenostabilna, a S działa wyłącznie bez tlenu.","Obie są cytolizynami. O jest tlenowrażliwa, a S tlenostabilna.","Obie rozkładają fibrynę przez aktywację plazminogenu.","O odpowiada za rozkład DNA, a S za rozkład kwasu hialuronowego.","Obie są antygenami polisacharydowymi Lancefield."],"key":1,"why":"Streptolizyny uszkadzają komórki. Streptokinaza działa przez układ fibrynolizy, a streptodornaza jest nukleazą."},{"id":"gp25","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"M","d":3,"title":"Który czynnik GAS tłumaczy zmniejszenie lepkości materiału bogatego w DNA?","options":["Streptodornaza.","Streptolizyna O.","Białko M.","Streptokinaza.","Hialuronidaza."],"key":0,"why":"Streptodornaza degraduje DNA. Streptokinaza aktywuje plazminogen, a hialuronidaza działa na składniki macierzy pozakomórkowej."},{"id":"gp26","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"M","d":4,"title":"Na slajdzie SpeA, SpeB i SpeC wymieniono łącznie. Które stwierdzenie najlepiej porządkuje mechanizmy?","options":["Wszystkie trzy są wariantami streptolizyny O.","SpeB to typowy superantygen kodowany przez faga, a SpeA jest katalazą.","SpeA i SpeC są antygenami polisacharydowymi grupy A.","SpeA i SpeC są superantygenami, a SpeB to proteaza cysteinowa.","Wszystkie trzy są proteazami serynowymi tnącymi desmogleinę."],"key":3,"why":"Historyczne podobieństwo nazw nie oznacza identycznej funkcji. SpeB należy odróżnić od klasycznych superantygenów paciorkowcowych."},{"id":"gp27","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"M","d":4,"title":"Która para przedstawia immunologiczne powikłania przebytego zakażenia GAS?","options":["Róża i liszajec.","Wstrząs toksyczny i ropień mózgu.","Płonica i martwicze zapalenie powięzi.","Gorączka reumatyczna i ostre poinfekcyjne kłębuszkowe zapalenie nerek.","Angina i zakażenie rany."],"key":3,"why":"Gorączka reumatyczna i poinfekcyjne KZN są powikłaniami immunologicznymi. Płonica jest związana z działaniem toksyn, a róża i martwicze zapalenie powięzi to zakażenia."},{"id":"gp28","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"M","d":3,"title":"Bezobjawowa kolonizacja dróg rodnych u ciężarnej jest ważna ze względu na ryzyko sepsy lub zapalenia opon u noworodka. O który gatunek chodzi?","options":["Streptococcus mutans.","Streptococcus pyogenes.","Staphylococcus saprophyticus.","Streptococcus agalactiae.","Streptococcus sanguinis."],"key":3,"why":"GBS może kolonizować przewód pokarmowy i drogi płciowe i wywoływać zakażenia inwazyjne noworodków. Sama kolonizacja ciężarnej nie oznacza zakażenia u niej."},{"id":"gp29","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"M","d":3,"title":"Co daje charakterystyczne wzmocnienie hemolizy w dodatnim teście CAMP?","options":["Działanie samej streptolizyny O niezależnie od gronkowca.","Współdziałanie koagulazy wolnej z pneumolizyną.","Współdziałanie czynnika CAMP z gronkowcową β-hemolizyną.","Uwolnienie NAD przez gronkowca bez udziału hemolizy.","Połączenie redukcji eskuliny z otoczką polisacharydową."],"key":2,"why":"W teście CAMP znaczenie ma synergistyczna hemoliza. Satelityzm Haemophilus to inne zjawisko, zależne od dostępności czynnika V."},{"id":"gp30","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"M","d":4,"title":"Który wniosek z ujemnej hemolizy jest rozsądny przy podejrzeniu GBS?","options":["Brak hemolizy potwierdza antygen grupy D.","Brak hemolizy nie wyklucza GBS, dlatego potrzebne są inne metody identyfikacji.","Brak hemolizy potwierdza koagulazę wolną.","Każdy GBS jest bezwzględnie β-hemolizujący.","Brak hemolizy dowodzi przynależności do Enterococcus."],"key":1,"why":"GBS zwykle wykazuje hemolizę β, lecz istnieją szczepy niehemolizujące. Obraz na agarze jest jedną z cech."},{"id":"gp31","section":"gp","topic":"GAS i GBS","source":"GP 10–12","kind":"O","d":4,"title":"Wyjaśnij, jak odróżnić dodatni CAMP od satelityzmu na podstawie tego, co rzeczywiście widać i co powoduje wynik.","model":"CAMP daje lokalne wzmocnienie hemolizy wskutek synergii czynnika CAMP z β-hemolizyną gronkowca. Satelityzm oznacza wzrost drobnych kolonii w pobliżu organizmu zapewniającego dostępność czynnika V. Jedno zjawisko odczytuje się jako efekt na erytrocytach, drugie jako rozmieszczenie wzrostu.","criteria":["Nazywam zmianę widoczną w CAMP.","Wyjaśniam współdziałanie czynników.","Nazywam obserwację w satelityzmie.","Wskazuję znaczenie czynnika V."]},{"id":"gp32","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"M","d":3,"title":"Który komplet cech najtrafniej wspiera klasyczne rozpoznanie S. pneumoniae wśród α-hemolizujących ziarniaków?","options":["Wrażliwość na optochinę i rozpuszczalność w żółci.","Dodatnia katalaza i koagulaza.","Czernienie eskuliny i słaba ureaza.","Oporność na optochinę i typowy brak rozpuszczalności w żółci.","Dodatni CAMP i antygen grupy B."],"key":0,"why":"Typowy pneumokok jest wrażliwy na optochinę i rozpuszczalny w żółci. Zdarzają się wyniki nietypowe, które wymagają potwierdzenia."},{"id":"gp33","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"M","d":3,"title":"Co najsilniej wiąże śluzowaty wygląd kolonii pneumokoka z unikaniem odpowiedzi odpornościowej?","options":["Rozpuszczanie fibryny przez pneumolizynę.","Produkcja katalazy w materiale oddechowym.","Otoczka polisacharydowa o działaniu antyfagocytarnym.","Proteaza IgA1 bez wpływu na wygląd kolonii.","Antygen grupy A na ścianie."],"key":2,"why":"Otoczka może nadawać koloniom śluzowaty wygląd i utrudniać fagocytozę. Proteaza IgA1 i pneumolizyna pełnią inne funkcje."},{"id":"gp34","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"M","d":3,"title":"Który mechanizm tłumaczy dodatnią próbę rozpuszczalności pneumokoka w żółci?","options":["Synergistyczna hemoliza z S. aureus.","Pobudzenie autolizy przez sole żółci.","Dodatnia oksydaza cytochromowa.","Wzrost przy jedynym źródle węgla w postaci cytrynianu.","Fermentacja eskuliny z wytworzeniem czarnego osadu."],"key":1,"why":"Pneumokok ulega autolizie pod wpływem soli żółci. Czernienie eskuliny to odrębny test."},{"id":"gp35","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"M","d":2,"title":"Który zestaw zakażeń jest charakterystyczny dla pneumokoka?","options":["Zakażenia cewników z VRE i połogowe ZUM.","Wyłącznie sepsa noworodków po kolonizacji matki.","Ropnie skóry i gronkowcowe zatrucie żywnościowe.","Zapalenie płuc, ucha środkowego, zatok i opon mózgowo-rdzeniowych.","Płonica, róża i gorączka reumatyczna."],"key":3,"why":"Pneumokok może kolonizować nosogardło, a także wywoływać zakażenia miejscowe i inwazyjne."},{"id":"gp36","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"M","d":3,"title":"Dlaczego podłoże z żółcią i eskuliną ciemnieje przy dodatniej reakcji?","options":["Pneumolizyna utlenia hemoglobinę.","Produkt hydrolizy eskuliny reaguje z jonami żelaza.","Produkt fermentacji laktozy wytrąca sole żółci.","Optochina wybarwia enterokoka.","Siarczek wodoru powstaje po redukcji eskuliny."],"key":1,"why":"Eskuletyna po hydrolizie eskuliny tworzy ciemny kompleks z żelazem. Wynik wspiera identyfikację, ale nie jest swoisty tylko dla enterokoków."},{"id":"gp37","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"M","d":4,"title":"Który wniosek poprawnie łączy VRE i naturalną florę?","options":["E. faecalis i E. faecium występują wyłącznie w zakażeniach szpitalnych.","VRE zawsze powoduje objawy jelitowe.","Ujemna hemoliza dowodzi VRE.","Enterokoki mogą kolonizować przewód pokarmowy, a VRE oznacza oporność na wankomycynę.","Czernienie eskuliny określa MIC wankomycyny."],"key":3,"why":"Kolonizacja i zakażenie są odrębnymi stanami. Oznaczenie oporności wymaga badania lekowrażliwości lub właściwego testu mechanizmu."},{"id":"gp38","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"M","d":3,"title":"Która para funkcji enterokokowych jest spójna?","options":["Żelatynaza wiąże NAD, a otoczka wywołuje reakcję CAMP.","Wzrost w żółci dowodzi, że szczep ma nabyty gen oporności na wankomycynę.","Cytolizyna określa próg optochiny, a kwasy lipotejchojowe mierzą MIC.","Białka adhezyjne pomagają w kolonizacji, a plazmidy i transpozony mogą przenosić determinanty oporności.","Substancja agregacyjna rozcina desmogleinę, a plazmidy oznaczają hemolizę α."],"key":3,"why":"Adhezyny, substancja agregacyjna i enzymy mogą uczestniczyć w patogenezie. Cytolizyna to poprawna nazwa czynnika opisanego na slajdzie jako „cytokinaza”."},{"id":"gp39","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"M","d":4,"title":"Co raport z rutynowej identyfikacji MALDI-TOF MS mówi bezpośrednio?","options":["Wszystkie geny zjadliwości wykryte w próbce.","Pewne różnicowanie każdego blisko spokrewnionego gatunku.","Kompletny fenotyp lekowrażliwości.","Czy wyizolowany drobnoustrój na pewno powoduje chorobę.","Proponowaną identyfikację taksonu na podstawie dopasowania widma do bazy."],"key":4,"why":"Rutynowa metoda porównuje profil białkowy z biblioteką. Wiarygodność zależy m.in. od jakości materiału, pokrycia bazy i rozdzielczości dla danego taksonu."},{"id":"gp40","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"O","d":4,"title":"Dwa izolaty są katalazo-ujemne. Jeden daje zielone halo, a drugi ciemny odczyn na żółci z eskuliną. Jakie dalsze wnioski są uzasadnione?","model":"Pierwszy daje hemolizę α. Optochina i rozpuszczalność w żółci pomagają ocenić, czy jest pneumokokiem. Drugi hydrolizuje eskulinę i jest zgodny m.in. z enterokokiem, lecz wymaga potwierdzenia. Żaden wynik nie daje samodzielnie antybiogramu ani diagnozy klinicznej.","criteria":["Rozpoznaję hemolizę α.","Podaję dwa klasyczne testy różnicujące pneumokoka.","Interpretuję czernienie jako hydrolizę eskuliny.","Oddzielam identyfikację od lekowrażliwości."]},{"id":"gp41","section":"gp","topic":"Pneumokoki i enterokoki","source":"GP 13–15","kind":"O","d":4,"title":"Wyjaśnij, dlaczego ta sama informacja „izolat to komensal skóry” ma inne znaczenie w próbce powierzchniowej i w powtarzalnych posiewach krwi.","model":"Na powierzchni skóry organizm może być składnikiem mikrobioty. Pojedynczy dodatni posiew bywa skutkiem kontaminacji. Powtarzalna izolacja tego samego taksonu z niezależnych zestawów zwiększa prawdopodobieństwo bakteriemii, zwłaszcza jeśli są objawy lub implant.","criteria":["Definiuję kolonizację.","Wskazuję mechanizm kontaminacji.","Uwzględniam niezależność zestawów.","Włączam objawy lub implant do interpretacji."]},{"id":"gp42","section":"gp","topic":"Gronkowce i Micrococcus","source":"GP 4–7","kind":"M","d":1,"title":"Jak nazywa się gatunek gronkowca koagulazo-ujemnego wymieniony na slajdzie 6, kojarzony też z zakażeniami dróg moczowych?","options":["Micrococcus luteus.","Staphylococcus aureus.","Streptococcus sanguinis.","Staphylococcus saprophyticus.","Streptococcus pneumoniae."],"key":3,"why":"S. saprophyticus jest jednym z gronkowców koagulazo-ujemnych. Do tej grupy należy też m.in. S. epidermidis."},{"id":"gp43","section":"gp","topic":"Hemoliza i grupy Lancefield","source":"GP 8–10","kind":"M","d":1,"title":"Jak oznacza się brak widocznej hemolizy na agarze z krwią?","options":["CF +.","CAMP +.","γ.","α.","β."],"key":2,"why":"Określenie γ opisuje brak widocznej strefy hemolizy. Nie gwarantuje identyfikacji rodzaju."},{"id":"gn01","section":"gn","topic":"Gram, KOH i otoczka","source":"GN 2–5, 20","kind":"M","d":3,"title":"Preparat pałeczek jest różowy, a test KOH wykazuje nitkowanie. Co można wnioskować?","options":["Rozpoznają K. pneumoniae niezależnie od wyników innych badań.","Nitka dowodzi rozpełzania Proteus.","Wynik pozwala ocenić fermentację laktozy.","Nitka upoważnia do rozpoznania bakterii otoczkowej.","Wyniki są zgodne z Gram-ujemną osłoną, lecz nie ustalają gatunku."],"key":4,"why":"Nitkowanie wiąże się z DNA po lizie komórek. Obie obserwacje są pomocne na etapie różnicowania osłony, a wymagają prawidłowego odczytu i kontroli."},{"id":"gn02","section":"gn","topic":"Gram, KOH i otoczka","source":"GN 2–5, 20","kind":"M","d":4,"title":"W preparacie metodą Burriego–Ginsa widzisz wybarwioną komórkę, ciemne tło i jasne halo. Jaka jest odpowiednia interpretacja?","options":["Ciemne tło oznacza wydzielanie H₂S.","Halo jest pośrednim uwidocznieniem otoczki przez kontrast.","Zabarwienie komórki pozwala odczytać oksydazę.","Halo świadczy o pobraniu barwnika przez otoczkę silniej niż przez ścianę.","Każde halo potwierdza K. pneumoniae."],"key":1,"why":"Komórka i tło kontrastują z niewybarwioną otoczką. Utrwalanie cieplne może zniekształcić otoczkę, a sam obraz nie identyfikuje gatunku."},{"id":"gn03","section":"gn","topic":"Gram, KOH i otoczka","source":"GN 2–5, 20","kind":"M","d":4,"title":"Preparat typowo Gram-dodatniej kontroli wygląda różowo, a test KOH kontroli jest ujemny. Co ma najwyższy priorytet?","options":["Odczytać aglutynację jako wynik ujemny.","Przypisać kontroli wynik dodatni testu KOH mimo braku nitki.","Przyjąć, że kontrola musi mieć błonę z LPS.","Wybrać panel Enterosystem bez dodatkowych informacji.","Sprawdzić wiarygodność odbarwiania i skontrolować serię barwień."],"key":4,"why":"Zbyt długie odbarwianie daje pozornie Gram-ujemny obraz kontroli. Wynik KOH jest informacją pomocniczą."},{"id":"gn04","section":"gn","topic":"Gram, KOH i otoczka","source":"GN 2–5, 20","kind":"M","d":3,"title":"Czy brak jasnego halo w danym preparacie dowodzi, że cały gatunek E. coli nie wytwarza otoczek?","options":["Tak, jeśli oksydaza jest ujemna.","Tak, jeśli pałeczki są różowe w Grama.","Tak, bo wszystkie bakterie z LPS nie posiadają otoczki.","Tak, ponieważ antygeny K należą wyłącznie do Klebsiella.","Nie. Widoczność zależy m.in. od szczepu, rzeczywistej ekspresji otoczki i jakości preparatu."],"key":4,"why":"Niektóre szczepy E. coli wytwarzają otoczkę. W GN 5 opisana jest obserwacja w określonym ćwiczeniu, a nie reguła gatunkowa."},{"id":"gn05","section":"gn","topic":"Gram, KOH i otoczka","source":"GN 2–5, 20","kind":"O","d":4,"title":"Dlaczego zgodność preparatu Grama i KOH jest pomocna, ale nie działa jak dwa niezależne potwierdzenia gatunku?","model":"Gram wykorzystuje różnice w osłonie i retencji barwnika, a KOH wykorzystuje różnice w lizie i uwolnieniu DNA. Oba opisują cechy osłony. Rozpoznanie gatunku wymaga dodatkowych właściwości lub identyfikacji instrumentalnej.","criteria":["Opisuję zasadę Grama.","Opisuję skąd bierze się nitka KOH.","Wyjaśniam wspólną oś różnicowania.","Wskazuję potrzebę kolejnej metody."]},{"id":"gn06","section":"gn","topic":"Oksydaza, O/F i MacConkey","source":"GN 6–8, 19","kind":"M","d":3,"title":"Co wykrywa odczynnik TMPD w próbie oksydazowej?","options":["Fermentację glukozy przez pomiar mleczanu.","Redukcję tiosiarczanu do siarkowodoru.","Antygen O po reakcji z przeciwciałem.","Aktywność oksydazy cytochromu c pośrednio przez zmianę barwy donora elektronów.","Aktywność tryptofanazy po reakcji z indolem."],"key":3,"why":"Utleniona postać TMPD przybiera barwę. Późne zabarwienie może wynikać z samoistnego utleniania, dlatego ważne jest okno odczytu zestawu."},{"id":"gn07","section":"gn","topic":"Oksydaza, O/F i MacConkey","source":"GN 6–8, 19","kind":"M","d":4,"title":"Odczynnik zabarwił się dopiero poza oknem odczytu. Jak zapisać obserwację?","options":["Jako dodatni test na laktozę.","Jako potwierdzenie P. aeruginosa.","Jako pewny wskaźnik fermentacji glukozy.","Jako pewny wynik dodatni o niskiej intensywności.","Jako niewystarczającą do uznania wyniku za dodatni. Zweryfikować poprawność testu."],"key":4,"why":"Późną zmianę barwy może dawać autooksydacja. Wynik interpretuje się w oknie określonym przez metodę."},{"id":"gn08","section":"gn","topic":"Oksydaza, O/F i MacConkey","source":"GN 6–8, 19","kind":"M","d":2,"title":"Co w typowym podłożu MacConkeya odpowiada za wybiórczość, a co za odczyt różnicujący?","options":["Cytrynian jest wskaźnikiem pH, a fiolet krystaliczny substratem fermentacji.","Laktoza hamuje Gram-dodatnie, a sole żółci są wskaźnikiem indolu.","Sole żółci i fiolet krystaliczny ograniczają wzrost wielu Gram-dodatnich. Laktoza i czerwień obojętna odpowiadają za różnicowanie.","Tiosiarczan decyduje o wybiórczości, a żelazo ujawnia fermentację laktozy.","Błękit bromotymolowy hamuje paciorkowce, a laktoza barwi na niebiesko."],"key":2,"why":"Wybiórczość i różnicowanie wynikają z różnych składników. Zakwaszenie wskutek fermentacji laktozy zmienia barwę kolonii."},{"id":"gn09","section":"gn","topic":"Oksydaza, O/F i MacConkey","source":"GN 6–8, 19","kind":"M","d":4,"title":"Dwa izolaty rosną na MacConkeyu jako blade kolonie. Jeden fermentuje glukozę, drugi tylko ją utlenia. Jak interpretować odczyty?","options":["Wczesny wygląd na MacConkeyu jest podobny mimo odmiennych dróg wykorzystania glukozy.","Oba izolaty muszą fermentować laktozę.","Fermentacja glukozy dowodzi późnej fermentacji laktozy.","Utlenianie glukozy jest dodatnim testem koagulazy.","Oba izolaty są bezwzględnie niefermentujące."],"key":0,"why":"MacConkey różnicuje głównie na podstawie reakcji z laktozą. Test O/F ocenia odmienny substrat i sposób jego wykorzystania."},{"id":"gn10","section":"gn","topic":"Oksydaza, O/F i MacConkey","source":"GN 6–8, 19","kind":"M","d":4,"title":"Bladoróżowa, nieruchliwa ziarniakopałeczka rośnie na MacConkeyu. Próba fermentacji glukozy jest ujemna. Co jest największym błędem interpretacji?","options":["Uznanie różowawego zabarwienia za wystarczający dowód fermentacji laktozy przez izolat.","Uwzględnienie Acinetobacter w różnicowaniu.","Ocenienie morfologii komórek w preparacie.","Porównanie oksydazy z innymi testami.","Sprawdzenie, czy materiał przedstawia pojedynczy izolat."],"key":0,"why":"Acinetobacter może dawać blady różowy lub fioletowawy odcień mimo klasyfikacji jako niefermentujący. Potrzebne są dane niezależne od samego koloru."},{"id":"gn11","section":"gn","topic":"Oksydaza, O/F i MacConkey","source":"GN 6–8, 19","kind":"M","d":3,"title":"Różowe kolonie E. coli otacza strefa z wytrąconymi składnikami. Jaki mechanizm najlepiej to tłumaczy?","options":["Silne lokalne zakwaszenie może wytrącić sole żółci.","Kwas po reakcji katalazy wytrąca DNA.","Ureaza tworzy strefę zasadową i wytrąca cytrynian.","Tir koloruje wskaźnik MacConkeya.","H₂S wytrąca żelazo, nadając koloniom różową barwę."],"key":0,"why":"Fermentacja laktozy powoduje zakwaszenie i różowienie wskaźnika. Przy intensywnym zakwaszeniu mogą wytrącić się sole żółci."},{"id":"gn12","section":"gn","topic":"Oksydaza, O/F i MacConkey","source":"GN 6–8, 19","kind":"M","d":3,"title":"Co wskazuje wynik dodatni ONPG przy początkowo bezbarwnej kolonii?","options":["Wykryto ureazę i zasadę.","Potwierdzono serowar Typhi.","Wykryto β-galaktozydazę. Widoczna fermentacja laktozy na podłożu może zależeć od dodatkowych czynników.","Potwierdzono brak β-galaktozydazy.","Wykryto oksydazę cytochromu c."],"key":2,"why":"ONPG jest substratem β-galaktozydazy. Dodatni test enzymatyczny i wczesny wygląd na MacConkeyu nie muszą być identyczne."},{"id":"gn13","section":"gn","topic":"Haemophilus i czynniki X/V","source":"GN 9","kind":"M","d":3,"title":"Co oznacza ograniczenie metody identyfikacji fenotypowej?","options":["Nie zastępuje oceny całego profilu i kontekstu klinicznego","Zawsze identyfikuje szczep bez wątpliwości","Wynik stanowi samodzielne rozpoznanie choroby","Wynik wyklucza potrzebę kontroli jakości","Zawsze określa wrażliwość na leki"],"key":0,"why":"Interpretacja wymaga kontekstu klinicznego i wiarygodnych metod diagnostycznych."},{"id":"gn14","section":"gn","topic":"Haemophilus i czynniki X/V","source":"GN 9","kind":"M","d":4,"title":"Jak interpretować niejednoznaczny wynik identyfikacji Haemophilus?","options":["Uznawać jako pewny gatunek","W razie potrzeby zweryfikować w laboratorium diagnostycznym metodą potwierdzającą","Zawsze uznać za zanieczyszczenie","Pominąć kontekst próbki","Wnioskować o oporności bez badania"],"key":1,"why":"Niejednoznaczność jest wskazaniem do weryfikacji i korelacji z innymi danymi."},{"id":"gn15","section":"gn","topic":"Haemophilus i czynniki X/V","source":"GN 9","kind":"M","d":3,"title":"Co jest ważne przy interpretacji wyniku wykrycia Haemophilus?","options":["Sam kształt komórek zawsze wystarcza","Wynik niezależnie oznacza chorobę inwazyjną","Materiał kliniczny, objawy i wiarygodność identyfikacji","Sam wygląd próbki zastępuje identyfikację","Wynik automatycznie wskazuje lek"],"key":2,"why":"Znaczenie wyniku zależy od pochodzenia próbki, obrazu klinicznego i jakości diagnostyki."},{"id":"gn16","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"M","d":2,"title":"Który odczyt jest zgodny z dodatnim indolem po użyciu odczynnika Kovacsa?","options":["Żółta warstwa bez zmiany.","Zielony skos bez wzrostu.","Czarny osad w całej probówce.","Czerwony pierścień na powierzchni.","Pęcherzyki tlenu na szkiełku."],"key":3,"why":"Tryptofanaza umożliwia wytworzenie indolu z tryptofanu. Reakcja z aldehydem daje barwny produkt."},{"id":"gn17","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"M","d":3,"title":"W bulionie MR–VP pH osiąga około 4,2 i po dodaniu czerwieni metylowej pozostaje intensywnie czerwony. Co to wspiera?","options":["Utlenianie TMPD.","Fermentację kwasów mieszanych i MR dodatni.","Aktywność ureazy w środowisku zasadowym.","Wykorzystanie cytrynianu przy jedynym źródle azotu.","Powstawanie acetoiny jako bezpośredni wynik dodatniego VP."],"key":1,"why":"MR wykrywa utrzymujące się silne zakwaszenie. VP wykrywa acetoinę inną reakcją."},{"id":"gn18","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"M","d":3,"title":"Jaki produkt pośredni umożliwia odczyt dodatniego VP po jego utlenieniu do diacetylu?","options":["Laktoza.","Indol.","Amoniak.","Siarkowodór.","Acetoina."],"key":4,"why":"VP jest związany z fermentacją butanodiolową. Do reakcji i odczytu potrzebne są warunki właściwe metodzie, w tym dostęp tlenu na etapie reakcji."},{"id":"gn19","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"M","d":4,"title":"W prawidłowej próbie Simmonsa widać wyraźny wzrost bez silnego niebieskiego zabarwienia. Jak ocenić wynik?","options":["Wzrost dowodzi obecności H₂S.","Wynik zawsze musi być ujemny bez intensywnego błękitu.","Wzrost świadczy o wrażliwości na optochinę.","Wzrost potwierdza wytwarzanie acetoiny.","Wzrost może być wynikiem dodatnim. Należy użyć kryteriów metody i kontroli."],"key":4,"why":"Wykorzystanie cytrynianu może ujawnić się przez wzrost. Niebieska barwa wynika z alkalizacji. Przeniesienie składników odżywczych może zaburzyć interpretację."},{"id":"gn20","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"M","d":4,"title":"Wzorzec indol −, MR −, VP +, cytrynian + pasuje do K. pneumoniae. Jak wnioskować o rozpoznaniu?","options":["Zestaw pasuje też do E. cloacae. Warto dodać cechy różnicujące, np. ruchliwość.","Wynik potwierdza Salmonella Typhi.","To wzór typowej E. coli.","To jednoznaczne rozpoznanie K. pneumoniae.","Ten IMViC wyklucza każdą bakterię fermentującą glukozę."],"key":0,"why":"K. pneumoniae i E. cloacae mają w tabeli ćwiczeń ten sam IMViC. Dodatkowe dane są konieczne."},{"id":"gn21","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"M","d":3,"title":"Który profil IMViC odpowiada typowej E. coli w porządku indol, MR, VP, cytrynian?","options":["+ + − −.","+ + + +.","+ − + −.","− + − +.","− − + +."],"key":0,"why":"Dodatni indol i MR wraz z ujemnymi VP i cytrynianem są klasycznym zestawem dla E. coli."},{"id":"gn22","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"M","d":4,"title":"Nielaktozowa pałeczka wykazuje H₂S i szybką ureazę. Jest ruchliwa, a indol ujemny. Który organizm najlepiej pasuje?","options":["Proteus vulgaris.","Salmonella Enteritidis.","Shigella flexneri.","Klebsiella pneumoniae.","Proteus mirabilis."],"key":4,"why":"Silna ureaza odróżnia typowy Proteus od Salmonella, a indol ujemny wspiera P. mirabilis względem P. vulgaris."},{"id":"gn23","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"M","d":4,"title":"Dlaczego MR i VP nie mają takiego zastosowania do P. aeruginosa jak do typowych Enterobacterales?","options":["P. aeruginosa nie ma żadnych procesów oddechowych.","Są interpretowane jako wskaźniki dróg fermentacji glukozy, a P. aeruginosa jej nie fermentuje.","Piocyjanina oznacza dodatni VP niezależnie od metabolizmu.","Testy określają wyłącznie obecność białka A.","P. aeruginosa jest zawsze Gram-dodatnia."],"key":1,"why":"Oksydacyjne wykorzystanie glukozy różni się od jej fermentacji. W tabeli ćwiczeń MR i VP oznaczono jako nieadekwatne w tym różnicowaniu."},{"id":"gn24","section":"gn","topic":"IMViC i interpretacja profilu","source":"GN 10–14, 19","kind":"O","d":4,"title":"Dwie różowe kolonie mają identyczny wynik oksydazy. Wyjaśnij, które dodatkowe obserwacje mogą rozdzielić typową E. coli i K. pneumoniae.","model":"Oba gatunki zwykle fermentują laktozę i są oksydazo-ujemne. E. coli ma typowy IMViC ++−− i zwykle jest ruchliwa. K. pneumoniae ma typowy IMViC −−++ i jest nieruchliwa, często o śluzowych koloniach. Ocenia się zestaw cech.","criteria":["Wymieniam wspólne cechy.","Zestawiam kompletne profile.","Uwzględniam ruch lub śluzowatość.","Zaznaczam, że profile są typowe."]},{"id":"gn25","section":"gn","topic":"H₂S i rozpełzanie","source":"GN 15–16, 19","kind":"M","d":3,"title":"Co jest przyczyną czarnego osadu w klasycznym teście H₂S z solami żelaza?","options":["Hemoliza przez czynnik CAMP.","Reakcja siarkowodoru z żelazem i wytrącenie czarnego siarczku.","Wytworzenie indolu po rozpadzie tryptofanu.","Spadek pH poniżej 4,4 i zmiana czerwieni metylowej.","Powstanie barwnika po utlenieniu TMPD."],"key":1,"why":"Czarny osad potwierdza odpowiednią reakcję chemiczną w teście. H₂S produkują również m.in. Proteus i część Citrobacter, więc nie jest to swoiste dla Salmonella."},{"id":"gn26","section":"gn","topic":"H₂S i rozpełzanie","source":"GN 15–16, 19","kind":"M","d":3,"title":"Jakie znaczenie ma koncentryczny, rozpełzający wzrost na płytce z mieszaną próbką?","options":["Może przykrywać inne kolonie i utrudniać ich izolację lub liczenie.","Potwierdza, że próbka zawiera tylko P. mirabilis.","Wskazuje, że komórki są całkowicie nieruchliwe.","Rozróżnia S. aureus od S. lugdunensis.","Wyklucza pałeczki Gram-ujemne."],"key":0,"why":"Komórki rozpełzające migrują po powierzchni. Zmiana wyglądu płytki może maskować obecność innych drobnoustrojów."},{"id":"gn27","section":"gn","topic":"H₂S i rozpełzanie","source":"GN 15–16, 19","kind":"M","d":4,"title":"Dlaczego CLED jest omawiane przy moczu zawierającym rozpełzający Proteus?","options":["CLED nadaje wszystkim bakteriom ruchliwość.","CLED wykrywa wyłącznie czynnik V.","CLED blokuje wszelki wzrost Proteus przy zachowaniu wzrostu Salmonella.","CLED zamienia H₂S w indol.","Ograniczona zawartość elektrolitów zmniejsza rozpełzanie i pozwala ocenić osobne kolonie."],"key":4,"why":"CLED ogranicza rozpełzanie, co pomaga odczytywać posiew moczu. Brak rozpełzania na tym podłożu nie oznacza braku ruchliwości."},{"id":"gn28","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 14, 17–20","kind":"M","d":3,"title":"Kiedy kategoria Enterosystem 18R może być przydatna według materiału i producenta?","options":["Jako metoda z wyboru dla typowej oksydazo-dodatniej P. aeruginosa.","Do ustalenia, czy dodatni posiew moczu oznacza objawowe ZUM.","Do identyfikacji każdego izolatu na podstawie koloru jednej studzienki.","Do oznaczenia MIC u gronkowców.","Przy identyfikacji odpowiednich oksydazo-ujemnych pałeczek Gram-ujemnych, z wiarygodnymi reakcjami i właściwą tabelą."],"key":4,"why":"Zakres zestawu obejmuje odpowiednie pałeczki oksydazo-ujemne. Ujemna oksydaza sama nie rozstrzyga przydatności panelu dla każdego niefermentującego."},{"id":"gn29","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 14, 17–20","kind":"M","d":4,"title":"Która informacja prawidłowo koryguje opis IMViC na slajdzie 14?","options":["MR jest studzienką 11, a indol 6.","IND i VP są dwoma nazwami tej samej studzienki.","Panel zawiera tylko klasyczny MR i nie obejmuje IND.","Rozkład laktozy zastępuje wszystkie cztery reakcje IMViC w interpretacji.","Panel zawiera IND, VP i CIT, a klasyczny test MR nie jest osobną reakcją w 18R."],"key":4,"why":"W numeracji producenta IND to 11, VP 10, CIT 6. MR nie figuruje w wykazie 18 reakcji."},{"id":"gn30","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 14, 17–20","kind":"M","d":3,"title":"Co oznacza cyfra 0 w trójce panelu zapisanej metodą wag 1, 2 i 4?","options":["Wszystkie trzy reakcje są dodatnie.","Brakuje wyniku drugiej reakcji.","Trzecia reakcja jest dodatnia, pozostałe ujemne.","Wszystkie trzy reakcje dają wynik wątpliwy.","Wszystkie trzy reakcje są ujemne, o ile wyniki są dostępne i wiarygodne."],"key":4,"why":"Cyfra 0 jest prawidłowym elementem kodu i wynika z sumy trzech zer. Brak odczytu oznacza inną sytuację."},{"id":"gn31","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 14, 17–20","kind":"M","d":4,"title":"W raporcie kod ma pięć znaków, bo program usunął początkowe zero. Co jest właściwą poprawką?","options":["Z założenia zmienić pierwszą cyfrę na 1.","Podzielić pozostałe cyfry przez 10.","Traktować kod jako liczbę i pominąć pierwszą grupę.","Przyjąć, że pierwsza trójka była dodatnia.","Przechowywać i przedstawiać kod jako sześć znaków, także gdy zaczyna się od 0."],"key":4,"why":"Każda z sześciu cyfr odpowiada konkretnej pozycji grupy. Zero jest znaczące jako zapis trzech ujemnych reakcji."},{"id":"gn32","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 14, 17–20","kind":"O","d":4,"title":"W jednej trójce odczyt to +, ?, +. Opisz, jakie cyfry są możliwe i jak postąpić z niepełnym profilem.","model":"Pozycje pierwsza i trzecia wnoszą 1 + 4 = 5. Jeśli druga jest ujemna, cyfra to 5. Jeśli dodatnia, cyfra to 7. Brakujący wynik należy wyjaśnić, a kod pozostawić nieustalony do czasu wiarygodnego odczytu.","criteria":["Obliczam podstawę 5.","Podaję kandydatów 5 i 7.","Nie utożsamiam braku wyniku z wynikiem ujemnym.","Wyjaśniam konsekwencję dla przypisania kodu."]},{"id":"gn33","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 17–18","kind":"N","d":3,"title":"Trzecia grupa (studzienki 7–9) ma wyniki +, +, −. Oblicz cyfrę tej grupy.","answer":"3","tolerance":0.0,"unit":"","hint":"Przypisz pozycjom od lewej wartości 1, 2 i 4.","steps":["Pierwszy plus = 1.","Drugi plus = 2.","Minus = 0, zatem 1 + 2 + 0 = 3."],"trap":"Waga 4 dotyczy trzeciej pozycji, choć grupa jest grupą numer 3."},{"id":"gn34","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 17–18","kind":"N","d":4,"title":"W sześciu grupach uzyskano +++, −−−, −−−, −++, +−+, −+−. Podaj pełny sześciocyfrowy kod 18R.","answer":"700652","tolerance":0.0,"unit":"kod","hint":"Każdą trójkę koduj osobno z wagami 1, 2, 4.","steps":["Kolejne sumy to 7, 0, 0, 6, 5 i 2.","Zapisz cyfry obok siebie w pierwotnej kolejności: 700652.","Jest to przykładowy kod E. coli w broszurze producenta."],"trap":"Kod jest ciągiem sześciu znaków. Nie sumuj cyfr między grupami."},{"id":"gn35","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 17–18","kind":"N","d":4,"title":"W ćwiczeniu przesiewowym otrzymano grupy −−−, −+−, +−+, −−+, +++, ++−. Podaj sześciocyfrowy kod, zachowując pozycje grup.","answer":"025473","tolerance":0.0,"unit":"kod","hint":"Pierwsza grupa daje prawidłową cyfrę 0.","steps":["Wyniki grup to 0, 2, 5, 4, 7 i 3.","Zapis w kolejności grup daje 025473.","To ćwiczenie kodowania, bez przypisania gatunku."],"trap":"Nie zapisuj odpowiedzi jako 25473. Straciłaby pierwszą grupę."},{"id":"gn36","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 17–18","kind":"N","d":4,"title":"W pokazowym profilu Proteus mirabilis 463400, ile spośród 18 reakcji jest dodatnich?","answer":"6","tolerance":0.0,"unit":"","hint":"Rozpisz każdą cyfrę jako sumę różnych wag 1, 2 i 4.","steps":["4 daje jeden plus. 6 = 2 + 4 daje dwa.","3 = 1 + 2 daje dwa, a 4 daje jeden.","Oba zera dają po zero. Łącznie 1 + 2 + 2 + 1 = 6."],"trap":"Nie dodawaj cyfr kodu. Każda cyfra jest maską reakcji, nie liczbą plusów."},{"id":"gn37","section":"gn","topic":"Panel Enterosystem 18R","source":"GN 17–18","kind":"N","d":4,"title":"W zapisie 642452 zamieniono drugi wynik czwartej grupy z ujemnego na dodatni. Pozostałe wyniki się nie zmieniły. Jaki jest nowy kod?","answer":"642652","tolerance":0.0,"unit":"kod","hint":"Czwarta cyfra jest sumą wag reakcji 10–12.","steps":["Czwarta cyfra to 4, zatem dodatnia jest dotąd tylko pozycja 3.","Dodanie drugiej pozycji daje 4 + 2 = 6.","Wymień wyłącznie czwartą cyfrę, uzyskując 642652."],"trap":"Zmodyfikowany kod służy temu ćwiczeniu. Do przypisania taksonu potrzebny jest pełny wiarygodny profil i tabela."},{"id":"p01","section":"p","topic":"Przedanalityka i automatyzacja","source":"P 3–10, 36–38","kind":"M","d":3,"title":"W próbce moczu, która długo stała poza dopuszczalnymi warunkami, uzyskano wynik ilościowy nieproporcjonalnie wysoki. Który błąd mógł go bezpośrednio wywołać?","options":["Nadmierne odbarwianie preparatu Grama.","Namnożenie drobnoustrojów w próbce po pobraniu.","Zahamowanie wzrostu przez antybiotyk podany przed pobraniem.","Zbyt mała objętość krwi w butelce do posiewu.","Brak rozpuszczalności w żółci wyizolowanych bakterii."],"key":1,"why":"Wzrost liczby bakterii między pobraniem a analizą może zawyżyć CFU/ml. Antybiotyk częściej sprzyja wynikowi fałszywie ujemnemu."},{"id":"p02","section":"p","topic":"Przedanalityka i automatyzacja","source":"P 3–10, 36–38","kind":"M","d":4,"title":"W skierowaniu „rana” brakuje miejsca i informacji o sposobie pobrania. Dlaczego zmienia to możliwość interpretacji wyniku?","options":["Wynik pozostaje swoisty dla patogenu bez danych o próbce.","Miejsce jest ważne tylko w serologii.","Każda rana powinna mieć ten sam dozwolony próg CFU/ml.","Nie wiadomo, czy badano wiarygodny materiał z ogniska, czy mikrobiotę powierzchni.","Antybiogram automatycznie rozstrzyga źródło drobnoustroju."],"key":3,"why":"Dokładne miejsce, rodzaj materiału, czas pobrania, podejrzenie kliniczne i wcześniejsze leczenie wpływają na przydatność oraz interpretację badania."},{"id":"p03","section":"p","topic":"Przedanalityka i automatyzacja","source":"P 3–10, 36–38","kind":"M","d":4,"title":"Na dyżurze trafia próbka z identyfikatorem sprzecznym ze skierowaniem. Jak postąpić w granicach systemu jakości?","options":["Przepisać samodzielnie identyfikator ze skierowania.","Wstrzymać rutynowy obieg i rozwiązać rozbieżność zgodnie z procedurą identyfikacji próbki.","Wykonać posiew i usunąć etykietę.","Przypisać próbkę pacjentowi o zbliżonym nazwisku.","Przyjąć, że godzina pobrania pozwala ustalić tożsamość."],"key":1,"why":"Nieprawidłowa identyfikacja może przypisać wynik innej osobie. Przy materiale niepowtarzalnym decyzję o dalszym postępowaniu prowadzi laboratorium zgodnie ze swoją procedurą."},{"id":"p04","section":"p","topic":"Przedanalityka i automatyzacja","source":"P 3–10, 36–38","kind":"M","d":3,"title":"Po czym rozpoznać, że opis dotyczy WASP, a nie aparatu do posiewów krwi ani VITEK?","options":["System porównuje widmo mas do biblioteki.","System mierzy sygnał CO₂ wewnątrz butelek.","System wyłącznie odczytuje sekwencje DNA z wymazów.","System automatyzuje m.in. nanoszenie próbek na płytki i rozprowadzanie materiału kalibrowaną ezą.","System zastępuje decyzję, czy izolat jest kontaminantem."],"key":3,"why":"WASP automatyzuje obsługę kompatybilnych próbek. BacT/ALERT i BACTEC sygnalizują wzrost, a VITEK służy m.in. do identyfikacji i oceny lekowrażliwości."},{"id":"p05","section":"p","topic":"Przedanalityka i automatyzacja","source":"P 3–10, 36–38","kind":"M","d":3,"title":"Która cecha próbki utrudnia wykonanie posiewu automatycznego w systemie z prezentacji?","options":["Dostateczna ilość płynnej próbki.","Tkanka w pojemniku, która wymaga przygotowania i obsługi ręcznej.","Informacja o źródle materiału dostępna w systemie.","Czytelny kod kreskowy.","Płynna próbka w pojemniku zgodnym z wykazem pracowni."],"key":1,"why":"Automat ma wymagania dotyczące pojemnika, objętości, identyfikacji i konsystencji. Tkanka oraz bardzo mała próbka mogą wymagać pracy ręcznej."},{"id":"p06","section":"p","topic":"Przedanalityka i automatyzacja","source":"P 3–10, 36–38","kind":"M","d":3,"title":"Który materiał jest nieodpowiedni do klasycznego posiewu tkanki, choć nadaje się do wielu badań histopatologicznych?","options":["Aspirat z głębi ogniska.","Płyn natywny w jałowym naczyniu.","Tkanka utrwalona w formalinie.","Tkanka dostarczona w jałowym pojemniku według zasad pracowni.","Tkanka okołoprotezowa w oddzielnym pojemniku."],"key":2,"why":"Formalinę wykorzystuje się do utrwalania histologicznego. Jeśli zlecono histologię i posiew, materiał planuje się oddzielnie."},{"id":"p07","section":"p","topic":"Przedanalityka i automatyzacja","source":"P 3–10, 36–38","kind":"O","d":4,"title":"Rozdziel trzy typy konsekwencji przedanalitycznych: wcześniejszy antybiotyk, wymaz z powierzchni rany i brak zgodnej etykiety.","model":"Antybiotyk może obniżyć wykrywalność w posiewie. Powierzchowny wymaz może wykazać kolonizację lub kontaminację zamiast etiologii ogniska. Niezgodna etykieta uniemożliwia bezpieczne przypisanie wyniku bez wyjaśnienia.","criteria":["Wskazuję możliwy wynik fałszywie ujemny.","Omawiam problem miejsca pobrania.","Wskazuję ryzyko przypisania wyniku innej osobie.","Podaję, dlaczego problemów nie naprawia sam analizator."]},{"id":"p08","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"M","d":3,"title":"Który duet prawidłowo opisuje zasadę sygnalizacji BacT/ALERT i BACTEC z wykładu?","options":["Oba mierzą wyłącznie pH moczu.","BacT/ALERT — fluorescencja; BACTEC — katalaza.","Oba systemy identyfikują gatunek na podstawie widma MALDI.","BacT/ALERT — sygnał kolorymetryczny; BACTEC — fluorescencyjny, oba związane z CO₂.","BacT/ALERT mierzy indol, BACTEC barwniki piocyjaniny."],"key":3,"why":"Zmiana optyczna sygnalizuje metabolizm i wzrost w butelce. Nie stanowi nazwy gatunku."},{"id":"p09","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"M","d":4,"title":"Aparat sygnalizuje dodatnią butelkę, a bezpośredni Gram pokazuje fioletowe ziarniaki w gronach. Który komunikat jest na tym etapie uzasadniony?","options":["Potwierdzenie MRSA wyłącznie z preparatu.","Wstępny wynik morfologiczny, z identyfikacją i lekowrażliwością w toku.","Rozpoznanie S. aureus i jego MIC na podstawie czasu dodatniości.","Wykluczenie bakteriemii, dopóki nie podano wyniku antybiogramu.","Pewna kontaminacja niezależnie od gatunku."],"key":1,"why":"Sygnał i morfologia są wstępne. Identyfikacja oraz lekowrażliwość wymagają osobnego potwierdzenia."},{"id":"p10","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"M","d":4,"title":"Dwa niezależne zestawy pełnej objętości zastąpiono jednym skąpo napełnionym. Co traci się jednocześnie?","options":["Czułość oraz możliwość porównania niezależnych zestawów przy ocenie kontaminacji.","Możliwość rozróżnienia DNA i RNA w wirusologii.","Wyłącznie jedno z dwóch oznaczeń lekowrażliwości w tej samej butelce.","Tylko odczyt antygenu moczowego.","Jedynie czas odbarwiania Grama."],"key":0,"why":"Przy skąpej bakteriemii objętość wpływa na szansę wykrycia. Wyniki różnych zestawów pomagają odróżnić rzeczywiste zakażenie od kontaminacji."},{"id":"p11","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"M","d":3,"title":"Który błąd najlepiej tłumaczy wprowadzenie mikrobioty skóry do posiewu?","options":["Przekazanie informacji o wcześniejszym antybiotyku.","Niezależne oznaczenie miejsca pobrania na próbce.","Sprawdzenie nazwy i rodzaju butelki.","Ponowny dotyk niejałowym palcem miejsca po przygotowaniu skóry.","Ocena objętości w butelce."],"key":3,"why":"Antyseptyka, jałowy sprzęt i ograniczenie ponownego dotykania miejsca pobrania zmniejszają kontaminację."},{"id":"p12","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"M","d":4,"title":"Dlaczego prezentacja rozróżnia kolejność butelek dla bezpośredniego zestawu skrzydełkowego i transferu ze strzykawki?","options":["W strzykawce krew automatycznie staje się materiałem jałowym.","Technika pobrania zmienia antygeny wykrywane we krwi.","Powietrze w przewodzie lub przy tłoku może trafić do innej butelki. Kolejność zależy od systemu i procedury.","Kolejność rozstrzyga, jaki organizm zidentyfikuje MALDI.","W obu technikach wyłącznie kolor korka determinuje kolejność."],"key":2,"why":"Na slajdzie 17 dla motylka przewidziano najpierw butelkę tlenową, a dla transferu ze strzykawki zastosowano inną kolejność. Dobór ustala procedura pracowni i instrukcja sprzętu."},{"id":"p13","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"M","d":4,"title":"Dodatniość próbki z cewnika o ponad 2 godziny wcześniej niż próbki obwodowej jest interpretowalna w którym przypadku?","options":["Brakuje opisu, która próbka pochodzi z cewnika.","Pobrano porównywalne próbki równolegle i wykryto ten sam drobnoustrój.","Próbki pobrano o różnych porach i uzyskano różne gatunki.","Dodatnia jest wyłącznie butelka z końcówką usuniętego cewnika.","Butelki mają nieznane objętości, lecz ten sam kolor korka."],"key":1,"why":"Kryterium DTP dotyczy porównywalnych próbek z cewnika i żyły obwodowej. Sam odstęp czasu między dowolnymi dodatnimi butelkami nie wystarcza."},{"id":"p14","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"M","d":4,"title":"W posiewie krwi tylko jedna z kilku butelek dała S. aureus. Co jest najważniejsze przy interpretacji?","options":["Pilnie ocenić wynik jako potencjalnie istotny klinicznie.","Automatycznie zakwalifikować jako kontaminację.","Uznać każdą późną dodatniość za błąd techniczny.","Zamienić identyfikację na S. epidermidis.","Wnioskować o braku zakażenia, ponieważ istnieją butelki ujemne."],"key":0,"why":"S. aureus w krwi wymaga poważnego potraktowania. U typowych komensali skórnych pojedynczy wynik częściej bywa kontaminacją, ale zależy to od sytuacji."},{"id":"p15","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"M","d":4,"title":"U chorego z podejrzeniem wstrząsu septycznego pobranie kolejnej próbki miałoby istotnie opóźnić terapię. Jaka zasada ma pierwszeństwo?","options":["Posiew jest po antybiotyku zawsze bezwartościowy.","Pobrania przed antybiotykiem są pożądane, jeśli nie opóźniają istotnie rozpoczęcia leczenia.","Należy czekać na szczyt gorączki, niezależnie od stanu.","Leczenie trzeba wstrzymać do uzyskania identyfikacji gatunku.","Należy czekać na wynik lekowrażliwości."],"key":1,"why":"Wytyczne sepsy uzależniają pobranie przed leczeniem od braku istotnej zwłoki. Antybiotyk zmniejsza szansę dodatniego posiewu, ale nie wyklucza diagnostyki."},{"id":"p16","section":"p","topic":"Posiew krwi","source":"P 12–19, 38","kind":"O","d":4,"title":"Dlaczego dwa posiewy z różnych wkłuć są bardziej informacyjne niż dwa powtórzenia badania tej samej porcji krwi?","model":"Niezależne wkłucia umożliwiają porównanie wyników i ocenę ewentualnej przypadkowej kontaminacji. Zwiększają łączną pobraną objętość, jeśli zestawy zostaną prawidłowo napełnione. Dwa testy tej samej próbki nie odtwarzają niezależności pobrań.","criteria":["Odróżniam zestaw od butelki.","Wyjaśniam znaczenie niezależnego źródła.","Łączę objętość z czułością.","Ograniczam wniosek o kontaminacji do obrazu klinicznego i gatunku."]},{"id":"p17","section":"p","topic":"Mocz","source":"P 21–22, 36","kind":"M","d":3,"title":"Jaki jest główny cel pobrania środkowego strumienia do posiewu?","options":["Ustalenie dokładnego progu dla każdej grupy pacjentów.","Ujednolicenie znacznych różnic objętości krwi.","Ograniczenie domieszki mikrobioty okolicy ujścia cewki.","Wymuszenie dodatniej ureazy.","Wykazanie toksyn C. difficile."],"key":2,"why":"Pierwsza porcja może zawierać zanieczyszczenia z okolicy ujścia. Środkowy strumień zmniejsza to źródło błędu."},{"id":"p18","section":"p","topic":"Mocz","source":"P 21–22, 36","kind":"M","d":4,"title":"Pobrano mocz z worka zbiorczego u pacjenta z cewnikiem. Dlaczego wynik dodatni jest trudny do interpretacji?","options":["Wynik dodatni wyklucza kolonizację cewnika.","Wynik oznacza, że drobnoustrój na pewno pochodzi z krwi.","Worek zwiększa swoistość dla ZUM w porównaniu z właściwym portem.","Próbka może odzwierciedlać biofilm i namnażanie w systemie, a nie wiernie reprezentować zawartości pęcherza.","Tylko liczba litrów w worku wpływa na przydatność wyniku."],"key":3,"why":"Moczu do posiewu nie pobiera się z worka zbiorczego. U cewnikowanych znaczenie ma właściwe miejsce pobrania oraz kontekst objawów."},{"id":"p19","section":"p","topic":"Mocz","source":"P 21–22, 36","kind":"M","d":4,"title":"Posiew z woreczka przyklejonego niemowlęciu jest dodatni. Które stwierdzenie jest najlepiej uzasadnione?","options":["Każdy wyhodowany komensal dowodzi odmiedniczkowego zapalenia nerek.","Pozytywny wynik jest równie swoisty jak właściwie pobrana aspiracja nadłonowa.","Ryzyko kontaminacji jest wysokie i taki wynik wymaga wiarygodniejszego materiału do potwierdzenia.","Wystarczy do definitywnego rozpoznania ZUM.","Sposób pobrania pozostaje bez znaczenia dla progu i interpretacji."],"key":2,"why":"Woreczek podnosi ryzyko domieszki mikrobioty skóry. Interpretacja zależy także od badania moczu i objawów."},{"id":"p20","section":"p","topic":"Mocz","source":"P 21–22, 36","kind":"M","d":4,"title":"Bezobjawowa bakteriuria i ropomocz występują u chorego z przewlekłym cewnikiem. Która zasada jest zgodna z wytycznymi?","options":["Ropomocz zawsze wymaga antybiotykoterapii.","Ropomocz sam nie zmienia bezobjawowej bakteriurii w objawowe ZUM.","Bakteriuria u osoby z cewnikiem nigdy nie występuje bez zakażenia objawowego.","Wyjątek obejmuje wszystkie operacje niezależnie od miejsca.","Ciąża nie ma znaczenia dla postępowania z bezobjawową bakteriurią."],"key":1,"why":"Bezobjawowej bakteriurii zwykle się nie leczy. Typowe wyjątki to ciąża i określone zabiegi endourologiczne z urazem błony śluzowej."},{"id":"p21","section":"p","topic":"Mocz","source":"P 21–22, 36","kind":"O","d":4,"title":"Wyjaśnij, dlaczego raport 10⁴ CFU/ml z moczu bez opisu pobrania nie wystarcza do rozpoznania ZUM.","model":"Znaczenie wyniku zależy m.in. od objawów, sposobu pobrania, rodzaju izolatu i składu posiewu. Przechowywanie może zmienić liczbę CFU. Te same CFU/ml mogą mieć inne znaczenie w moczu ze środkowego strumienia i w próbce pobranej od osoby z cewnikiem.","criteria":["Uwzględniam objawy.","Uwzględniam technikę pobrania.","Uwzględniam liczbę lub rodzaj izolatów i jakość próbki.","Nie traktuję jednego progu jako uniwersalnego."]},{"id":"p22","section":"p","topic":"Drogi oddechowe","source":"P 24–25, 36","kind":"M","d":3,"title":"Dlaczego wymaz z języka jest słabym substytutem wymazu z gardła w diagnostyce anginy paciorkowcowej?","options":["Język jest zwykle całkowicie jałowy.","Antygeny grupy A powstają tylko po przejściu przez nos.","Wymaz z gardła służy wyłącznie diagnostyce wirusowej.","Wymaz z języka oznacza materiał z dolnych dróg oddechowych.","Reprezentuje inną okolicę i może zawierać nieistotną mikrobiotę jamy ustnej."],"key":4,"why":"Materiał z migdałków i tylnej ściany gardła lepiej reprezentuje podejrzane ognisko."},{"id":"p23","section":"p","topic":"Drogi oddechowe","source":"P 24–25, 36","kind":"M","d":4,"title":"W preparacie plwociny stwierdzono wiele komórek nabłonka płaskiego i mało neutrofilów. Co najlepiej wyjaśnia ten profil u chorego bez neutropenii?","options":["Jednoznaczny wynik dla C. difficile.","Pewne zakażenie dolnych dróg oddechowych.","Dużą domieszkę śliny i materiału z jamy ustnej.","Dobrą reprezentatywność próbki dla dolnych dróg oddechowych.","Obecność PMR w próbce."],"key":2,"why":"Komórki nabłonka płaskiego przemawiają za domieszką jamy ustnej. Wymagania oceny zależą od celu badania i procedury."},{"id":"p24","section":"p","topic":"Drogi oddechowe","source":"P 24–25, 36","kind":"M","d":4,"title":"U chorego z głęboką neutropenią plwocina zawiera mało neutrofilów. Dlaczego mechaniczne zastosowanie kryterium z progiem neutrofilów grozi błędem?","options":["Mała liczba neutrofilów może odzwierciedlać stan chorego, nawet jeśli próbka nie jest śliną.","Neutropenia uniemożliwia wykrycie jakiegokolwiek drobnoustroju.","Neutropenia zawsze powoduje nadmiar nabłonka płaskiego.","Niska liczba neutrofilów dowodzi kontaminacji bez wyjątków.","Każdą plwocinę od chorego z neutropenią traktuje się jak BAL."],"key":0,"why":"Trzeba odnieść preparat do stanu pacjenta. Ocena nabłonka i innych cech może być wtedy bardziej informacyjna."},{"id":"p25","section":"p","topic":"Drogi oddechowe","source":"P 24–25, 36","kind":"M","d":4,"title":"Dwa wyniki to 2 × 10⁴ CFU/ml. Pierwszy to aspirat tchawiczy, drugi BAL. Jak wypadają wobec progów ze slajdu 25?","options":["Nie da się porównać z tabelą mimo podanej metody i jednostek.","BAL osiąga próg z tabeli, aspirat tchawiczy pozostaje poniżej.","Oba są powyżej odpowiednich progów.","Tylko aspirat tchawiczy osiąga próg.","Oba są poniżej odpowiednich progów."],"key":1,"why":"W tabeli BAL ma próg 10⁴ CFU/ml, a TA 10⁵ CFU/ml. To porównanie liczb, a rozpoznanie wymaga też kontekstu klinicznego."},{"id":"p26","section":"p","topic":"Drogi oddechowe","source":"P 24–25, 36","kind":"M","d":4,"title":"Jak interpretować obecność Candida w plwocinie lub BAL bez innych dowodów inwazji?","options":["Wykrycie Candida dowodzi złego pojemnika.","Candida z dróg oddechowych zawsze odpowiada za zapalenie płuc.","Wynik oznacza automatycznie obecność Candida we krwi.","Każdy izolat z BAL dowodzi inwazyjnej kandydozy.","Najczęściej kolonizacja. Sam wynik nie ustala rozpoznania inwazyjnej kandydozy płuc."],"key":4,"why":"Znaczenie izolacji w materiale oddechowym różni się od krwi. Wysokie ryzyko kliniczne uzasadnia ocenę innych dowodów."},{"id":"p27","section":"p","topic":"Drogi oddechowe","source":"P 24–25, 36","kind":"O","d":4,"title":"Porównaj wymaz z gardła, próbkę z nosogardła i BAL w trzech celach: GAS, wczesny krztusiec i badanie dolnych dróg oddechowych.","model":"Wymaz z migdałków i tylnej ściany gardła jest odpowiedni dla GAS. Próbka z nosogardła jest właściwa do PCR krztuśca. BAL reprezentuje dolne drogi oddechowe i może być oceniany ilościowo, z uwzględnieniem konkretnej metody i kontekstu.","criteria":["Dobieram wymaz z gardła do GAS.","Dobieram nosogardło i PCR do krztuśca.","Łączę BAL z dolnymi drogami oddechowymi.","Unikam przypisywania jednego progu wszystkim materiałom."]},{"id":"p28","section":"p","topic":"Rany i materiały jałowe","source":"P 27–31, 36","kind":"M","d":3,"title":"Który materiał najlepiej reprezentuje głębokie zakażenie przy klinicznie zakażonej ranie?","options":["Wymaz z opatrunku po jego zdjęciu.","Wymaz z dowolnej kolonizowanej błony śluzowej.","Tkanka lub aspirat z ogniska.","Końcówka zużytego drenu.","Wymaz z nieoczyszczonej powierzchni skóry obok."],"key":2,"why":"Tkanka lub aspirat z miejsca procesu chorobowego mają większą wartość etiologiczną niż powierzchowny materiał."},{"id":"p29","section":"p","topic":"Rany i materiały jałowe","source":"P 27–31, 36","kind":"M","d":4,"title":"Dlaczego suchy powierzchowny wymaz jest trudny do interpretacji przy podejrzeniu głębokiego zakażenia beztlenowego?","options":["Wymaz z powierzchni mierzy głębokość ogniska.","Wykrywa wszystkie głębokie gatunki z równą czułością.","Wynik klasycznej oksydazy automatycznie koryguje stratę próbki.","Może wykazywać mikrobiotę powierzchni, a niewłaściwe warunki zwiększają ryzyko wyniku fałszywie ujemnego dla beztlenowców.","Ujemny wynik wyklucza martwicze zakażenie."],"key":3,"why":"Znaczenie mają reprezentatywność i sposób przekazania materiału. Głęboką próbkę obsługuje właściwa pracownia zgodnie z własną procedurą."},{"id":"p30","section":"p","topic":"Rany i materiały jałowe","source":"P 27–31, 36","kind":"M","d":4,"title":"Dlaczego przy podejrzeniu zakażenia okołoprotezowego kilka niezależnych próbek tkanek może pomóc w ocenie wyniku?","options":["Wynik dodatni u wszystkich próbek automatycznie oznacza kolonizację.","Wielokrotne pobranie daje pewność mimo każdego błędu oznakowania.","Każdą próbkę można traktować jako część jednej wymieszanej porcji bez utraty informacji.","Jeden wymaz z opatrunku ma tę samą zdolność lokalizowania zakażenia.","Powtarzalna izolacja tego samego drobnoustroju z reprezentatywnych tkanek wspiera ustalenie etiologii."],"key":4,"why":"Oddzielne oznaczenie pozwala ocenić zgodność wyników. Dodatkowo liczy się jakość materiału i obraz kliniczny."},{"id":"p31","section":"p","topic":"Rany i materiały jałowe","source":"P 27–31, 36","kind":"M","d":4,"title":"Co ogranicza ocenę płynu ze stawu, jeśli całość przekazano jedynie w butelce hodowlanej?","options":["Próbka w butelce dowodzi zakażenia niezależnie od wyniku.","Preparat bezpośredni zawsze można odtworzyć z etykiety butelki.","Brak odrębnej próbki natywnej utrudnia analizę bezpośrednią, np. ocenę Grama z płynu.","Płyn można zastąpić identycznym wynikiem z opatrunku.","W butelce nie można wykryć wzrostu żadnego drobnoustroju."],"key":2,"why":"Butelka i materiał natywny pełnią różne funkcje. Próbkę natywną można ocenić metodami bezpośrednimi."},{"id":"p32","section":"p","topic":"Rany i materiały jałowe","source":"P 27–31, 36","kind":"M","d":4,"title":"Przy podejrzeniu bakteryjnego ZOMR wynik ujemny posiewu PMR pojawia się po wcześniejszej antybiotykoterapii. Co z tego wynika?","options":["Ujemny posiew jest równoznaczny z ujemnym PCR.","Należy zignorować wynik posiewu krwi.","Ujemny posiew ma ograniczoną zdolność wykluczania zakażenia. Trzeba uwzględnić obraz i inne badania.","Antybiotyk nie może wpływać na zdolność wykrycia wzrostu.","ZOMR jest wykluczone bez względu na cytozę i dane kliniczne."],"key":2,"why":"Leczenie może obniżać czułość posiewu. PCR, preparat, posiew krwi i parametry płynu wnoszą różne informacje."},{"id":"p33","section":"p","topic":"Rany i materiały jałowe","source":"P 27–31, 36","kind":"O","d":4,"title":"Co uzgodnić z laboratorium, gdy przy podejrzeniu ZOMR dostępna jest bardzo mała objętość PMR?","model":"Zgłosić pilność i uzgodnić priorytet badań według klinicznych potrzeb i wymaganej objętości. Zgłosić wcześniejszy antybiotyk i sprawdzić, czy są inne materiały, np. posiew krwi. Rozdział na probówki i sposób przekazania wynikają z procedury miejscowej.","criteria":["Zaznaczam pilność.","Ustalam priorytet badań zamiast przypadkowego dzielenia.","Uwzględniam wcześniejsze leczenie.","Odnoszę się do posiewu krwi i procedury pracowni."]},{"id":"p34","section":"p","topic":"Kał, wirusologia i mykologia","source":"P 33–36","kind":"M","d":3,"title":"Która próbka najlepiej odpowiada rutynowej diagnostyce w kierunku C. difficile u pacjenta z nową, niewyjaśnioną biegunką?","options":["Próbka surowicy na GDH.","Nieformowany kał przy zgodnych wskazaniach klinicznych.","Kał uformowany od ozdrowieńca jako kontrola.","Wymaz z gardła.","Mocz ze środkowego strumienia."],"key":1,"why":"C. difficile może kolonizować bez objawów. Badanie objawowych osób z odpowiednim materiałem zwiększa kliniczną użyteczność wyniku."},{"id":"p35","section":"p","topic":"Kał, wirusologia i mykologia","source":"P 33–36","kind":"M","d":4,"title":"GDH jest dodatni, test toksyny w kale ujemny, a NAAT wykazuje gen toksyny. Który wniosek jest właściwy?","options":["Wyniki są niemożliwe do równoczesnego uzyskania.","Dodatni GDH sam dowodzi ciężkiego zapalenia jelita.","Udowodniono obecność aktywnej toksyny w badanej próbce.","Ujemna toksyna wyklucza wynik testu genetycznego.","Wykryto toksynotwórczy potencjał drobnoustroju. Rozpoznanie czynnej choroby wymaga kontekstu klinicznego i algorytmu pracowni."],"key":4,"why":"GDH i NAAT nie mierzą tego samego co test wolnej toksyny. NAAT może być dodatni przy kolonizacji."},{"id":"p36","section":"p","topic":"Kał, wirusologia i mykologia","source":"P 33–36","kind":"M","d":4,"title":"Kiedy dodatni wymaz przesiewowy w kierunku VRE nie oznacza zakażenia?","options":["Gdy wykazuje kolonizację u osoby bez objawów w ramach kontroli epidemiologicznej.","Gdy badanie wykonano z krwi podczas stabilnej bakteriemii.","Gdy nie podano wyniku testu CAMP.","Tylko jeśli VRE jest wrażliwy na wankomycynę.","Jeśli w wymazie wykryto również gen oporności."],"key":0,"why":"Przesiew służy wykrywaniu nosicielstwa i kontroli transmisji. Podobna logika dotyczy odpowiednich badań przesiewowych dla CPE lub ESBL."},{"id":"p37","section":"p","topic":"Kał, wirusologia i mykologia","source":"P 33–36","kind":"M","d":3,"title":"Który dobór próbki i metody jest zgodny z celem badania?","options":["Surowica do serologii przeciwciał, a materiał do NAAT dobrany do konkretnej metody.","Każdy gen wirusowy oznacza się wyłącznie z kału.","Tkanka utrwalona w formalinie do standardowego posiewu grzybów.","Każdy suchy wymaz do każdej metody molekularnej.","Wyłącznie zwykły agar zamiast PCR dla wirusów oddechowych."],"key":0,"why":"Serologia i wykrywanie materiału genetycznego odpowiadają na różne pytania. Pojemnik i warunki dobiera się do konkretnego testu."},{"id":"p38","section":"p","topic":"Kał, wirusologia i mykologia","source":"P 33–36","kind":"M","d":4,"title":"Co najbardziej osłabia wniosek „ujemny posiew krwi wyklucza aspergilozę inwazyjną”?","options":["Galaktomannan jest testem swoistym dla każdego wirusa.","Aspergillus jest zawsze sprawcą kandydemii.","Ujemny posiew krwi dowodzi braku grzybów w każdym narządzie.","Jedynym właściwym badaniem jest ocena hemolizy β.","Rutynowy posiew krwi ma bardzo małą przydatność do jej wykluczania. Stosuje się zależnie od sytuacji inne dowody, m.in. galaktomannan i badania materiału z ogniska."],"key":4,"why":"Galaktomannan w surowicy lub BAL ma zastosowania zależne od populacji i kontekstu. Wykrywanie grzybów inwazyjnych wymaga właściwych metod."},{"id":"p39","section":"p","topic":"Kał, wirusologia i mykologia","source":"P 33–36","kind":"M","d":3,"title":"Który materiał najlepiej pasuje do badania mikologicznego zmiany skórnej podejrzanej o dermatofitozę?","options":["Wymaz z nosogardła.","Wyłącznie krew na posiew.","Kał z domieszką moczu.","Zeskrobiny z aktywnego brzegu zmiany.","Tkanka utrwalona w formalinie jako materiał do posiewu."],"key":3,"why":"Aktywny brzeg zmiany jest bardziej reprezentatywny w klasycznej diagnostyce dermatofitozy. W przypadku paznokci znaczenie ma materiał z zajętej płytki i spod paznokcia."},{"id":"p40","section":"p","topic":"Kał, wirusologia i mykologia","source":"P 33–36","kind":"O","d":4,"title":"Odnieś się do trzech dodatnich wyników: gen toksyny C. difficile bez biegunki, VRE w wymazie przesiewowym i Candida w plwocinie.","model":"Dodatni gen bez objawów może oznaczać kolonizację. VRE w przesiewie zwykle oznacza nosicielstwo. Candida w materiale oddechowym zwykle kolonizuje. W każdym przypadku ocenia się wskazania, jakość próbki i dowody choroby inwazyjnej odpowiednie dla sytuacji.","criteria":["Rozróżniam gen toksyny i chorobę.","Opisuję rolę przesiewu VRE.","Wyjaśniam częstą kolonizację Candida.","Wskazuję znaczenie objawów i lokalizacji."]},{"id":"p41","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"N","d":3,"title":"Automat naniósł 1 µl próbki nierozcieńczonej. Odczytano 68 rozdzielonych kolonii. Oszacuj liczbę jednostek tworzących kolonie na mililitr.","answer":"68000","tolerance":0.5,"unit":"CFU/ml","hint":"Przelicz 1 µl na mililitry.","steps":["1 µl = 0,001 ml.","Stężenie = 68 ÷ 0,001 ml = 68 000 CFU/ml.","Wartość zakłada odczyt policzalnej płytki i brak rozcieńczenia."],"trap":"Nie dziel przez 1000. Dziel przez 0,001 ml."},{"id":"p42","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"N","d":4,"title":"Z próbki rozcieńczonej dziesięciokrotnie automat naniósł 10 µl. Odczytano 84 kolonie. Ile było CFU/ml w materiale wyjściowym?","answer":"84000","tolerance":1.0,"unit":"CFU/ml","hint":"Najpierw policz wynik dla rozcieńczonej próbki.","steps":["10 µl = 0,010 ml.","84 ÷ 0,010 = 8400 CFU/ml w próbce rozcieńczonej.","Mnożymy przez 10, uzyskując 84 000 CFU/ml w materiale wyjściowym."],"trap":"Rozcieńczenie odwraca się przez mnożenie, a nie przez kolejne dzielenie."},{"id":"p43","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"N","d":3,"title":"Na płytce bez rozcieńczania jest 81 kolonii po naniesieniu 30 µl. Oblicz liczebność na mililitr.","answer":"2700","tolerance":1.0,"unit":"CFU/ml","hint":"30 µl to 0,030 ml.","steps":["81 ÷ 0,030 = 2700 CFU/ml.","Wynik zakłada, że każdą odrębną kolonię liczymy jako jedną CFU."],"trap":"Automatyczne mnożenie przez 1000 działa dla 1 µl, ale nie dla 30 µl."},{"id":"p44","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"N","d":3,"title":"W hipotetycznym zestawie są dwie butelki, po 8,5 ml w każdej. Ile łącznie pobrano w trzech identycznych zestawach?","answer":"51","tolerance":0.01,"unit":"ml","hint":"Zestaw zawiera dwie butelki.","steps":["3 × 2 = 6 butelek.","6 × 8,5 ml = 51 ml.","To obliczenie dla podanych danych, a nie zalecenie pobrania dla każdego pacjenta."],"trap":"Dwie butelki stanowią jeden zestaw."},{"id":"p45","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"N","d":4,"title":"Porównywalne próbki pobrano równolegle. Aparat odnotował dodatniość po 8 h 47 min z cewnika i po 11 h 03 min z żyły. Oblicz różnicę w minutach.","answer":"136","tolerance":0.0,"unit":"min","hint":"Zamień oba czasy od pobrania na minuty.","steps":["Cewnik: 8 × 60 + 47 = 527 min.","Żyła: 11 × 60 + 3 = 663 min.","663 − 527 = 136 min. Przy tym samym drobnoustroju i spełnionych warunkach różnica spełnia próg DTP ≥ 120 min."],"trap":"0,16 h nie wynika z odjęcia zapisów godzin z minutami jako ułamków dziesiętnych."},{"id":"p46","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"N","d":4,"title":"W audycie 9 z 360 niezależnych pobrań zakwalifikowano jako kontaminację. Jaki procent stanowią te pobrania?","answer":"2.5","tolerance":0.02,"unit":"%","hint":"Procent to ułamek pomnożony przez 100.","steps":["9 ÷ 360 = 0,025.","0,025 × 100% = 2,5%.","Dla interpretacji wskaźnika trzeba znać definicję zdarzenia i mianownika."],"trap":"Liczbę 0,025 należy jeszcze przeliczyć na procent."},{"id":"p47","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"N","d":4,"title":"W symulacji błąd przedanalityczny zawyżył odczyt z 4 × 10³ do 1,6 × 10⁴ CFU/ml. Ile razy końcowy wynik jest większy od wyjściowego?","answer":"4","tolerance":0.01,"unit":"","hint":"Iloraz końcowego wyniku i początkowego mierzy krotność.","steps":["1,6 × 10⁴ = 16 000, a 4 × 10³ = 4000.","16 000 ÷ 4000 = 4.","Obliczenie nie odtwarza faktycznych warunków próbki."],"trap":"Wzrost o 300% oznacza wartość końcową 400% wartości wyjściowej."},{"id":"p48","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"N","d":4,"title":"Przyjmij dydaktyczny próg BAL równy 10⁴ CFU/ml. W próbce nierozcieńczonej naniesiono 10 µl i odczytano 115 kolonii. Podaj oszacowane CFU/ml.","answer":"11500","tolerance":10.0,"unit":"CFU/ml","hint":"Najpierw oblicz stężenie niezależnie od wartości progu.","steps":["10 µl = 0,010 ml.","115 ÷ 0,010 = 11 500 CFU/ml.","W symulacji wynik przekracza próg z tabeli, ale sam nie wystarcza do rozpoznania."],"trap":"Próg nie jest wynikiem obliczenia."},{"id":"p49","section":"p","topic":"Obliczenia i jakość danych","source":"P 9, 12–19, 21, 25","kind":"O","d":4,"title":"Na zdjęciu prawidłowo opisanej płytki jest 45 kolonii, ale nie podano objętości naniesionej ani rozcieńczenia. Czy można obliczyć CFU/ml?","model":"Nie można wyliczyć jednoznacznego wyniku. Potrzebna jest objętość naniesionej próbki oraz współczynnik, jeśli była rozcieńczana. Dla 1 µl materiału nierozcieńczonego 45 kolonii oznaczałoby 45 000 CFU/ml, dla 10 µl — 4500 CFU/ml.","criteria":["Wskazuję brak objętości.","Wskazuję brak informacji o rozcieńczeniu.","Daję poprawny wzór lub dwa przykłady.","Unikam dopisywania domyślnej objętości."]}],"guide":[["gp","Gram i morfologia","GP 2–3","Fioletowy kompleks utrzymuje się dzięki grubemu peptydoglikanowi. Ziarniaki mogą tworzyć grona, łańcuszki, pary i tetrady. Układ komórek, reakcja Grama i miejsce izolacji kierują interpretacją.","Różowy obraz kontroli Gram-dodatniej może świadczyć o nadmiernym odbarwieniu."],["gp","Gronkowce i Micrococcus","GP 4–7","Katalaza: 2 H₂O₂ → 2 H₂O + O₂. Koagulaza wolna daje skrzep przez aktywację protrombiny, a powierzchniowy CF daje zlepianie. S. epidermidis wiąże się z biofilmem na implantach, S. lugdunensis może powodować inwazyjne zakażenia. Hemolizyny uszkadzają komórki. Stafylokinaza sprzyja fibrynolizie, hialuronidaza i enzymy działają na składniki tkanek.","Dodatni CF może wystąpić u gatunku z ujemną koagulazą wolną. Żółte kolonie zdarzają się także u Micrococcus."],["gp","Hemoliza i grupy Lancefield","GP 8–10","Hemoliza α daje zielonkawe halo, β przejaśnienie, a γ oznacza brak widocznej hemolizy. Lancefield klasyfikuje wg antygenów grupowych, m.in. A (GAS), B (GBS), C/G (niektóre S. dysgalactiae) i D (historycznie także enterokoki).","Viridans jest określeniem grupy paciorkowców, a nie własną grupą antygenową Lancefield."],["gp","GAS i GBS","GP 10–12","GAS: białka M i F, streptolizyny O i S, streptokinaza, streptodornaza, hialuronidaza. Wybrane obrazy: angina, płonica, róża, martwicze zapalenie powięzi, powikłania immunologiczne. GBS: otoczka antyfagocytarna, kolonizacja dróg rodnych i przewodu pokarmowego, ryzyko sepsy i ZOMR noworodka. W CAMP czynnik paciorkowcowy wzmacnia działanie β-hemolizyny gronkowcowej.","SpeB to proteaza cysteinowa. Ujemna hemoliza nie wyklucza wszystkich GBS."],["gp","Pneumokoki i enterokoki","GP 13–15","Pneumokok: α-hemoliza, klasycznie wrażliwość na optochinę i rozpuszczalność w żółci. Otoczka ogranicza fagocytozę. Proteaza IgA1, pneumolizyna i adhezyny uzupełniają patogenezę. E. faecalis i E. faecium mogą kolonizować przewód pokarmowy oraz wywoływać ZUM, zakażenia ran, bakteriemię i IZW. Hydroliza eskuliny daje ciemny kompleks. MALDI-TOF porównuje profil białek z biblioteką.","MALDI-TOF i oznaczenie lekowrażliwości odpowiadają na różne pytania. Czernienie eskuliny nie jest swoiste dla enterokoków."],["gn","Gram, KOH i otoczka","GN 2–5, 20","Odbarwianie rozdziela typowe Gram-dodatnie od typowych Gram-ujemnych. W teście KOH lepkość wynika z uwolnienia DNA. W metodzie Burriego–Ginsa tło i komórka kontrastują z jasnym halo. Otoczkowe antygeny obejmują m.in. PRP Hib, polisacharydy pneumokoków i Vi.","KOH i Gram dostarczają informacji o osłonie. Brak widocznego halo na obrazie nie dowodzi braku otoczki u całego gatunku."],["gn","Oksydaza, O/F i MacConkey","GN 6–8, 19","Oksydaza cytochromu c i utlenianie wskaźnika TMPD to odrębny pomiar od fermentacji. W MacConkeyu laktoza i czerwień obojętna różnicują kolonie, a sole żółci i fiolet krystaliczny ograniczają wzrost wielu Gram-dodatnich. Blady kolor może oznaczać brak szybkiego zakwaszenia.","S. sonnei może fermentować laktozę późno. A. baumannii może wyglądać różowawo mimo niefermentującego metabolizmu."],["gn","Haemophilus i czynniki X/V","GN 9","Znaczenie identyfikacji Haemophilus zależy od rodzaju próbki i kontekstu klinicznego. Niejednoznaczne wyniki wymagają weryfikacji diagnostycznej.","Nie wyciągaj wniosku o gatunku, ciężkości zakażenia ani leczeniu z jednego niepewnego wyniku."],["gn","IMViC i interpretacja profilu","GN 10–14, 19","Indol mierzy aktywność tryptofanazy. MR ujawnia trwałe zakwaszenie w fermentacji mieszanej. VP wykrywa acetoinę po jej utlenieniu do diacetylu. Simmons bada wykorzystanie cytrynianu jako jedynego źródła węgla. Typowe profile w kolejności I–M–V–C: E. coli ++−−, K. pneumoniae i E. cloacae −−++, P. mirabilis −+−±, Salmonella Enteritidis −+−+.","Identyczny IMViC może pasować do kilku gatunków. Obserwowany wzrost na skosie Simmonsa jest ważny także przy niewielkiej zmianie barwy."],["gn","H₂S i rozpełzanie","GN 15–16, 19","H₂S reaguje ze wskaźnikiem zawierającym metal i daje ciemny osad. Przykłady podłoży: Hektoena, SS, TSI/Kligler, Wilsona–Blaira. Rozpełzanie Proteus wynika z cyklicznego różnicowania i ruchu grup komórek. MacConkey i CLED ograniczają ten obraz.","Czarny osad może wystąpić przy kilku rodzajach. Łącz go z ureazą, indolem, ruchliwością i dalszą identyfikacją."],["gn","Panel Enterosystem 18R","GN 14, 17–20","Kolejność testów: ONPG, LDC, ODC / ADC, PD, CIT / UR, H₂S, MLN / VP, IND, GLU / MAN, INO, SOR / SAC, ARA, RAF. Wagi 1, 2, 4 sumuje się osobno dla każdej trójki. Przykłady producenta: 642452 — Salmonella spp., 700652 — E. coli, 463400 — P. mirabilis.","Zachowuj zera na początku kodu. Brak reakcji i brak odczytu to różne sytuacje."],["p","Przedanalityka i automatyzacja","P 3–10, 36–38","Próbka ma reprezentować ognisko i być jednoznacznie oznakowana. Podaj miejsce, czas, kontekst i terapię. Pojemnik zależy od badania: jałowy do materiałów natywnych, odpowiednie podłoże transportowe do wymazów, surowica do serologii. WASP automatyzuje nanoszenie odpowiednich płynnych próbek. Formalina wyklucza klasyczny posiew tkanki.","Nieprawidłowa temperatura, czas lub wcześniejsze leczenie mogą wpłynąć na wynik. Akceptację i warunki określa pracownia dla konkretnej metody."],["p","Posiew krwi","P 12–19, 38","Odrębne zestawy i właściwy wolumen zwiększają szansę wykrycia i pomagają ocenić kontaminację. BacT/ALERT i BACTEC wykrywają sygnał związany z CO₂. Wstępny Gram, identyfikacja (np. MALDI-TOF/VITEK zależnie od laboratorium) i antybiogram odpowiadają na różne pytania. W podejrzeniu zakażenia odcewnikowego można porównywać czas dodatniości porównywalnych próbek z cewnika i obwodu.","DTP ≥ 2 h wymaga porównywalnych próbek i tego samego organizmu. Pobranie przed antybiotykiem nie powinno powodować istotnej zwłoki w leczeniu sepsy."],["p","Mocz","P 21–22, 36","Środkowy strumień ogranicza domieszkę mikrobioty okolicy ujścia cewki. Mocz z worka zbiorczego ma ograniczoną wartość. Dodatni wynik z woreczka u niemowlęcia wymaga wiarygodniejszego potwierdzenia. Podłoże transportowo-wzrostowe oraz jałowy pojemnik to odmienne sposoby przekazania próbki. Znaczenie CFU/ml zależy od objawów i sposobu pobrania.","Ropomocz bez objawów nie oznacza automatycznie ZUM. Wyjątki w bezobjawowej bakteriurii obejmują m.in. ciążę i wybrane zabiegi endourologiczne."],["p","Drogi oddechowe","P 24–25, 36","Gardło i migdałki do diagnostyki GAS, nosogardło m.in. do PCR krztuśca, plwocina/BAL/TA do pytań o dolne drogi oddechowe. Nabłonek płaski świadczy o domieszce jamy ustnej. W tabeli wykładu przykładowe progi: TA 10⁵, BAL 10⁴, PSB 10³ CFU/ml.","Mało neutrofilów u osoby neutropenicznej ma inne znaczenie niż u pacjenta bez neutropenii. Candida w materiale oddechowym zwykle kolonizuje."],["p","Rany i materiały jałowe","P 27–31, 36","Tkanka i głęboki aspirat najlepiej odzwierciedlają ognisko. Natywna próbka płynu pozwala na badania bezpośrednie. Zakażenia okołoprotezowe ocenia się z kilku niezależnych próbek. PMR do diagnostyki bakteryjnej należy pilnie przekazać do laboratorium, a priorytety badań uzgodnić, gdy materiału jest mało.","Płyn natywny i butelka hodowlana pełnią różne funkcje. Skąpy, opóźniony lub pobrany po leczeniu materiał może dać wynik fałszywie ujemny."],["p","Kał, wirusologia i mykologia","P 33–36","Posiew lub panel kału zależy od podejrzenia i rodzaju objawów. GDH, toksyny i NAAT C. difficile oceniają różne cele. Przesiew VRE/CPE/ESBL dotyczy nosicielstwa. Wirusowe NAAT, testy antygenowe i serologia nie są wymienne. W mykologii próbka z aktywnej zmiany ma przewagę nad przygodnym wymazem. Galaktomannan i β-D-glukan mierzą różne cele.","Dodatni NAAT C. difficile sam nie dowodzi choroby. Rutynowe testowanie ozdrowieńców w celu „potwierdzenia wyleczenia” jest niewskazane."],["p","Obliczenia i jakość danych","P 9, 12–19, 21, 25","CFU/ml = liczba kolonii × odwrotność rozcieńczenia ÷ objętość w ml. 1 µl = 0,001 ml. DTP = czas dodatniości próbki obwodowej − czas próbki z cewnika. Procent kontaminacji to 100 × liczba zdarzeń ÷ wszystkie kwalifikujące się pobrania.","CFU to jednostka tworząca kolonię. Nie musi odpowiadać pojedynczej komórce. Obliczanie CFU/ml wymaga objętości i informacji o rozcieńczeniu."]],"refs":[["ASM / IDSA, przewodnik diagnostyki mikrobiologicznej (2024)","https://academic.oup.com/cid/advance-article/doi/10.1093/cid/ciae104/7619499","Próbki, transport, krew, mocz, płyny, PCR i interpretacja materiałów klinicznych."],["CDC, pobieranie zestawów do posiewu krwi","https://www.cdc.gov/lab-quality/php/preventing-adult-blood-culture-contamination/collect.html","Znaczenie objętości, przygotowania próbki i diagnostyki kontaminacji."],["IDSA, zakażenia związane z cewnikami","https://pubmed.ncbi.nlm.nih.gov/19489710/","Kryteria porównywania próbek, w tym różnica czasu dodatniości."],["Surviving Sepsis Campaign, wytyczne (2026)","https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026","Czas pobrania posiewów względem pilności leczenia sepsy."],["IDSA, bezobjawowa bakteriuria","https://www.idsociety.org/globalassets/idsa/practice-guidelines/2019-asymptomatic-bacteriuria.pdf","Znaczenie ropomoczu i wyjątki od zwykłego postępowania."],["IDSA, kandydoza","https://www.idsociety.org/practice-guideline/candidiasis/","Najczęściej kolonizacja przy izolacji Candida z dróg oddechowych."],["RCPath, UK SMI ID 7","https://www.rcpath.org/static/db5f13cb-53ca-4e9e-a0937b78b610d0ac/uk-smi-id-7i5-identification-of-staphylococcus-species-micrococcus-species-and-rothia-species-october-2026-pdf.pdf","Rozróżnianie gronkowców i Micrococcus; CF u S. lugdunensis."],["RCPath, UK SMI ID 4","https://www.rcpath.org/resourceLibrary/uk-smi-id-4i4-identification-of-streptococcus-species--enterococcus-species-and-morphologically-similar-organisms---september-2021-pdf.html","Hemoliza, identyfikacja paciorkowców, enterokoków oraz optochina."],["Amagai i wsp., eksfoliatyna B","https://pubmed.ncbi.nlm.nih.gov/11982763/","Cięcie desmogleiny 1."],["NCBI Bookshelf, czynniki wydzielane przez GAS","https://www.ncbi.nlm.nih.gov/sites/books/NBK333411/","SpeB oraz czynniki zjadliwości GAS."],["Liofilchem, karta wyników Enterosystem 18R","https://www.liofilchem.com/images/brochure/6550216_enterosystem_18r.pdf","Wykaz reakcji, numeracja i trzy kody szkoleniowe."],["ASM, MR i VP","https://asm.org/protocols/methyl-red-and-voges-proskauer-test-protocols","Mechanizmy fermentacji i pozycja MR oraz VP w IMViC."],["RCPath, UK SMI ID 12","https://www.rcpath.org/static/7073d905-cf19-41e9-bb6df47f33674d94/UK-SMI-ID-12i5-Identification-of-Haemophilus-species-and-the-HACEK-group-of-organisms-September-2024.pdf","Profile czynników wzrostowych Haemophilus."],["FDA, BAM – Salmonella","https://www.fda.gov/media/195848/download","Interpretacja i wyjątki typowych reakcji Salmonella."],["CDC, diagnostyka krztuśca","https://www.cdc.gov/pertussis/php/laboratories/","Materiał do PCR oraz zastosowanie metod na różnych etapach choroby."],["VetBact, Plesiomonas shigelloides","https://vetbact.slu.se/?artid=71","Przykład oksydazo-dodatniego wyjątku w Enterobacterales."],["NCBI Bookshelf, Medical Microbiology","https://www.ncbi.nlm.nih.gov/books/NBK7627/toc/","Podręcznik do mechanizmów i klasycznego różnicowania; starsza taksonomia."],["Acinetobacter spp., przegląd epidemiologii i cech laboratoryjnych","https://pmc.ncbi.nlm.nih.gov/articles/PMC5910652/","Przykładowa barwa kolonii na MacConkeyu i brak fermentacji laktozy."],["ASM, interpretacja próby cytrynianowej","https://asm.org/getcontentasset/7fdfc7a3-9ba3-4d00-8e03-f067135e2c93/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/citrate-test-protocol.pdf?language=en-US","Wzrost może być dodatnią reakcją jeszcze bez wyraźnej zmiany barwy."]],"corrections":[["GP 4","Eksfoliatyna jako „superantygen”","Eksfoliatyny A i B są proteazami serynowymi, które przecinają desmogleinę 1. TSST-1 jest superantygenem. W kluczu tych mechanizmów nie łączymy.","8"],["GP 6–7","CF tylko u S. aureus i Micrococcus jako „niepatogenny”","Część S. lugdunensis daje dodatnie zlepianie mimo ujemnej koagulazy probówkowej. Micrococcus najczęściej jest komensalem lub kontaminantem, ale może być oportunistycznym patogenem.","6"],["GP 9 i 14","Viridans, hemoliza i „cytokinaza”","Viridans nie jest osobną grupą Lancefield. Wyniki hemolizy u enterokoków mogą się różnić. „Cytokinaza” to w tym kontekście cytolizyna enterokokowa.","7"],["GP 10","Uogólnienie dla SpeA / SpeB / SpeC","SpeA i SpeC należą do superantygenów; SpeB jest wydzielaną proteazą cysteinową. Nie należy przypisywać SpeB tej samej funkcji ani pochodzenia fagowego wszystkich trzech czynników.","9"],["GN 4","Niespójne okna odczytu KOH","Slajd podaje mieszanie ok. 60 sekund i odczyt w pierwszych 30 sekundach. Zadania sprawdzają mechanizm i konieczność stosowania okna metody, bez egzaminowania z niespójnych liczb.","16"],["GN 5","Słabo widoczna otoczka E. coli","Obserwacja dotyczy konkretnego obrazu lub izolatu. Niektóre szczepy E. coli wytwarzają otoczkę, więc brak widocznej obwódki nie jest cechą całego gatunku.","16"],["GN 6","„Wszystkie Enterobacterales” oksydazo-ujemne","Większość omawianych jest oksydazo-ujemna. Plesiomonas shigelloides jest wyjątkiem. Oksydaza sama nie decyduje o sposobie metabolizowania glukozy.","15"],["GN 8","Różowawe Acinetobacter na MacConkeyu","Odcień kolonii nie wystarcza do przypisania fermentacji laktozy. A. baumannii może utleniać glukozę bez jej fermentacji.","17"],["GN 14","„Wszystkie cztery” IMViC w 18R","Instrukcja wymienia IND (11), VP (10) i CIT (6). Nie ma osobnego MR.","10"],["P 4, 38","Sztywna kontrola po terapii i „krew zawsze”","Kontrolne badania i posiewy krwi dobiera się do wskazań, a nie zleca automatycznie przy każdej gorączce i po każdej terapii. Przy podejrzeniu sepsy pobrania nie powinny istotnie opóźniać leczenia.","3"],["P 8, 19, 21, 30, 36","Rozbieżne czasy przekazania próbek","Slajd 8 i tabele szczegółowe zawierają różne wartości graniczne. Liczby zależą od próbki, metody, pojemnika i procedury. PMR do badania bakteriologicznego wymaga pilnego przekazania i oceny zaleceń pracowni.","0"],["P 12, 18","Objętość zestawu dla dorosłych","Wykład operuje najczęściej dwiema butelkami po 8–10 ml. CDC i IDSA/ASM podają 20–30 ml na zestaw, który może obejmować więcej niż dwie butelki. Liczby w zadaniach są zadanymi danymi; dobór kliniczny zależy od pacjenta i systemu.","1"],["P 19, 22","„Zawsze zakażenie”, wymiana cewnika i wynik z woreczka","Dodatnie wyniki interpretuje się z kontekstem. Oczekiwanie na wymianę cewnika i przydatność próbki z woreczka zależą od wskazania oraz procedury. Wynik ujemny z woreczka nie stanowi uniwersalnego wykluczenia ZUM.","0"],["P 25, 33","Progi w plwocinie i interpretacja C. difficile","Progi mikroskopowe plwociny i ilościowe dla dolnych dróg oddechowych są zależne od metody. Dodatni NAAT w kierunku C. difficile wykazuje cel genetyczny i wymaga objawów oraz oceny algorytmu pracowni.","0"]]}</script>
+<script>'use strict';
+const catalog = JSON.parse(document.getElementById('catalog').textContent);
+const questions = catalog.questions;
+const byId = new Map(questions.map(q => [q.id, q]));
+const sections = {gp:'Ziarenkowce Gram-dodatnie', gn:'Pałeczki Gram-ujemne · ćwiczenia', p:'Pobieranie materiału'};
+const files = {gp:'Ziarenkowce gram dodatnie.pdf',gn:'Pałeczki-Gram-ujemne-ćwiczenia.pdf',p:'Pobieranie-mteriału-do-badań-mikrobiologicznych.pdf'};
+const levels = ['','Podstawowy','Średni','Trudny','Ekspercki'];
+const kinds = {M:'Jednokrotny wybór',N:'Obliczenia',O:'Opisowe'};
+const pages = {home:['Pulpit','⌂'], study:['Nauka','◎'], review:['Powtórki','↻'], exam:['Egzamin','◷'], bank:['Baza pytań','⌕'], atlas:['Notatki i atlas','▤'], stats:['Statystyki','▥'], sources:['Źródła i korekty','≡']};
+const DAY = 86400000;
+const KEY = 'mikrobiologia.pracownia.bez-wykladu.v1';
+const main = document.getElementById('main');
+const dialog = document.getElementById('dialog');
+const E = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = value => String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l');
+const percent = (x,y) => y ? Math.round(100*x/y) : 0;
+const fmt = v => new Intl.NumberFormat('pl-PL',{maximumFractionDigits:6}).format(v);
+const date = t => new Intl.DateTimeFormat('pl-PL',{dateStyle:'short',timeStyle:'short'}).format(t);
+const dateDay = t => new Intl.DateTimeFormat('pl-PL',{day:'numeric',month:'numeric'}).format(t);
+const own = (obj,key) => Object.hasOwn(obj,key);
+const truth = q => q.kind === 'M' ? q.options[q.key] : q.kind === 'N' ? q.unit === 'kod' ? q.answer : [fmt(Number(q.answer)),q.unit].filter(Boolean).join(' ') : q.model;
+const bars = value => `<div class="progress" role="meter" aria-label="Postęp" aria-valuenow="${value}" aria-valuemin="0" aria-valuemax="100"><span style="width:${value}%"></span></div>`;
+const btn = (label, action, opts={}) => `<button type="button" class="btn ${opts.cls||''}" data-act="${action}" ${opts.value!==undefined?`data-value="${E(opts.value)}"`:''} ${opts.disabled?'disabled':''} ${opts.pressed!==undefined?`aria-pressed="${opts.pressed}"`:''}>${E(label)}</button>`;
+const goBtn = (label,to,cls='') => `<button type="button" class="btn ${cls}" data-go="${to}">${E(label)}</button>`;
+const tag = label => `<span class="tag">${E(label)}</span>`;
+const title = (heading,description='') => `<div class="page-title"><h1>${heading}</h1>${description?`<p class="muted">${description}</p>`:''}</div>`;
+const empty = msg => `<div class="card"><p class="muted">${E(msg)}</p></div>`;
+const letters = 'ABCDE';
+const isObject = x => x && typeof x === 'object' && !Array.isArray(x);
+const str = (x,max=8000) => typeof x === 'string' ? x.slice(0,max) : '';
+const defaultTheme = () => matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark';
+const fresh = () => ({version:1,theme:defaultTheme(),goal:15,events:[],saved:{},hard:{},notes:{},exams:[],active:null,last:'',globalNote:''});
+const stampOK = v => Number.isFinite(v) && v>=0 && v<=Date.now()+DAY;
+const valueFor = (q,a) => {
+  if(q.kind === 'M') return Number.isInteger(a) && a>=0 && a<5 ? a : null;
+  if(q.kind === 'N') return isObject(a) && typeof a.text==='string' && a.text.trim() ? {text:str(a.text,100),unit:str(a.unit,25)} : null;
+  return typeof a==='string' && a.trim() ? str(a,8000) : null;
+};
+function normalizeExam(raw, finished) {
+  if (!isObject(raw) || typeof raw.id!=='string' || !/^[a-z0-9-]{6,80}$/.test(raw.id) || !Array.isArray(raw.ids) || !raw.ids.length || raw.ids.length>questions.length || !raw.ids.every(x=>byId.has(x)) || new Set(raw.ids).size!==raw.ids.length || !stampOK(raw.start)) return null;
+  const result={id:raw.id,ids:raw.ids.slice(),start:raw.start,end:null,index:Number.isInteger(raw.index)?Math.max(0,Math.min(raw.index,raw.ids.length-1)):0,answers:{},manual:{}};
+  if(Number.isFinite(raw.end) && raw.end>=raw.start && raw.end<=raw.start+180*60000) result.end=raw.end;
+  if (finished) {
+    if (!stampOK(raw.finished) || raw.finished<raw.start) return null;
+    result.finished=raw.finished;
+    result.expired=raw.expired===true;
+  }
+  for (const id of result.ids) {
+    const q=byId.get(id);
+    const a=valueFor(q,raw.answers?.[id]);
+    if(a!==null) result.answers[id]=a;
+    if(finished && q.kind==='O' && a!==null && Number.isInteger(raw.manual?.[id]) && raw.manual[id]>=0 && raw.manual[id]<=q.criteria.length) result.manual[id]=raw.manual[id];
+  }
+  return result;
+}
+function normalize(raw) {
+  if(!isObject(raw) || raw.version!==1 || !Array.isArray(raw.events) || !Array.isArray(raw.exams) || !isObject(raw.saved) || !isObject(raw.hard) || !isObject(raw.notes)) throw Error('Nieprawidłowy format kopii postępów.');
+  const s=fresh();
+  if(['dark','light'].includes(raw.theme)) s.theme=raw.theme;
+  if(Number.isInteger(raw.goal) && raw.goal>=1 && raw.goal<=100) s.goal=raw.goal;
+  s.last=byId.has(raw.last)?raw.last:'';
+  s.globalNote=str(raw.globalNote,24000);
+  for(const id of byId.keys()) {
+    if(raw.saved[id]===true) s.saved[id]=true;
+    if(raw.hard[id]===true) s.hard[id]=true;
+    if(typeof raw.notes[id]==='string') s.notes[id]=str(raw.notes[id]);
+  }
+  for(const x of raw.events.slice(-30000)) {
+    if(!isObject(x) || !byId.has(x.id) || !stampOK(x.at) || typeof x.ok!=='boolean' || !['study','review','exam'].includes(x.mode)) continue;
+    s.events.push({id:x.id,at:x.at,ok:x.ok,mode:x.mode,eid:str(x.eid,80)});
+  }
+  s.events.sort((a,b)=>a.at-b.at);
+  const examIds=new Set();
+  for(const x of raw.exams.slice(-300)) {
+    const exam=normalizeExam(x,true);
+    if(exam && !examIds.has(exam.id)) {s.exams.push(exam);examIds.add(exam.id);}
+  }
+  const active=normalizeExam(raw.active,false);
+  if(active && !examIds.has(active.id)) s.active=active;
+  return s;
+}
+let storageAvailable=true, recovery=false, stash='';
+let state=fresh();
+try {
+  const raw=localStorage.getItem(KEY);
+  if(raw!==null) {
+    try {state=normalize(JSON.parse(raw));}
+    catch {stash=raw; recovery=true;}
+  } else {
+    const test=KEY+'.probe';
+    localStorage.setItem(test,'1');
+    localStorage.removeItem(test);
+  }
+} catch {storageAvailable=false;}
+const storageLabel=()=> document.getElementById('storage').textContent=recovery?'Plik zapisu wymaga odzyskania':storageAvailable?'Zapis lokalny aktywny':'Zapis w pamięci sesji';
+function save() {
+  if(!recovery) {
+    try {localStorage.setItem(KEY,JSON.stringify(state));storageAvailable=true;}
+    catch {storageAvailable=false;}
+  }
+  storageLabel();
+}
+let toastTimer;
+function alertText(msg) {
+  document.getElementById('toast').textContent=msg;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>document.getElementById('toast').textContent='',4300);
+}
+function confirmAction(heading,message,caption,yes) {
+  dialog.innerHTML=`<h2 id="dialog-title">${E(heading)}</h2><p class="muted">${E(message)}</p><div class="actions"><button type="button" class="btn" id="dlg-cancel" autofocus>Anuluj</button><button type="button" class="btn primary" id="dlg-confirm">${E(caption)}</button></div>`;
+  document.getElementById('dlg-cancel').onclick=()=>dialog.close();
+  document.getElementById('dlg-confirm').onclick=()=>{dialog.close();yes();};
+  dialog.showModal();
+}
+function countData() {
+  const summary=new Map();
+  for(const item of state.events) {
+    let x=summary.get(item.id);
+    if(!x) summary.set(item.id,x={attempts:0,right:0,last:false,date:0,box:0,due:0});
+    x.attempts++;
+    x.right+=Number(item.ok);
+    x.last=item.ok;
+    x.date=item.at;
+    x.box=item.ok?Math.min(x.box+1,5):0;
+    const days=item.ok?[0,1,3,7,14,30][x.box]:0;
+    x.due=item.at+(state.hard[item.id]?Math.min(days,1):days)*DAY;
+  }
+  return summary;
+}
+let aggregate=countData();
+const statsOf = list => {
+  const items=list.map(q=>aggregate.get(q.id)).filter(Boolean);
+  const attempts=items.reduce((sum,i)=>sum+i.attempts,0);
+  const right=items.reduce((sum,i)=>sum+i.right,0);
+  return {attempts,right,wrong:attempts-right,solved:items.length,mastered:items.filter(i=>i.last).length,total:list.length,accuracy:percent(right,attempts)};
+};
+function log(id,ok,mode,eid='') {
+  state.events.push({id,ok,mode,eid,at:Date.now()});
+  if(state.events.length>30000) state.events.splice(0,state.events.length-30000);
+}
+function sync() {aggregate=countData();save();}
+const dueQuestions=()=>questions.filter(q=>{
+  const x=aggregate.get(q.id);
+  return x?.due<=Date.now() || (!x && state.hard[q.id]);
+}).sort((a,b)=>(aggregate.get(a.id)?.due||0)-(aggregate.get(b.id)?.due||0));
+const errors=()=>questions.filter(q=> aggregate.has(q.id) && !aggregate.get(q.id).last);
+const shuffle=list=>{
+  const copy=list.slice();
+  for(let i=copy.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+};
+let page='home';
+let session=null;
+let currentExamReport='';
+let flash=null;
+let panelBits=Array(18).fill(false);
+let panelResult=false;
+const query={term:'',section:'',topic:'',kind:'',level:'',status:'',limit:24};
+const examPrefs={qty:20,min:25,sections:Object.keys(sections),levels:[1,2,3,4],types:Object.keys(kinds)};
+let draftImport=null;
+const qAt=()=>session ? byId.get(session.ids[session.index]) : null;
+function setTheme() {
+  document.documentElement.dataset.theme=state.theme;
+  for(const id of ['theme','mobile-theme']) document.getElementById(id).textContent=state.theme==='dark'?'☼ Jasny':'☾ Ciemny';
+}
+function route(target, focus=true) {
+  if(!own(pages,target) && target!=='settings') return;
+  if(state.active && ['study','review','bank','atlas','sources'].includes(target)) {
+    alertText('Materiały i odpowiedzi są dostępne po zakończeniu egzaminu.');
+    target='exam';
+  }
+  if(target==='study' && !session) {
+    const ordered=questions.map(q=>q.id);
+    const i=Math.max(0,ordered.indexOf(state.last));
+    session={ids:ordered,index:i,mode:'study',draft:null,result:null,hint:false,revealed:false};
+  }
+  if(target==='exam') currentExamReport=state.active?'':currentExamReport;
+  page=target;
+  render();
+  if(focus) {
+    window.scrollTo(0,0);
+    main.focus({preventScroll:true});
+  }
+}
+function rerenderFocus(selector) {
+  render();
+  const target=selector?main.querySelector(selector):main.querySelector('h1,h2');
+  if(target) {
+    if(!target.matches('button,input,textarea,select')) target.tabIndex=-1;
+    target.focus({preventScroll:true});
+  }
+}
+function tabular(headers,rows) {
+  return `<div class="scroll-table" tabindex="0"><table><thead><tr>${headers.map(h=>`<th scope="col">${E(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${E(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function overview() {
+  const st=statsOf(questions);
+  const today=state.events.filter(x=>new Date(x.at).toDateString()===new Date().toDateString()).length;
+  const due=dueQuestions().length;
+  const topics=catalog.guide.map(g=>({label:g[1],...statsOf(questions.filter(q=>q.section===g[0]&&q.topic===g[1]))})).filter(t=>t.wrong>0).sort((a,b)=>a.accuracy-b.accuracy||b.wrong-a.wrong).slice(0,4);
+  const petri=[[22,26,10],[27,60,7],[34,39,14],[39,29,4],[44,68,7],[48,36,5],[50,53,17],[53,18,7],[56,74,10],[62,42,12],[67,25,9],[70,59,6],[74,47,15],[77,63,4],[26,49,6],[35,81,6],[59,59,4],[78,33,5],[62,82,5],[14,45,4],[44,18,7],[30,17,5],[83,49,10]];
+  return `<div class="page"><section class="hero"><div class="hero-content"><span class="eyebrow">Kierunek lekarski · trzy prezentacje</span><h1>Pracownia<br>mikrobiologii</h1><p>Przećwicz interpretację próbek i wyników, połącz je z obrazem zakażenia i sprawdź się na próbnym kolokwium.</p><div class="actions">${btn(state.last?'Kontynuuj naukę':'Rozpocznij naukę','resume',{cls:'primary'})}${goBtn(state.active?'Wróć do egzaminu':'Próbny egzamin','exam')}</div></div><div class="petri" aria-hidden="true">${petri.map(([x,y,s])=>`<i style="--x:${x}%;--y:${y}%;--s:${s}px"></i>`).join('')}</div></section>
+  <div class="metrics">${[[st.total,'Zadania w bazie'],[st.solved,'Rozwiązane zadania'],[`${st.right} / ${st.wrong}`,'Poprawne / błędne próby'],[`${percent(st.mastered,st.total)}%`,'Opanowanie materiału']].map(([v,l])=>`<div class="card metric"><strong>${v}</strong><small>${l}</small></div>`).join('')}</div>
+  <div class="grid2"><section class="card stack"><h2>Postęp według działu</h2>${Object.entries(sections).map(([k,name])=>{const x=statsOf(questions.filter(q=>q.section===k));return `<div class="stack"><div class="row"><span>${name}</span><small>${x.mastered}/${x.total}</small></div>${bars(percent(x.mastered,x.total))}</div>`;}).join('')}<small>Opanowane zadanie ma ostatnią ocenioną próbę poprawną.</small></section>
+  <div class="stack"><section class="card stack"><div class="section-heading"><h2>Powtórki</h2><span class="tag">${due} do zrobienia</span></div>${topics.length?`<div class="list">${topics.map(t=>`<div class="row"><span>${E(t.label)}</span><small>${t.accuracy}% trafności</small></div>`).join('')}</div>`:'<p class="muted">Po kilku próbach pojawią się tu tematy, w których robisz błędy.</p>'}<div class="actions">${goBtn('Otwórz powtórki','review')}</div></section>
+  <section class="card stack"><div class="row"><h3>Cel na dziś</h3><span>${today} / ${state.goal} prób</span></div>${bars(Math.min(100,percent(today,state.goal)))}<small>${state.events.length?'Ostatnia aktywność: '+date(state.events.at(-1).at):'Historia nauki jest pusta.'}</small></section></div></div></div>`;
+}
+function startSession(ids, mode='study', index=0) {
+  if(state.active) {route('exam');return;}
+  if(!ids.length) {alertText('Brak zadań w tym zestawie.');return;}
+  session={ids:ids.slice(),index,mode,draft:null,result:null,hint:false,revealed:false};
+  state.last=ids[index];save();route('study');
+}
+function moveStudy(index) {
+  if(!session || index<0 || index>=session.ids.length) return;
+  session.index=index;session.draft=null;session.result=null;session.hint=false;session.revealed=false;
+  state.last=qAt().id;save();rerenderFocus('h2');
+}
+function questionFields(q,a,locked=false,result=null,isExam=false) {
+  const disabled=locked?'disabled':'';
+  if(q.kind==='M') return `<fieldset ${disabled}><legend class="muted">Zaznacz jedną odpowiedź</legend><div class="options">${q.options.map((o,i)=>`<label class="option ${result&&i===q.key?'correct':''} ${result&&i===a&&i!==q.key?'incorrect':''}"><input type="radio" name="choice" value="${i}" ${a===i?'checked':''}><span class="letter">${letters[i]}</span><span>${E(o)}${result&&i===q.key?' <strong>✓</strong>':result&&i===a?' <strong>×</strong>':''}</span></label>`).join('')}</div></fieldset>`;
+  if(q.kind==='O') return `<label class="label">Twoja odpowiedź opisowa<textarea id="response" name="response" maxlength="8000" ${disabled} placeholder="Zapisz własne rozumowanie…">${E(a||'')}</textarea></label><small>${isExam?'Ocena według kryteriów będzie dostępna po egzaminie.':'Po sprawdzeniu porównasz odpowiedź z modelem i ocenisz ją według kryteriów.'}</small>`;
+  const units=['CFU/ml','ml','min','%','µl','h'];
+  const numeric=`<label class="label">${q.unit==='kod'?'Kod 18R':'Wynik liczbowy'}<input id="response" name="response" type="text" inputmode="${q.unit==='kod'?'numeric':'decimal'}" maxlength="100" autocomplete="off" value="${E(a?.text)}" ${disabled} placeholder="${q.unit==='kod'?'6 cyfr':'np. 2,75 lub 2,75e3'}"></label>`;
+  if(!q.unit||q.unit==='kod') return numeric;
+  return `<div class="numrow">${numeric}<label class="label">Jednostka<select id="unit" name="unit" ${disabled}><option value="">Wybierz</option>${units.map(u=>`<option ${a?.unit===u?'selected':''}>${u}</option>`).join('')}</select></label></div>`;
+}
+function parseNumber(input) {
+  const cleaned=String(input).trim().replace(/[\s\u00a0\u202f]/g,'').replaceAll('−','-').replace(',','.');
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(cleaned)) return NaN;
+  const x=Number(cleaned);
+  return Number.isFinite(x)?x:NaN;
+}
+function grade(q,a) {
+  if(a===null || a===undefined) return false;
+  if(q.kind==='M') return q.key===a;
+  if(q.kind==='N') {
+    if(q.unit==='kod') return /^[0-7]{6}$/.test(a.text.trim()) && a.text.trim()===q.answer;
+    const expected=Number(q.answer);
+    return (!q.unit || a.unit===q.unit) && Math.abs(parseNumber(a.text)-expected)<=q.tolerance+Number.EPSILON*Math.max(1,Math.abs(expected))*4;
+  }
+  return null;
+}
+function validates(q,a) {
+  if(a===null || a===undefined) return false;
+  if(q.kind!=='N') return true;
+  if(q.unit==='kod') return /^[0-7]{6}$/.test(a.text.trim());
+  return Number.isFinite(parseNumber(a.text)) && (!q.unit || a.unit);
+}
+function modelBox(q) {
+  if(q.kind==='M') {
+    return `<strong>Odpowiedź ${letters[q.key]} · ${E(truth(q))}</strong><p>${E(q.why)}</p>`;
+  }
+  if(q.kind==='N') return `<strong>Wynik · ${E(truth(q))}</strong><ol>${q.steps.map(s=>`<li>${E(s)}</li>`).join('')}</ol><p><strong>Typowa pomyłka.</strong> ${E(q.trap)}</p>`;
+  return `<strong>Modelowa odpowiedź</strong><p>${E(q.model)}</p>`;
+}
+function criteria(q,act) {
+  return `<fieldset><legend>Oceń własną odpowiedź</legend><small>Zaznacz każde spełnione kryterium. Za każde otrzymasz 1 punkt cząstkowy.</small>${q.criteria.map((x,i)=>`<label class="checkbox"><input type="checkbox" name="criterion" value="${i}"><span>${E(x)}</span></label>`).join('')}</fieldset>${btn('Zapisz samoocenę',act,{value:q.id})}`;
+}
+function feedback(q,result,interactive=false) {
+  const waiting=q.kind==='O'&&result===null;
+  const obj=typeof result==='number';
+  const good=obj?result===q.criteria.length:result===true;
+  const label=waiting?'Porównaj z modelem':obj?`Samoocena · ${result}/${q.criteria.length}`:result?'Odpowiedź poprawna':'Odpowiedź błędna';
+  return `<div class="feedback ${good?'good':waiting?'warn':'bad'}" id="feedback" role="region" aria-label="Wyjaśnienie"><div><strong>${label}</strong></div>${modelBox(q)}${waiting&&interactive?criteria(q,'self-study'):q.kind==='O'?`<ul>${q.criteria.map(c=>`<li>${E(c)}</li>`).join('')}</ul>`:''}</div>`;
+}
+function questionNotes(q) {
+  return `<details><summary>Notatka do pytania</summary><label class="label">Treść notatki<textarea maxlength="8000" data-note="${q.id}" placeholder="Zapisz, co chcesz zapamiętać…">${E(state.notes[q.id])}</textarea></label></details>`;
+}
+function studyPage() {
+  const q=qAt();
+  if(!q) return empty('Brak aktywnej sesji.');
+  const seen=session.revealed;
+  return `<div class="page">${title(session.mode==='review'?'Sesja powtórkowa':'Tryb nauki')}<div class="card stack"><div class="row"><strong>Zadanie ${session.index+1} / ${session.ids.length}</strong><small>${E(q.source)}</small></div>${bars(percent(session.index+1,session.ids.length))}</div>
+  <article class="card question"><div class="tags">${tag(sections[q.section])}${tag(q.topic)}${tag(levels[q.d])}${tag(kinds[q.kind])}</div><h2>${E(q.title)}</h2>
+  ${questionFields(q,session.draft,seen,seen&&q.kind==='M'?{ok:session.result}:null)}
+  ${seen?feedback(q,session.result,true):`<div class="actions">${btn('Sprawdź','check-study',{cls:'primary'})}${q.kind==='N'?btn(session.hint?'Ukryj podpowiedź':'Podpowiedź','hint'):''}</div>${session.hint?`<div class="feedback"><p>${E(q.hint)}</p></div>`:''}`}
+  <div class="actions q-tools">${btn(state.hard[q.id]?'★ Trudne':'☆ Oznacz jako trudne','hard',{value:q.id,pressed:!!state.hard[q.id]})}${btn(state.saved[q.id]?'✓ W zakładkach':'Dodaj do zakładek','saved',{value:q.id,pressed:!!state.saved[q.id]})}</div>
+  ${questionNotes(q)}
+  </article><div class="actions between">${btn('← Poprzednie','study-step',{value:-1,disabled:session.index===0})}<div class="actions">${seen?btn('Spróbuj znów','retry-study'):''}${session.index+1<session.ids.length?btn(seen?'Następne →':'Pomiń →','study-step',{value:1,cls:'primary'}):goBtn('Zakończ sesję',session.mode==='review'?'review':'home','primary')}</div></div></div>`;
+}
+function reviewPage() {
+  const due=dueQuestions().length, missed=errors().length;
+  const hard=questions.filter(q=>state.hard[q.id]).length, saved=questions.filter(q=>state.saved[q.id]).length;
+  const high=questions.filter(q=>q.d>=3).length;
+  const reviewCards=[
+    ['Na dziś',due,'Pytania, których termin już nadszedł. Trudne pytania przed pierwszą próbą też trafiają do kolejki.','due'],
+    ['Powtórz błędy',missed,'Ostatnia oceniona odpowiedź była błędna lub samoocena była niepełna.','errors'],
+    ['Oznaczone jako trudne',hard,'Własna lista pytań, do których chcesz wracać częściej.','hard'],
+    ['Zakładki',saved,'Wybrane przez Ciebie pytania ze wszystkich działów.','saved'],
+    ['Trudne i eksperckie',high,'Przekrojowy zestaw zadań dwóch najwyższych poziomów.','high'],
+    ['Szybka powtórka',Math.min(10,questions.length),'Do 10 losowych zadań. Pierwszeństwo mają zadania do powtórki.','quick']
+  ];
+  return `<div class="page">${title('Powtórki','Po pełnej poprawnej odpowiedzi pytanie wraca po 1, 3, 7, 14 lub 30 dniach. Błąd sprowadza je do powtórek na dziś. Ręczna flaga skraca termin do najwyżej jednego dnia.')}`
+    +`<div class="grid3">${reviewCards.map(([name,n,info,action])=>`<section class="card stack"><div class="row"><h2>${name}</h2>${tag(n)}</div><p class="muted">${info}</p><div>${btn('Uruchom sesję','review-start',{value:action,disabled:!n})}</div></section>`).join('')}</div></div>`;
+}
+function setFilter(id,label,entries) {
+  return `<label class="label">${E(label)}<select data-filter="${id}">${entries.map(([v,n])=>`<option value="${E(v)}" ${query[id]===String(v)?'selected':''}>${E(n)}</option>`).join('')}</select></label>`;
+}
+function matching() {
+  const search=norm(query.term).trim().split(/\s+/).filter(Boolean);
+  return questions.filter(q=>{
+    const x=aggregate.get(q.id);
+    const status=query.status;
+    if(query.section&&q.section!==query.section || query.topic&&q.topic!==query.topic || query.kind&&q.kind!==query.kind || query.level&&q.d!==Number(query.level)) return false;
+    if((status==='new'&&x)||(status==='done'&&!x)||(status==='right'&&!x?.last)||(status==='wrong'&&(!x||x.last))||(status==='hard'&&!state.hard[q.id])||(status==='saved'&&!state.saved[q.id])||(status==='due'&&!(x?.due<=Date.now()||!x&&state.hard[q.id]))) return false;
+    const hay=norm([q.title,q.topic,sections[q.section],q.source,...(q.options||[]),q.why,q.model].join(' '));
+    return search.every(s=>hay.includes(s));
+  });
+}
+function bankList() {
+  const list=matching();
+  return `<div class="row"><h2>Wyniki</h2><span id="result-count" aria-live="polite">${list.length} z ${questions.length}</span></div>
+  <div class="actions">${btn('Ucz się z wyników','bank-session',{cls:'primary',disabled:!list.length})}</div>
+  ${list.length?`<div class="list">${list.slice(0,query.limit).map(q=>{const status=aggregate.get(q.id);return `<div class="list-item"><div><div class="list-title">${E(q.title)}</div><small>${E(q.topic)} · ${levels[q.d]} · ${kinds[q.kind]}${status?status.last?' · Ostatnio ✓':' · Ostatnio ×':''}${state.hard[q.id]?' · ★':''}</small></div>${btn('Otwórz','open-q',{value:q.id})}</div>`;}).join('')}</div>`:'<p class="muted">Brak pytań pasujących do filtrów.</p>'}
+  ${list.length>query.limit?btn('Pokaż kolejne','bank-more'):''}`;
+}
+function bankPage() {
+  const topics=[...new Set(catalog.guide.filter(g=>!query.section||g[0]===query.section).map(g=>g[1]))].sort((a,b)=>a.localeCompare(b,'pl'));
+  return `<div class="page">${title('Baza pytań')}
+  <section class="card filters" aria-label="Filtry">
+  <label class="label wide">Szukaj w bazie pytań<input id="search" data-filter="term" type="search" placeholder="np. hemoliza, HUS, mocz" value="${E(query.term)}"></label>
+  ${setFilter('section','Dział',[['','Wszystkie'],...Object.entries(sections)])}
+  ${setFilter('topic','Temat',[['','Wszystkie'],...topics.map(t=>[t,t])])}
+  ${setFilter('kind','Rodzaj',[['','Wszystkie'],...Object.entries(kinds)])}
+  ${setFilter('level','Trudność',[['','Każda'],...levels.slice(1).map((l,i)=>[i+1,l])])}
+  ${setFilter('status','Stan zadania',[['','Każdy'],['new','Bez oceny'],['done','Ocenione'],['right','Ostatnia próba poprawna'],['wrong','Ostatnia próba błędna'],['hard','Oznaczone jako trudne'],['saved','Zakładki'],['due','Do powtórki teraz']])}
+  <div class="actions">${btn('Wyczyść filtry','filter-reset')}</div></section>
+  <section id="bank-list" class="card stack">${bankList()}</section></div>`;
+}
+function examPool() {
+  return questions.filter(q=>examPrefs.sections.includes(q.section)&&examPrefs.levels.includes(q.d)&&examPrefs.types.includes(q.kind));
+}
+function pickChecks(name,items,selected) {
+  return items.map(([id,label])=>`<label class="checkbox"><input type="checkbox" name="${name}" value="${id}" ${selected.includes(id)?'checked':''}><span>${E(label)}</span></label>`).join('');
+}
+function examSetup() {
+  const pool=examPool().length;
+  return `<div class="page">${title('Próbny egzamin','Możesz pomijać zadania i wracać do nich w dowolnej kolejności. Klucz i kryteria pojawią się po zakończeniu.')}
+  <form id="exam-form" class="card stack"><div class="grid2"><label class="label">Liczba pytań<input name="qty" type="number" min="1" max="${questions.length}" value="${E(examPrefs.qty)}" required></label><label class="label">Limit w minutach · 0 bez limitu<input name="min" type="number" min="0" max="180" value="${E(examPrefs.min)}" required></label></div>
+  <div class="grid3"><fieldset><legend>Działy</legend>${pickChecks('sections',Object.entries(sections),examPrefs.sections)}</fieldset><fieldset><legend>Trudność</legend>${pickChecks('levels',levels.slice(1).map((l,i)=>[i+1,l]),examPrefs.levels)}</fieldset><fieldset><legend>Rodzaje zadań</legend>${pickChecks('types',Object.entries(kinds),examPrefs.types)}</fieldset></div>
+  <div class="actions"><button type="submit" id="exam-start" class="btn primary" ${!pool?'disabled':''}>Rozpocznij egzamin</button><span class="muted" id="pool" aria-live="polite">${pool} dostępnych pytań</span></div></form>
+  ${state.exams.length?goBtn('Wyniki poprzednich egzaminów','stats'):''}</div>`;
+}
+function currentExamId() {return state.active?.ids[state.active.index]||'';}
+function secondsLeft() {return state.active?.end===null?null:Math.max(0,Math.ceil((state.active.end-Date.now())/1000));}
+function timeLabel() {
+  const t=secondsLeft();
+  if(t===null) return 'Bez limitu czasu';
+  return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+}
+function examActive() {
+  const x=state.active;
+  const q=byId.get(currentExamId());
+  return `<div class="page">${title('Egzamin w toku')}<section class="card stack"><div class="row"><strong id="exam-count">Zapisano ${Object.keys(x.answers).length} / ${x.ids.length} odpowiedzi</strong><span id="clock" class="tag">${timeLabel()}</span></div>
+  <div class="pager" aria-label="Przejdź do pytania">${x.ids.map((id,i)=>btn(String(i+1),'exam-jump',{value:i,cls:[x.index===i?'current':'',own(x.answers,id)?'answered':''].join(' '),pressed:x.index===i})).join('')}</div></section>
+  <article class="card question"><div class="tags">${tag('Zadanie '+(x.index+1))}${tag(kinds[q.kind])}${tag(levels[q.d])}</div><h2>${E(q.title)}</h2>${questionFields(q,x.answers[q.id],false,null,true)}</article>
+  <div class="actions between"><div class="actions">${btn('← Poprzednie','exam-jump',{value:x.index-1,disabled:x.index===0})}${btn('Następne →','exam-jump',{value:x.index+1,disabled:x.index+1===x.ids.length})}</div>${btn('Zakończ egzamin','exam-finish',{cls:'primary'})}</div></div>`;
+}
+function score(exam) {
+  let points=0,pending=0,omitted=0;
+  const misses=[];
+  for(const id of exam.ids) {
+    const q=byId.get(id),a=exam.answers[id];
+    if(a===undefined) {omitted++;misses.push(id);continue;}
+    if(q.kind==='O') {
+      if(!own(exam.manual,id)) {pending++;continue;}
+      points+=exam.manual[id]/q.criteria.length;
+      if(exam.manual[id]<q.criteria.length) misses.push(id);
+    } else if(grade(q,a)) points++;
+    else misses.push(id);
+  }
+  return {points,pending,omitted,misses,total:exam.ids.length};
+}
+function answerText(q,a) {return q.kind==='M'?a===undefined?'':letters[a]+' · '+q.options[a]:q.kind==='N'?a?[a.text,a.unit].filter(Boolean).join(' '):'':a||'';}
+function examReport(ex) {
+  const sc=score(ex);
+  return `<div class="page">${title('Wynik egzaminu')}`
+    +`<section class="card stack"><div class="row"><h2>${fmt(sc.points)} / ${sc.total} pkt · ${percent(sc.points,sc.total)}%</h2>${tag(date(ex.finished))}</div>${bars(percent(sc.points,sc.total))}
+    <p class="muted">${ex.expired?'Limit czasu upłynął. ':''}Bez odpowiedzi: ${sc.omitted}. ${sc.pending?`Opisowe do samooceny: ${sc.pending}. Podany wynik uwzględnia dotychczas ocenione zadania w odniesieniu do całej puli.`:'Każde zadanie jest warte 1 punkt. W opisowych wynik cząstkowy wynika z odsetka spełnionych kryteriów.'}</p>
+    <div class="actions">${btn('Powtórz błędne i pominięte','exam-retry',{value:ex.id,disabled:!sc.misses.length,cls:'primary'})}${btn('Nowy egzamin','exam-new')}</div></section>
+    <section class="stack"><h2>Przegląd odpowiedzi</h2>${ex.ids.map((id,i)=>{const q=byId.get(id),a=ex.answers[id],manual=ex.manual[id];
+      const flag=a===undefined?'Pominięte':q.kind==='O'?manual===undefined?'Do samooceny':`${manual}/${q.criteria.length} kryteriów`:grade(q,a)?'Poprawna':'Błędna';
+      return `<details data-result="${id}"><summary>${i+1}. ${E(q.title)} <span class="tag">${flag}</span></summary><div class="stack"><small>${E(q.source)}</small><p><strong>Twoja odpowiedź.</strong> ${E(answerText(q,a)||'Brak odpowiedzi')}</p><div class="feedback">${modelBox(q)}</div>${q.kind==='O'&&a!==undefined&&manual===undefined?criteria(q,'self-exam'):q.kind==='O'?`<ul>${q.criteria.map(c=>`<li>${E(c)}</li>`).join('')}</ul>`:''}</div></details>`;
+    }).join('')}</section></div>`;
+}
+function finishExam(expired=false) {
+  if(!state.active) return;
+  const x=state.active;
+  x.finished=Date.now();x.expired=expired;
+  for(const [id,a] of Object.entries(x.answers)) {
+    const q=byId.get(id);
+    if(q.kind!=='O') log(id,grade(q,a),'exam',x.id);
+  }
+  state.exams.push(x);
+  if(state.exams.length>300) state.exams.shift();
+  state.active=null;
+  currentExamReport=x.id;
+  sync();
+  if(page==='exam') route('exam');
+  else if(page==='home'||page==='stats') render();
+  if(expired) alertText('Limit czasu upłynął. Wynik czeka w zakładce Egzamin.');
+}
+function examPage() {
+  if(state.active) return examActive();
+  const exam=state.exams.find(e=>e.id===currentExamReport);
+  return exam?examReport(exam):examSetup();
+}
+function statsPage() {
+  const st=statsOf(questions);
+  const recent=new Map();
+  for(let i=6;i>=0;i--) {
+    const day=new Date();
+    day.setDate(day.getDate()-i);
+    recent.set(day.toDateString(),{label:dateDay(day),yes:0,total:0});
+  }
+  for(const e of state.events) {
+    const x=recent.get(new Date(e.at).toDateString());
+    if(x){x.total++;x.yes+=Number(e.ok);}
+  }
+  const asRow=(label,group)=>{const x=statsOf(group);return [label,`${x.solved}/${x.total}`,x.attempts,x.right,x.wrong,x.attempts?`${x.accuracy}%`:'—'];};
+  const headers=['Zakres','Rozwiązane','Próby','Poprawne','Błędne','Trafność'];
+  return `<div class="page">${title('Statystyki','Próba oznacza ocenioną odpowiedź. Zadanie opisowe zalicza się jako w pełni poprawne, gdy spełnia wszystkie kryteria. W egzaminie rozlicza również punkty cząstkowe.')}
+  <div class="metrics">${[[`${st.accuracy}%`,'Skuteczność'],[st.attempts,'Próby'],[st.mastered,'Ostatnio poprawne zadania'],[state.exams.length,'Ukończone egzaminy']].map(([v,l])=>`<div class="card metric"><strong>${v}</strong><small>${l}</small></div>`).join('')}</div>
+  <div class="grid2"><section class="card stack"><h2>Ostatnie 7 dni</h2><p class="muted">Trafność i liczba ocenionych prób w danym dniu.</p><div class="chart">${[...recent.values()].map(d=>`<div class="chart-col"><strong>${d.total?percent(d.yes,d.total)+'%':'—'}</strong><div class="chart-bar" aria-hidden="true"><span style="height:${percent(d.yes,d.total)}%"></span></div><span>${d.label}</span><small>${d.total} prób</small></div>`).join('')}</div></section>
+  <section class="card stack"><h2>Według trudności</h2>${tabular(headers,levels.slice(1).map((l,i)=>asRow(l,questions.filter(q=>q.d===i+1))))}</section></div>
+  <section class="card stack"><h2>Według działu i tematu</h2>${Object.entries(sections).map(([id,label])=>`<details><summary>${label} · ${statsOf(questions.filter(q=>q.section===id)).attempts} prób</summary>${tabular(headers,catalog.guide.filter(g=>g[0]===id).map(g=>asRow(g[1],questions.filter(q=>q.section===id&&q.topic===g[1]))))}</details>`).join('')}</section>
+  <section class="card stack"><h2>Historia egzaminów</h2>${state.exams.length?`<div class="list">${state.exams.slice().reverse().map(ex=>{const sc=score(ex);return `<div class="list-item"><div><strong>${fmt(sc.points)} / ${sc.total} pkt · ${percent(sc.points,sc.total)}%</strong><div><small>${date(ex.finished)}${sc.pending?` · ${sc.pending} do samooceny`:''}</small></div></div>${btn('Pokaż wynik','exam-report',{value:ex.id})}</div>`;}).join('')}</div>`:'<p class="muted">Wyniki pojawią się po pierwszym ukończonym egzaminie.</p>'}</section></div>`;
+}
+function simulator() {
+  const labels='ONPG LDC ODC ADC PD CIT UR H₂S MLN VP IND GLU MAN INO SOR SAC ARA RAF'.split(' ');
+  const groups=Array.from({length:6},(_,i)=>panelBits.slice(i*3,i*3+3).reduce((n,b,j)=>n+(b?2**j:0),0));
+  return `<section class="card stack"><h2>Symulator kodu 18R</h2><p class="muted">Zmieniaj znaki fikcyjnych odczytów i porównaj swój kod z sumami grup. W obrębie każdej trójki pozycje mają wagi 1, 2 i 4.</p>
+  <div class="work-groups">${groups.map((sum,g)=>`<div class="work-group"><small>Grupa ${g+1}</small><div class="actions">${labels.slice(g*3,g*3+3).map((l,j)=>btn(l+' '+(panelBits[g*3+j]?'+':'−'),'panel-bit',{value:g*3+j,pressed:panelBits[g*3+j],cls:panelBits[g*3+j]?'primary':''})).join('')}</div>${panelResult?`<strong>Cyfra ${sum}</strong>`:''}</div>`).join('')}</div>
+  <div class="actions">${btn(panelResult?'Ukryj kod':'Pokaż kod','panel-result',{cls:'primary'})}${btn('Wyzeruj reakcje','panel-clear')}</div>
+  ${panelResult?`<div class="feedback"><strong>Kod odczytu: ${groups.join('')}</strong><p>Cyfry odpowiadają grupom od 1 do 6. Zera pozostają na swoich pozycjach. Przypisanie gatunku wymaga tabeli producenta.</p></div>`:''}</section>`;
+}
+function flashcard() {
+  const g=flash?catalog.guide[flash.index]:null;
+  return `<section class="card stack"><h2>Fiszki z pułapkami</h2>
+    ${g?`<small>${E(g[2])}</small><h3>${E(g[1])}</h3><p>${E(g[4])}</p>${flash.show?`<div class="feedback"><strong>Przypomnienie</strong><p>${E(g[3])}</p></div>`:'<p class="muted">Odtwórz zasady i przykłady z pamięci. Następnie odsłoń przypomnienie.</p>'}`:'<p class="muted">Doskonal aktywne przypominanie na krótkich kartach ze wszystkich działów.</p>'}
+    <div class="actions">${g&&!flash.show?btn('Odsłoń przypomnienie','flash-show',{cls:'primary'}):''}${btn(g?'Losuj następną':'Losuj fiszkę','flash-next',{cls:g&&!flash.show?'':'primary'})}</div></section>`;
+}
+function atlasPage() {
+  return `<div class="page">${title('Notatki i atlas')}
+  <div class="grid2">${flashcard()}<section class="card stack"><h2>Mój zeszyt</h2><label class="label">Notatka ogólna<textarea maxlength="24000" data-note="global" placeholder="Zapisz tu hasła, które chcesz utrwalić…">${E(state.globalNote)}</textarea></label>
+  <small>Notatki do poszczególnych zadań są też dostępne w trybie nauki.</small>
+  ${Object.entries(state.notes).filter(([,s])=>s.trim()).length?`<details><summary>Otwórz pytania z notatkami</summary><div class="list">${Object.entries(state.notes).filter(([,s])=>s.trim()).map(([id])=>`<div class="list-item"><div>${E(byId.get(id).title)}</div>${btn('Otwórz','open-q',{value:id})}</div>`).join('')}</div></details>`:''}</section></div>
+  ${simulator()}
+  <section class="card stack"><h2>Porównaj fenotypy</h2><p class="muted">Typowe przykłady z ćwiczeń. Wyniki nietypowe wymagają potwierdzenia inną metodą.</p>${tabular(['Drobnoustrój','Laktoza','Oksydaza','Indol','MR','VP','CIT','H₂S','Ureaza','Ruch'],[
+    ['E. coli','+','−','+','+','−','−','−','−','+'],['K. pneumoniae','+','−','−','−','+','+','−','często słaba +','−'],['P. mirabilis','−','−','−','+','−','±','+','szybka +','+'],['Salmonella Enteritidis','−','−','−','+','−','+','+','−','+'],['P. aeruginosa','−','+','−','nie dot.','nie dot.','+','−','±','+']
+  ])}</section>
+  ${Object.entries(sections).map(([id,label])=>`<section class="card stack"><h2>${label}</h2>${catalog.guide.filter(g=>g[0]===id).map(([,topic,ref,summary,trap])=>`<details><summary>${E(topic)} <small>· ${E(ref)}</small></summary><p>${E(summary)}</p><p><strong>Pułapka.</strong> ${E(trap)}</p>${btn('Ćwicz ten temat','topic-session',{value:id+'|'+topic})}</details>`).join('')}</section>`).join('')}</div>`;
+}
+function sourcesPage() {
+  return `<div class="page">${title('Źródła i korekty','Skróty przy pytaniach prowadzą do numerów slajdów w przesłanych PDF-ach. Przykłady obliczeniowe zawierają dane dydaktyczne.')}`
+    +`<section class="card stack"><h2>Materiały z zajęć</h2>${tabular(['Skrót','Prezentacja','Slajdy'],Object.entries(files).map(([id,name])=>[id.toUpperCase(),name,{gp:'15',gn:'20',p:'39'}[id]]))}<small>Pytania skupiają się na interpretacji klinicznej, mechanizmach i jakości danych. Warunki obsługi materiału i szczegóły pracy z żywymi drobnoustrojami ustala prowadzący lub właściwe laboratorium.</small></section>
+    <section class="card stack"><h2>Co wymaga doprecyzowania</h2>${catalog.corrections.map(([ref,summary,body,i])=>{const [name,url]=catalog.refs[Number(i)];return `<details><summary>${E(ref)} · ${E(summary)}</summary><p>${E(body)}</p><p><a class="reference" href="${E(url)}" target="_blank" rel="noopener noreferrer">${E(name)}</a></p></details>`;}).join('')}</section>
+    <section class="card stack"><h2>Bibliografia do weryfikacji</h2><p class="muted">Odnośniki otwierają źródła w internecie. Rozwiązania i streszczenia są zapisane w pliku HTML.</p><div class="list">${catalog.refs.map(([name,url,why])=>`<div class="list-item"><div><a class="reference" href="${E(url)}" target="_blank" rel="noopener noreferrer">${E(name)}</a><small>${E(why)}</small></div></div>`).join('')}</div></section></div>`;
+}
+function settingsPage() {
+  return `<div class="page">${title('Ustawienia')}
+  <section class="card stack"><h2>Postępy i kopia zapasowa</h2><p class="muted">${recovery?'Zapis z tej przeglądarki ma nierozpoznany format. Zachowano oryginał do odzyskania.':storageAvailable?'Postępy są zapisywane w tej przeglądarce w bieżącej lokalizacji pliku. Eksport pozwala je przenieść na inne urządzenie.':'Przeglądarka blokuje zapis lokalny albo zabrakło miejsca. Postępy z tej sesji zachowasz przez eksport.'}</p><div class="actions">${btn('Eksportuj JSON','export',{cls:'primary'})}${btn('Importuj JSON','import')}${recovery?btn('Pobierz oryginalny zapis','recover'):''}${btn('Resetuj statystyki','reset',{cls:'danger'})}</div></section>
+  <section class="card stack"><h2>Cel dzienny</h2><form id="goal-form" class="actions"><label class="label">Liczba ocenionych prób<input type="number" name="goal" min="1" max="100" required value="${state.goal}"></label><button class="btn" type="submit">Zapisz cel</button></form></section></div>`;
+}
+function render() {
+  const nav=document.getElementById('nav');
+  nav.innerHTML=Object.entries(pages).map(([id,[n,icon]])=>`<button type="button" class="nav-btn" data-go="${id}" ${page===id?'aria-current="page"':''}><span class="ico" aria-hidden="true">${icon}</span>${n}</button>`).join('');
+  document.getElementById('crumb').textContent=pages[page]?.[0]||'Ustawienia';
+  const views={home:overview,study:studyPage,review:reviewPage,exam:examPage,bank:bankPage,atlas:atlasPage,stats:statsPage,sources:sourcesPage,settings:settingsPage};
+  main.innerHTML=views[page]();
+  storageLabel();
+}
+function download(text,name) {
+  const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function saveAnswer(q,intoExam) {
+  const radio=main.querySelector('input[name=choice]:checked');
+  const field=main.querySelector('#response');
+  const input=q.kind==='M'?radio?Number(radio.value):null:q.kind==='O'?field?.value:{text:field?.value||'',unit:main.querySelector('#unit')?.value||''};
+  const a=valueFor(q,input);
+  if(intoExam) {
+    if(a===null) delete state.active.answers[q.id]; else state.active.answers[q.id]=a;
+    const count=main.querySelector('#exam-count');
+    if(count) count.textContent='Zapisano '+Object.keys(state.active.answers).length+' / '+state.active.ids.length+' odpowiedzi';
+    const current=main.querySelector('.pager .current');
+    current?.classList.toggle('answered',a!==null);
+    save();
+  } else if(session) session.draft=a;
+  return a;
+}
+function selectReview(name) {
+  const due=dueQuestions();
+  let list;
+  if(name==='due') list=due;
+  if(name==='errors') list=errors();
+  if(name==='hard') list=questions.filter(q=>state.hard[q.id]);
+  if(name==='saved') list=questions.filter(q=>state.saved[q.id]);
+  if(name==='high') list=shuffle(questions.filter(q=>q.d>=3));
+  if(name==='quick') {
+    const ids=new Set(due.map(q=>q.id));
+    list=[...due,...shuffle(questions.filter(q=>!ids.has(q.id)))].slice(0,10);
+  }
+  if(list) startSession(list.map(q=>q.id),'review');
+}
+const actions={
+  resume:()=>{if(session) route('study'); else startSession(questions.map(q=>q.id),'study',Math.max(0,questions.findIndex(q=>q.id===state.last)));},
+  'study-step':v=>moveStudy(Number(v)+session.index),
+  'retry-study':()=>{session.revealed=false;session.result=null;session.draft=null;session.hint=false;rerenderFocus('h2');},
+  'check-study':()=>{
+    const q=qAt(); if(!q||session.revealed) return;
+    const a=saveAnswer(q,false);
+    if(!validates(q,a)) {alertText(q.kind==='N'?'Wpisz liczbę lub wymagany kod i wybierz jednostkę, jeśli jest wymagana.':q.kind==='O'?'Wpisz własną odpowiedź przed porównaniem z modelem.':'Najpierw zaznacz odpowiedź.');return;}
+    session.result=grade(q,a);session.revealed=true;session.hint=false;
+    if(q.kind!=='O') {log(q.id,session.result,session.mode);sync();}
+    rerenderFocus('#feedback');
+    main.querySelector('#feedback').scrollIntoView({block:'nearest'});
+  },
+  hint:()=>{saveAnswer(qAt(),false);session.hint=!session.hint;rerenderFocus('[data-act=hint]');},
+  'self-study':id=>{
+    const q=qAt(); if(!q||q.id!==id||!session.revealed||session.result!==null) return;
+    session.result=main.querySelectorAll('input[name=criterion]:checked').length;
+    log(id,session.result===q.criteria.length,session.mode);sync();rerenderFocus('#feedback');
+  },
+  hard:(id,b)=>{if(state.hard[id]) delete state.hard[id];else state.hard[id]=true;sync();b.setAttribute('aria-pressed',String(!!state.hard[id]));b.textContent=state.hard[id]?'★ Trudne':'☆ Oznacz jako trudne';},
+  saved:(id,b)=>{if(state.saved[id]) delete state.saved[id];else state.saved[id]=true;save();b.setAttribute('aria-pressed',String(!!state.saved[id]));b.textContent=state.saved[id]?'✓ W zakładkach':'Dodaj do zakładek';},
+  'review-start':v=>selectReview(v),
+  'open-q':id=>{const base=page==='bank'?matching():questions;const ids=base.map(q=>q.id);if(ids.includes(id)) startSession(ids,'study',ids.indexOf(id));},
+  'topic-session':v=>{const [sect,topic]=v.split('|');startSession(questions.filter(q=>q.section===sect&&q.topic===topic).map(q=>q.id));},
+  'filter-reset':()=>{Object.assign(query,{term:'',section:'',topic:'',kind:'',level:'',status:'',limit:24});rerenderFocus('#search');},
+  'bank-session':()=>startSession(matching().map(q=>q.id)),
+  'bank-more':()=>{const old=query.limit;query.limit+=24;document.getElementById('bank-list').innerHTML=bankList();main.querySelectorAll('[data-act=open-q]')[old]?.focus();},
+  'exam-jump':v=>{
+    if(!state.active) return;
+    const i=Number(v);
+    if(i<0||i>=state.active.ids.length) return;
+    saveAnswer(byId.get(currentExamId()),true);state.active.index=i;save();rerenderFocus('h2');
+  },
+  'exam-finish':()=>{
+    if(!state.active) return;
+    saveAnswer(byId.get(currentExamId()),true);
+    const x=state.active;
+    const omitted=x.ids.length-Object.keys(x.answers).length;
+    const id=x.id;
+    confirmAction('Zakończyć egzamin?',`Bez odpowiedzi: ${omitted}. Zobaczysz wynik i wyjaśnienia.`,'Zakończ i pokaż wynik',()=>{if(state.active?.id===id)finishExam();});
+  },
+  'exam-report':id=>{
+    if(state.exams.some(x=>x.id===id)){
+      currentExamReport=id;
+      page='exam';
+      if(state.active) {
+        alertText('Trwa egzamin. Do poprzedniego wyniku wrócisz po jego zakończeniu.');
+        page='stats';
+        return;
+      }
+      route('exam');
+    }
+  },
+  'exam-new':()=>{currentExamReport='';route('exam');},
+  'exam-retry':id=>{const ex=state.exams.find(x=>x.id===id);if(ex) startSession(score(ex).misses,'review');},
+  'self-exam':(id,b)=>{
+    const ex=state.exams.find(x=>x.id===currentExamReport);const q=byId.get(id);
+    if(!ex || !q || q.kind!=='O' || !own(ex.answers,id) || own(ex.manual,id)) return;
+    const root=b.closest('details');
+    const open=[...main.querySelectorAll('details[data-result][open]')].map(el=>el.dataset.result);
+    ex.manual[id]=root.querySelectorAll('input[name=criterion]:checked').length;
+    log(id,ex.manual[id]===q.criteria.length,'exam',ex.id);sync();render();
+    for(const id of open) main.querySelector(`[data-result="${id}"]`).open=true;
+    main.querySelector(`[data-result="${id}"] summary`).focus();
+  },
+  'panel-bit':v=>{const i=Number(v);panelBits[i]=!panelBits[i];rerenderFocus(`[data-act=panel-bit][data-value="${i}"]`);},
+  'panel-result':()=>{panelResult=!panelResult;rerenderFocus('[data-act=panel-result]');},
+  'panel-clear':()=>{panelBits.fill(false);panelResult=false;rerenderFocus('[data-act=panel-clear]');},
+  'flash-next':()=>{const valid=catalog.guide.map((_,i)=>i).filter(i=>i!==flash?.index);flash={index:shuffle(valid)[0],show:false};rerenderFocus('[data-act=flash-next]');},
+  'flash-show':()=>{if(flash){flash.show=true;rerenderFocus('[data-act=flash-next]');}},
+  export:()=>{download(JSON.stringify(state,null,2),'Mikrobiologia_bez_wykladu_postepy.json');alertText('Kopia postępów została przygotowana.');},
+  import:()=>document.getElementById('importer').click(),
+  recover:()=>download(stash,'Mikrobiologia_zapis_do_odzyskania.json'),
+  reset:()=>confirmAction('Wyzerować statystyki?','Usuniesz historię prób, wyniki i bieżący egzamin. Notatki, zakładki i ręczne oznaczenia pozostaną. Kopię historii możesz wcześniej wyeksportować.','Wyzeruj statystyki',()=>{
+    state.events=[];state.exams=[];state.active=null;state.last='';session=null;currentExamReport='';
+    sync();route('settings');alertText('Statystyki zostały wyzerowane.');
+  })
+};
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button');
+  if(!b||b.disabled) return;
+  if(b.id==='theme'||b.id==='mobile-theme') {
+    state.theme=state.theme==='dark'?'light':'dark';setTheme();save();
+  } else if(b.dataset.go) route(b.dataset.go);
+  else if(own(actions,b.dataset.act)) actions[b.dataset.act](b.dataset.value,b);
+});
+function updateExamPrefs(form) {
+  const data=new FormData(form);
+  examPrefs.sections=data.getAll('sections');
+  examPrefs.levels=data.getAll('levels').map(Number);
+  examPrefs.types=data.getAll('types');
+  examPrefs.qty=Number(data.get('qty'));
+  examPrefs.min=Number(data.get('min'));
+  const cap=examPool().length;
+  document.getElementById('pool').textContent=cap+' dostępnych pytań';
+  document.getElementById('exam-start').disabled=cap===0;
+}
+document.addEventListener('input',event=>{
+  const el=event.target;
+  if(el.matches('[data-note]')) {
+    if(el.dataset.note==='global') state.globalNote=el.value;
+    else if(byId.has(el.dataset.note)) state.notes[el.dataset.note]=el.value;
+    save();
+  } else if(page==='bank' && el.id==='search') {
+    query.term=el.value; query.limit=24;
+    document.getElementById('bank-list').innerHTML=bankList();
+  } else if(page==='exam' && el.closest('#exam-form')) updateExamPrefs(el.form);
+  else if(page==='exam' && state.active && el.matches('#response,#unit,input[name=choice]')) saveAnswer(byId.get(currentExamId()),true);
+  else if(page==='study' && session && el.matches('#response,#unit,input[name=choice]')) saveAnswer(qAt(),false);
+});
+document.addEventListener('change',event=>{
+  const el=event.target;
+  if(page==='bank' && el.matches('select[data-filter]')) {
+    query[el.dataset.filter]=el.value; query.limit=24;
+    if(el.dataset.filter==='section') {
+      query.topic='';rerenderFocus('[data-filter=section]');
+    } else document.getElementById('bank-list').innerHTML=bankList();
+  }
+});
+document.addEventListener('submit',event=>{
+  const form=event.target;
+  if(form.id==='goal-form') {
+    event.preventDefault();
+    const g=Number(new FormData(form).get('goal'));
+    if(Number.isInteger(g)&&g>=1&&g<=100){state.goal=g;save();alertText('Cel dzienny został zapisany.');}
+  }
+  if(form.id==='exam-form'){
+    event.preventDefault();
+    updateExamPrefs(form);
+    const pool=examPool();
+    if(examPrefs.qty>pool.length) {alertText(`Wybierz liczbę pytań od 1 do ${pool.length} lub rozszerz filtry.`);return;}
+    if(!Number.isInteger(examPrefs.qty)||examPrefs.qty<1||!Number.isInteger(examPrefs.min)||examPrefs.min<0||examPrefs.min>180) return;
+    const now=Date.now();
+    const id=globalThis.crypto?.randomUUID?.()||now.toString(36)+'-'+Math.random().toString(36).slice(2);
+    state.active={id,ids:shuffle(pool).slice(0,examPrefs.qty).map(q=>q.id),start:now,end:examPrefs.min?now+examPrefs.min*60000:null,index:0,answers:{},manual:{}};
+    currentExamReport='';save();route('exam');
+  }
+});
+document.getElementById('importer').addEventListener('change',async event=>{
+  const file=event.target.files[0];
+  event.target.value='';
+  if(!file) return;
+  try {
+    if(file.size>8*1024*1024) throw Error('Kopia jest zbyt duża, aby ją wczytać.');
+    draftImport=normalize(JSON.parse(await file.text()));
+    confirmAction('Wczytać tę kopię?',`Import zastąpi bieżące dane. W pliku jest ${draftImport.events.length} prób i ${draftImport.exams.length} zapisanych egzaminów.`,'Zastąp postępy',()=>{
+      state=draftImport;draftImport=null;recovery=false;stash='';session=null;currentExamReport='';
+      setTheme();sync();route('settings');alertText('Postępy zostały wczytane.');
+    });
+  } catch {alertText('Nie można wczytać tego pliku JSON. Bieżące dane pozostały w aplikacji.');}
+});
+window.addEventListener('beforeunload',event=>{
+  if(recovery||!storageAvailable) {
+    const hasData=state.events.length||state.exams.length||state.active||state.globalNote||Object.keys(state.notes).length||Object.keys(state.saved).length||Object.keys(state.hard).length;
+    if(hasData) event.preventDefault();
+  }
+});
+function tick() {
+  if(!state.active||state.active.end===null) return;
+  if(Date.now()>=state.active.end) {
+    if(page==='exam' && dialog.open) dialog.close();
+    finishExam(true);return;
+  }
+  const clock=document.getElementById('clock');
+  if(clock) {clock.textContent=timeLabel();clock.classList.toggle('warn',secondsLeft()<=60);}
+}
+setTheme();
+route('home',false);
+tick();
+setInterval(tick,500);
+if(!storageAvailable||recovery) alertText(recovery?'Zapis wymaga odzyskania. Kopię oryginału znajdziesz w ustawieniach.':'Zapis lokalny jest niedostępny. Możesz wyeksportować postępy w ustawieniach.');
+</script>
+<style id="medstudy-nav-style">
+ .medstudy-back{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:10000;display:inline-flex;gap:6px;align-items:center;padding:10px 14px;border:1px solid #ffffff40;border-radius:999px;background:#0b7165;color:#fff!important;font:700 12px/1.2 system-ui,sans-serif;text-decoration:none!important;box-shadow:0 4px 16px #17302f33}
+ .medstudy-back:hover{background:#095a50}.medstudy-back:focus-visible{outline:3px solid #f2c16d;outline-offset:3px}@media print{.medstudy-back{display:none!important}}@media(max-width:600px){.medstudy-back{right:9px;bottom:max(9px,env(safe-area-inset-bottom));padding:10px 12px}}
+ </style><a class="medstudy-back" href="../../index.html" aria-label="Wróć do portalu MED.STUDY">← MED.STUDY</a></body>
+</html>

@@ -5,7 +5,6 @@ import datetime as dt
 import json
 import pathlib
 import re
-import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog.js"
@@ -30,11 +29,14 @@ def main():
     p.add_argument("--category", required=True)
     p.add_argument("--description", required=True)
     p.add_argument("--tag", action="append", default=[])
-    p.add_argument("--icon", choices=("conversation", "book", "heart", "flask"), default="book")
-    p.add_argument("--color", choices=("teal", "blue", "plum", "amber"), default="teal")
+    p.add_argument("--icon", choices=("conversation", "book", "heart", "flask", "molecule", "microbe"), default="book")
+    p.add_argument("--color", choices=("teal", "blue", "plum", "amber", "coral"), default="teal")
     for name in ("lessons", "questions", "cards", "cases"):
         p.add_argument("--"+name, type=int, default=0)
-    p.add_argument("--storage-key", help="opcjonalnie: klucz localStorage zgodny z adapterem clinical-v1")
+    p.add_argument("--storage-key", help="opcjonalnie: klucz localStorage")
+    p.add_argument("--adapter", choices=("clinical-v1","events","attempts","history","answers","checked","learned"), default="clinical-v1")
+    p.add_argument("--added", type=dt.date.fromisoformat, default=dt.date.today(), help="data powstania kursu RRRR-MM-DD")
+    p.add_argument("--format", default="Kurs + zadania")
     args = p.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.id):
         p.error("Identyfikator musi składać się z małych liter ASCII, cyfr i myślników.")
@@ -52,13 +54,17 @@ def main():
          "category":args.category,"description":args.description,
          "path":f"modules/{args.id}/index.html","icon":args.icon,"color":args.color,
          "tags":args.tag,"counts":{key:getattr(args,key) for key in ("lessons","questions","cards","cases")},
-         "updated":dt.date.today().isoformat()}
-    if args.storage_key: m["progress"] = {"storageKey":args.storage_key,"adapter":"clinical-v1"}
+         "added":args.added.isoformat(),"updated":dt.date.today().isoformat(),"format":args.format}
+    if args.storage_key: m["progress"] = {"storageKey":args.storage_key,"adapter":args.adapter}
     catalog.append(m)
     new_text = prefix + "window.MED_STUDY_CATALOG = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";\n"
     dest.parent.mkdir(parents=True, exist_ok=True)
     try:
-        shutil.copyfile(args.file,dest)
+        page = args.file.read_text(encoding="utf-8")
+        if 'href="../../index.html"' not in page:
+            link = '<a href="../../index.html" aria-label="Wróć do portalu MED.STUDY" style="position:fixed;bottom:12px;right:12px;z-index:10000;padding:10px 14px;border-radius:999px;background:#0b7165;color:#fff;font:700 12px system-ui;text-decoration:none">← MED.STUDY</a>'
+            page = re.sub(r"</body\s*>", lambda m: link+m.group(0), page, count=1, flags=re.I)
+        dest.write_text(page, encoding="utf-8")
         CATALOG.write_text(new_text,encoding="utf-8")
     except Exception:
         if dest.exists(): dest.unlink()

@@ -1,91 +1,37 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b7165">
-<meta name="description" content="MED.STUDY — interaktywna biblioteka nauki dla studentów kierunku lekarskiego. Lekcje, egzaminy, fiszki i scenki kliniczne.">
-<title>MED.STUDY — Twoja przestrzeń nauki</title>
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script defer src="catalog.js"></script>
-<script defer src="assets/app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b7165"><meta name="description" content="MED.STUDY – biblioteka interaktywnych materiałów dla studentów kierunku lekarskiego.">
+<title>MED.STUDY · Centrum nauki</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
+<script defer src="catalog.js"></script><script defer src="assets/app.js"></script>
 </head>
 <body>
-<a class="skip" href="#catalog">Przejdź do przedmiotów</a>
-<header class="top">
-  <div class="top-inner">
-    <a class="brand" href="index.html" aria-label="MED.STUDY – strona główna">
-      <img src="assets/mark.svg" width="40" height="40" alt="">
-      <span><strong>MED<span class="dot">.</span>STUDY</strong><small>Studia lekarskie</small></span>
-    </a>
-    <nav class="top-nav" aria-label="Nawigacja główna">
-      <a href="#catalog" class="nav-link">Przedmioty</a>
-      <a href="#workspace" class="nav-link">Moja nauka</a>
-      <button class="icon-btn" id="theme" aria-label="Przełącz motyw" title="Przełącz motyw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.8 14.8A9.2 9.2 0 0 1 9.2 3.2a9 9 0 1 0 11.6 11.6Z"/></svg></button>
-    </nav>
-  </div>
-</header>
-<main class="container">
-  <section class="hero" aria-labelledby="headline">
-    <div class="hero-copy">
-      <span class="eyebrow"><span class="live-dot"></span> TWOJA BIBLIOTEKA MEDYCZNA</span>
-      <h1 id="headline">Medycyna.<br><em>Krok po kroku.</em></h1>
-      <p>Jedno miejsce, w którym uczysz się, utrwalasz wiedzę i przygotowujesz do kolokwiów. Wybierz przedmiot i zacznij we własnym tempie.</p>
-      <div class="hero-actions"><a class="btn primary" href="#catalog">Odkryj przedmioty <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#workspace">Moje postępy <span aria-hidden="true">↓</span></a></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 430 290" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="300" cy="127" r="115" stroke="currentColor" stroke-opacity=".14"/><circle cx="300" cy="127" r="87" stroke="currentColor" stroke-opacity=".14"/>
-        <rect x="99" y="49" width="242" height="178" rx="17" transform="rotate(-7 99 49)" fill="var(--hero-fill)" stroke="currentColor" stroke-opacity=".28"/>
-        <rect x="138" y="42" width="226" height="187" rx="16" fill="var(--hero-paper)" stroke="currentColor" stroke-opacity=".28"/>
-        <rect x="153" y="57" width="196" height="34" rx="8" fill="var(--hero-fill)"/>
-        <circle cx="169" cy="74" r="5" fill="var(--hero-accent)"/>
-        <path d="M182 74h32" stroke="currentColor" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
-        <path d="M324 67v14m-7-7h14" stroke="var(--hero-accent)" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="153" y="107" width="111" height="104" rx="9" stroke="currentColor" stroke-opacity=".19"/>
-        <path d="M166 160h17l9-22 13 43 13-30 7 9h26" stroke="var(--hero-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M166 124h32M166 194h22" stroke="currentColor" stroke-opacity=".28" stroke-width="3.5" stroke-linecap="round"/>
-        <rect x="276" y="107" width="73" height="45" rx="9" fill="var(--hero-fill)"/>
-        <path d="m288 126 5 5 10-11" stroke="var(--hero-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 126h26" stroke="currentColor" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-        <rect x="276" y="164" width="73" height="47" rx="9" stroke="currentColor" stroke-opacity=".19"/>
-        <path d="M288 177h48M288 188h32M288 199h39" stroke="currentColor" stroke-opacity=".25" stroke-width="3.2" stroke-linecap="round"/>
-        <rect x="39" y="164" width="109" height="80" rx="12" fill="var(--hero-paper)" stroke="currentColor" stroke-opacity=".25"/>
-        <path d="M55 184h35M55 196h69M55 207h55" stroke="currentColor" stroke-opacity=".27" stroke-width="4" stroke-linecap="round"/>
-        <rect x="54" y="219" width="78" height="8" rx="4" fill="var(--hero-fill)"/><rect x="54" y="219" width="52" height="8" rx="4" fill="var(--hero-accent)"/>
-        <circle cx="365" cy="201" r="28" fill="var(--hero-accent)"/><path d="M354 201h22m-11-11v22" stroke="var(--hero-paper)" stroke-width="4" stroke-linecap="round"/>
-        <path d="M70 70v22m-11-11h22M392 78v14m-7-7h14" stroke="var(--hero-accent)" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <div class="art-caption"><span class="live-dot"></span> WIEDZA • POWTÓRKI • PRAKTYKA</div>
-    </div>
-  </section>
-  <section class="stats" aria-label="Zawartość biblioteki">
-    <div class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M12 9h5M12 14h5"/></svg></span><div><strong id="stat-subjects">—</strong><span>Przedmioty</span></div></div>
-    <div class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 7c-2.5-2.3-6-2.5-9-1v13c3-1.5 6.5-1.3 9 1 2.5-2.3 6-2.5 9-1V6c-3-1.5-6.5-1.3-9 1v13"/></svg></span><div><strong id="stat-lessons">—</strong><span>Lekcje</span></div></div>
-    <div class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="m9 9 2 2 4-4M9 15h6"/></svg></span><div><strong id="stat-questions">—</strong><span>Pytania i zadania</span></div></div>
-    <div class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="15" height="14" rx="2"/><path d="M6 3h13a2 2 0 0 1 2 2v12M7 11h7M7 15h5"/></svg></span><div><strong id="stat-cards">—</strong><span>Fiszki</span></div></div>
-  </section>
-  <section id="workspace" class="workspace" aria-labelledby="workspace-title">
-    <div class="section-title"><div><span class="label">TWÓJ RYTM</span><h2 id="workspace-title">Moja nauka</h2></div><span class="local-label"><span class="live-dot"></span> Dane lokalne</span></div>
-    <div class="work-grid">
-      <div class="continue-card" id="continue-card"><div class="empty-inline">Wybierz pierwszy moduł i rozpocznij naukę.</div></div>
-      <div class="progress-card"><div class="progress-top"><div><h3>Ukończone lekcje</h3><span id="progress-detail">Licznik z modułów</span></div><div class="progress-circle" id="progress-circle" role="img" aria-label="Postęp: 0%"><span id="progress-percent">0%</span></div></div><div class="progress-bar" aria-hidden="true"><span id="overall-bar"></span></div><div class="progress-foot"><span id="progress-count">0 / 0</span><span id="answered-count">0 rozwiązanych zadań</span></div></div>
-    </div>
-  </section>
-  <section id="catalog" class="catalog" aria-labelledby="catalog-title">
-    <div class="section-title catalog-title"><div><span class="label">CENTRUM WIEDZY</span><h2 id="catalog-title">Biblioteka przedmiotów</h2><p>Wyszukaj interesujący Cię temat i przejdź do nauki.</p></div><span class="result-info" id="result-count" aria-live="polite"></span></div>
-    <div class="toolbar">
-      <label class="search" for="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Szukaj przedmiotu lub zagadnienia…" autocomplete="off"><kbd>/</kbd></label>
-      <label class="sort"><span class="sr-only">Sortowanie</span><select id="sort"><option value="recent">Najnowsze</option><option value="az">Alfabetycznie A–Z</option><option value="progress">Według postępu</option></select></label>
-    </div>
-    <div id="filters" class="filters" role="group" aria-label="Filtr przedmiotów"></div>
-    <div id="cards" class="module-grid" aria-live="polite"></div>
-    <div id="no-results" class="empty-state" hidden><strong>Nie znaleziono modułów</strong><p>Spróbuj wpisać inne hasło lub zmienić filtr.</p><button id="clear" class="btn secondary">Wyczyść filtry</button></div>
-    <noscript><div class="empty-state">Włącz JavaScript, aby korzystać z katalogu. <a href="modules/komunikacja-lekarz-pacjent/index.html">Komunikacja lekarz–pacjent</a></div></noscript>
-  </section>
-  <aside class="future-note"><div class="future-icon" aria-hidden="true">+</div><div><strong>Biblioteka rośnie razem z Tobą.</strong><p>Kolejne przedmioty, bloki tematyczne i zestawy ćwiczeń pojawią się tutaj, kiedy zostaną dodane.</p></div></aside>
+<a class="skip" href="#catalog">Przejdź do biblioteki</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="40" height="40"><div><strong>MED<span>.</span>STUDY</strong><small>KIERUNEK LEKARSKI</small></div></a>
+<nav class="top-nav" aria-label="Nawigacja"><a href="#overview">Pulpit</a><a href="#catalog">Biblioteka</a><button id="theme" class="icon-btn" type="button" aria-label="Przełącz motyw"></button></nav>
+</div></header>
+<main class="layout">
+<section class="welcome" id="overview"><div class="welcome-text"><div class="eyebrow"><span class="live"></span> TWOJA AKADEMIA MEDYCZNA</div><h1>Twoja nauka.<br><em>Twój rytm.</em></h1><p>Wszystkie przedmioty, interaktywne kursy i powtórki w jednym miejscu. Wróć do nauki albo wybierz następny rozdział.</p><div class="welcome-actions"><a class="button primary" href="#catalog">Przejdź do biblioteki <span>↓</span></a><button type="button" class="button ghost" id="quick-todo">Do zrobienia</button></div></div>
+<div class="welcome-side"><div class="welcome-mini"><span class="small-label">POSTĘP W BIBLIOTECE</span><div class="donut" id="donut" role="img" aria-label="Ukończone kursy 0%"><div><strong id="overall-pct">0%</strong><span>ukończone</span></div></div><div class="welcome-count" id="overview-count">0 z 0 kursów</div><div class="welcome-hint">Własnym tempem, krok po kroku.</div></div></div>
+</section>
+<section class="stats" aria-label="Statystyki"><article class="stat"><span class="stat-icon" data-icon="book"></span><div><strong id="stat-courses">—</strong><small>Kursy w bibliotece</small></div></article><article class="stat"><span class="stat-icon" data-icon="layers"></span><div><strong id="stat-subjects">—</strong><small>Przedmioty</small></div></article><article class="stat"><span class="stat-icon" data-icon="checklist"></span><div><strong id="stat-questions">—</strong><small>Zadania w bazach</small></div></article><article class="stat"><span class="stat-icon" data-icon="check"></span><div><strong id="stat-done">—</strong><small>Ukończone kursy</small></div></article></section>
+<section class="resume-area"><article class="resume" id="resume"><div class="empty">Wybierz pierwszy kurs.</div></article><article class="subject-summary"><div class="section-mini"><div><span class="eyebrow">PRZEDMIOTY</span><h2>Mapa nauki</h2></div><span class="muted micro">Kliknij, aby przejść</span></div><div id="subject-summary" class="subject-list"></div></article></section>
+<section id="catalog" class="catalog" aria-labelledby="catalog-title">
+<div class="section-heading"><div><div class="eyebrow">KATALOG KURSÓW</div><h2 id="catalog-title">Biblioteka przedmiotów</h2><p>Otwieraj, powtarzaj i oznaczaj ukończenie kursów.</p></div><div id="filter-count" class="filter-count" aria-live="polite"></div></div>
+<div class="filter-panel">
+<div class="filter-top"><label class="search" for="search"><span data-icon="search"></span><input id="search" type="search" autocomplete="off" placeholder="Szukaj kursu, przedmiotu, zagadnienia…"><kbd>/</kbd></label><label class="select"><span class="sr-only">Sortuj kursy</span><select id="sort"><option value="newest">Najnowsze najpierw</option><option value="oldest">Najstarsze najpierw</option><option value="subject">Według przedmiotu</option><option value="az">Alfabetycznie A–Z</option><option value="progress">Według postępów</option></select></label><div class="view-toggle"><button id="grid-view" type="button" aria-label="Widok kart" aria-pressed="true" data-icon="grid"></button><button id="list-view" type="button" aria-label="Widok listy" aria-pressed="false" data-icon="list"></button></div></div>
+<div class="filter-line"><span class="filter-label">Przedmiot</span><div id="subject-filters" class="pills" role="group" aria-label="Przedmioty"></div></div>
+<div class="filter-line"><span class="filter-label">Status</span><div id="status-filters" class="pills" role="group" aria-label="Status kursu"></div></div>
+</div>
+<div id="cards" class="course-grid" aria-live="polite"></div>
+<div class="empty-state" id="empty" hidden><span data-icon="search"></span><h3>Nie znaleziono kursów</h3><p>Zmień filtry lub wpisz inną frazę.</p><button id="clear" class="button outline" type="button">Wyczyść filtry</button></div>
+<noscript><p>Do obsługi katalogu potrzebny jest JavaScript.</p><a href="modules/komunikacja-lekarz-pacjent/index.html">Komunikacja lekarz–pacjent</a></noscript>
+</section>
+<section class="library-footer"><div class="library-msg"><span data-icon="layers"></span><div><strong>Biblioteka będzie się rozwijać.</strong><p>Nowe kursy automatycznie pojawiają się w katalogu. Postępy są zapisywane lokalnie w przeglądarce.</p></div></div><div class="footer-actions"><button id="export" class="button outline small" type="button">Eksport statusów</button><button id="import" class="button outline small" type="button">Import statusów</button><input type="file" id="import-file" accept=".json,application/json" hidden></div></section>
 </main>
-<footer class="footer"><div class="footer-inner"><span><strong>MED.STUDY</strong> · Nauka na kierunku lekarskim</span><span>Materiały edukacyjne, nie porady kliniczne. Postępy pozostają w przeglądarce.</span></div></footer>
-</body>
-</html>
+<footer class="footer"><div><strong>MED.STUDY</strong><span>Materiały do nauki — nie porady kliniczne.</span><span>Bez logowania · zapis lokalny</span></div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>

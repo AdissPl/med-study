@@ -1,60 +1,67 @@
 # MED.STUDY
 
-Rozwijalny katalog interaktywnych materiałów do nauki na kierunku lekarskim. Strona jest statyczna – działa w GitHub Pages bez serwera, instalowania bibliotek i procesu kompilacji. 
+Portal edukacyjny dla studentów kierunku lekarskiego. Biblioteka samodzielnych aplikacji HTML, bez logowania, serwera ani procesu kompilacji.
 
-## Struktura
+**GitHub Pages:** [adisspl.github.io/med-study](https://adisspl.github.io/med-study/)
 
-- `index.html` – portal.
-- `catalog.js` – katalog wszystkich modułów (tytuły, kategorie, opisy, statystyki, ścieżki).
-- `assets/` – wygląd, logika portalu, znak graficzny.
-- `modules/<identyfikator>/index.html` – samodzielna aplikacja edukacyjna.
-- `tools/add_module.py` – opcjonalny pomocnik do dodawania kolejnych materiałów.
+## Katalog
 
-## Publikacja w GitHub Pages
+Kursy są domyślnie uporządkowane malejąco według daty powstania materiału. Można je filtrować według przedmiotu, statusu lub ulubionych i sortować także alfabetycznie lub według postępów. Moduł ma własny zapis postępu; status „Ukończony” w bibliotece jest oddzielnym, ręcznie ustawianym oznaczeniem.
 
-W publicznym repozytorium wejdź w **Settings → Pages**. Wybierz **Deploy from a branch** i gałąź `main` oraz **/(root)**, a następnie zapisz. Po wdrożeniu strona pojawi się pod adresem podanym przez GitHub. Kolejne zmiany na wybranej gałęzi zostaną wdrożone automatycznie.
+- `index.html` – pulpit i katalog.
+- `catalog.js` – centralna lista modułów.
+- `assets/` – wygląd i logika portalu.
+- `modules/<id>/index.html` – samodzielne aplikacje.
+- `tools/add_module.py` – pomocnik do rejestrowania nowych kursów.
 
-## Jak dodać kolejny przedmiot lub moduł
+## Dodawanie modułu
 
-1. Umieść nowy samodzielny HTML w `modules/nazwa-modulu/index.html`.
-2. Dodaj do tablicy w `catalog.js` kolejny obiekt:
+Skopiuj gotowy plik do `modules/nazwa-modulu/index.html` i dopisz obiekt do `catalog.js`. Przykład:
 
-```js
+```json
 {
   "id": "biochemia-enzymy",
   "subject": "Biochemia",
-  "title": "Enzymy",
+  "title": "Biochemia — enzymy",
   "category": "Nauki podstawowe",
-  "description": "Kinetyka enzymatyczna, klasyfikacja i inhibicja.",
+  "description": "Kinetyka enzymatyczna i inhibicja.",
   "path": "modules/biochemia-enzymy/index.html",
   "icon": "flask",
   "color": "blue",
   "tags": ["Enzymy", "Kinetyka"],
   "counts": {"lessons": 0, "questions": 0, "cards": 0, "cases": 0},
-  "updated": "2026-11-29"
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "format": "Kurs + zadania"
 }
 ```
 
-Wpisz rzeczywiste liczby i datę. Pole `subject` grupuje kolejne bloki jednego przedmiotu, a `category` automatycznie tworzy filtr. Możliwe ikony: `book`, `conversation`, `heart`, `flask`; kolory: `teal`, `blue`, `plum`, `amber`.
+Uzupełnij rzeczywiste liczby. `subject` tworzy filtr przedmiotu, `added` jest datą powstania kursu (nie datą aktualizacji portalu). `updated` służy do metadanych. Ikony: book, conversation, heart, flask, molecule, microbe. Kolory: teal, blue, plum, amber, coral.
 
-W nowym module dodaj odnośnik do portalu: `<a href="../../index.html">← MED.STUDY</a>`. Po zapisaniu plików portal automatycznie wyświetli moduł. Nie trzeba edytować HTML portalu.
-
-Alternatywnie można użyć pomocnika (Python 3):
+Dodaj przycisk powrotu `<a href="../../index.html">← MED.STUDY</a>`. Opcjonalnie wykonaj:
 
 ```sh
-python tools/add_module.py Enzymy.html --id biochemia-enzymy --subject Biochemia --title Enzymy --category "Nauki podstawowe" --description "Kinetyka enzymatyczna i inhibicja" --icon flask --color blue --tag Enzymy
+python tools/add_module.py Enzymy.html --id biochemia-enzymy --subject Biochemia --title "Biochemia — enzymy" --category "Nauki podstawowe" --description "Kinetyka enzymatyczna" --icon flask --color blue --tag Enzymy
 ```
 
-Pomocnik kopiuje plik, dodaje wpis i sprawdza duplikaty. Do podania statystyk służą flagi `--lessons`, `--questions`, `--cards`, `--cases`.
+Pomocnik wstawia link do portalu, jeżeli go nie ma, odrzuca duplikaty i dopisuje wpis. Opcje: `--lessons`, `--questions`, `--cards`, `--cases`, `--added`, `--format`.
 
-## Postępy i prywatność
+## Postępy
 
-Portal przechowuje ulubione, motyw i ostatnio otwarty moduł lokalnie w przeglądarce. Moduły mają niezależne klucze localStorage. Opcjonalne pole:
+Każdy kurs może mieć opcjonalny adapter i własny klucz localStorage:
 
 ```json
 "progress": {"storageKey": "unikalny_klucz_modulu", "adapter": "clinical-v1"}
 ```
 
-umożliwia odczyt statystyk z modułów używających schematu wersji 1 (`read`, `attempts`, `lastActivity`). Nie dodawaj go dla modułów z innym formatem zapisu; portal pokaże je jako samodzielne. Każdy moduł powinien mieć inny klucz. Podstawowy moduł komunikacji posiada również swój eksport/import postępów – przy przeniesieniu z pliku offline na domenę Pages użyj tej funkcji do zachowania danych.
+Obsługiwane adaptery: clinical-v1 (attempts/read), events, history, attempts (historie prób), answers, checked (mapy odpowiedzi), learned (lista ID atlasu aminokwasów). Automatyczna miara to liczba rozwiązanych unikalnych zadań lub opanowanych aminokwasów. Ukończenie całego kursu ustawia użytkownik. Portal nie zmienia zapisów poszczególnych modułów.
 
-Katalog nie wymaga logowania ani zewnętrznych usług. Nie zapisuj rzeczywistych danych pacjentów w notatkach ani w publicznym repozytorium. Treści mają charakter edukacyjny.
+Eksport/import statusów kopiuje ręczne statusy, ulubione i ostatni kurs; nie kopiuje odpowiedzi, notatek ani zapisów wewnątrz kursów. Każda domena ma osobny localStorage. Przed przenosinami na własną subdomenę użyj eksportu statusów oraz dostępnych wewnątrz modułów funkcji eksportu postępów.
+
+## Publikacja i domena
+
+GitHub Pages: **Settings → Pages → Deploy from a branch → main → /(root)**.
+
+Docelowo **medstudy.adiss.pl**. Ustawienie subdomeny nie wymaga zmiany rekordów głównego adiss.pl. Zweryfikuj subdomenę w ustawieniach Pages konta GitHub, następnie podaj ją w polu Custom domain w ustawieniach Pages repozytorium. W DNS dodaj tylko `medstudy CNAME adisspl.github.io` (bez protokołu i ścieżki); po weryfikacji DNS włącz Enforce HTTPS. Nie wprowadzaj rekordów wildcard. Jeżeli DNS jest zarządzany przez Cloudflare, początkowo ustaw ten rekord jako DNS only.
+
+Materiały mają charakter edukacyjny, nie zastępują oceny klinicznej. Nie zapisuj rzeczywistych danych pacjentów w repozytorium.
