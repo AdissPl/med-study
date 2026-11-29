@@ -57,7 +57,7 @@ Każdy kurs może mieć opcjonalny adapter i własny klucz localStorage:
 
 Pole `edition`: `platform` (pełna nowa platforma; domyślnie) lub `legacy` (wcześniejsze materiały).
 
-Obsługiwane adaptery: records-v3 (records/lessons), clinical-v1 (attempts/read), events, history, attempts (historie prób), answers, checked (mapy odpowiedzi), learned (lista ID atlasu aminokwasów). Automatyczna miara to liczba rozwiązanych unikalnych zadań lub opanowanych aminokwasów. Ukończenie całego kursu ustawia użytkownik. Portal nie zmienia zapisów poszczególnych modułów.
+Obsługiwane adaptery: records-v3 (records/lessons), clinical-v1 (attempts/read), events, history, attempts (historie prób), answers, checked (mapy odpowiedzi), learned (lista ID atlasu aminokwasów). Automatyczna miara to liczba rozwiązanych unikalnych zadań lub opanowanych aminokwasów. Domyślny status „W trakcie” wynika z zapisanej aktywności nauki, a samo otwarcie kursu nie zmienia statusu. Użytkownik może ustawić status ręcznie lub wrócić do trybu „Automatycznie”. Cofnięcie ukończenia przywraca status automatyczny. Wersja 3 zapisu portalu usuwa wcześniejsze niejednoznaczne statusy „W trakcie”, zachowując „Do zrobienia”, „Ukończony” i dane kursów. Portal nie zmienia zapisów poszczególnych modułów.
 
 Eksport/import statusów kopiuje ręczne statusy, ulubione i ostatni kurs; nie kopiuje odpowiedzi, notatek ani zapisów wewnątrz kursów. Każda domena ma osobny localStorage. Przed przenosinami na własną subdomenę użyj eksportu statusów oraz dostępnych wewnątrz modułów funkcji eksportu postępów.
 

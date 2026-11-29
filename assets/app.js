@@ -16,9 +16,13 @@ const catalog=(Array.isArray(window.MED_STUDY_CATALOG)?window.MED_STUDY_CATALOG:
  if(!object(m)||!/^[a-z0-9][a-z0-9-]*$/.test(text(m.id))||ids.has(m.id)||!text(m.subject)||!text(m.title)||!/^modules\/[a-z0-9][a-z0-9-]*\/index\.html$/.test(text(m.path)))return false;
  ids.add(m.id);return true;
 }).map(m=>({...m,edition:m.edition==="legacy"?"legacy":"platform",added:dateValid(m.added)?m.added:dateValid(m.updated)?m.updated:"",tags:Array.isArray(m.tags)?m.tags.filter(t=>typeof t==="string"):[],counts:Object.fromEntries(["lessons","questions","cards","cases"].map(k=>[k,num(m.counts?.[k])]))}));
-const assignStatuses=r=>{const out=Object.create(null);if(object(r))for(const id of ids){if(Object.hasOwn(STATUS,r[id]))out[id]=r[id]}return out};
-const state={version:2,favorites:Array.isArray(raw.favorites)?[...new Set(raw.favorites.filter(id=>ids.has(id)))]:[],last:ids.has(raw.last)?raw.last:"",theme:["light","dark"].includes(raw.theme)?raw.theme:(window.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light"),statuses:assignStatuses(raw.statuses),sort:["newest","oldest","subject","az","progress"].includes(raw.sort)?raw.sort:"newest",view:raw.view==="list"?"list":"grid"};
+// Version 2 stored "doing" even on a plain link click. It cannot be distinguished
+// from a manual choice; let real course activity determine those old statuses.
+// From version 3 onward statuses are explicit user overrides only.
+const assignStatuses=(r,legacy=false)=>{const out=Object.create(null);if(object(r))for(const id of ids){if(Object.hasOwn(STATUS,r[id])&&!(legacy&&r[id]==="doing"))out[id]=r[id]}return out};
+const state={version:3,favorites:Array.isArray(raw.favorites)?[...new Set(raw.favorites.filter(id=>ids.has(id)))]:[],last:ids.has(raw.last)?raw.last:"",theme:["light","dark"].includes(raw.theme)?raw.theme:(window.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light"),statuses:assignStatuses(raw.statuses,raw.version!==3),sort:["newest","oldest","subject","az","progress"].includes(raw.sort)?raw.sort:"newest",view:raw.view==="list"?"list":"grid"};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{return false}}
+if(raw.version!==3)save();
 function msg(s){const t=$("toast");t.textContent=s;t.hidden=false;clearTimeout(msg.timer);msg.timer=setTimeout(()=>t.hidden=true,2800)}
 const normalize=s=>text(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").toLocaleLowerCase("pl").trim();
 const subjectList=[...new Set(catalog.map(m=>m.subject))].sort((a,b)=>a.localeCompare(b,"pl"));
@@ -32,16 +36,16 @@ function progress(m){
  if(adapter==="clinical-v1"){
   total=m.counts.questions;done=object(d?.attempts)?Object.values(d.attempts).filter(a=>a&&num(a.total)>0).length:0;last=num(d?.lastActivity);
   if(!done&&total===0){total=m.counts.lessons;done=object(d?.read)?Object.values(d.read).filter(x=>x===true).length:0;label="Lekcje"}
-  return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||Object.values(d?.read||{}).some(v=>v===true)};
+  return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||object(d?.read)&&Object.values(d.read).some(v=>v===true)};
  }
  if(adapter==="records-v3"){
   if(d?.version===3&&object(d.records)){const rows=Object.values(d.records).filter(r=>object(r)&&num(r.attempts)>0);done=rows.length;last=rows.reduce((v,r)=>Math.max(v,num(r.time)),0)}
-  return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||object(d?.lessons)&&Object.values(d.lessons).some(v=>v===true)};
+  return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||d?.version===3&&object(d.lessons)&&Object.values(d.lessons).some(v=>v===true)};
  }
  if(adapter==="learned"){
   total=20;done=Array.isArray(d)?new Set(d.filter(v=>Number.isInteger(v)&&v>=0&&v<20)).size:0;label="Opanowane aminokwasy";
  }else if(adapter==="answers"||adapter==="checked"){
-  const field=adapter==="answers"?"answers":"checked", a=d?.[field]; if(object(a)){keys=Object.keys(a).filter(k=>adapter==="checked"?!!a[k]:object(a[k]));done=keys.length;if(adapter==="answers")last=keys.reduce((v,k)=>Math.max(v,num(a[k]?.ts)),0)}
+  const field=adapter==="answers"?"answers":"checked", a=d?.[field]; if(object(a)){keys=Object.keys(a).filter(k=>adapter==="checked"?a[k]===true:object(a[k])&&typeof a[k].correct==="boolean"&&Object.hasOwn(a[k],"value"));done=keys.length;if(adapter==="answers")last=keys.reduce((v,k)=>Math.max(v,num(a[k]?.ts)),0)}
  }else if(["events","attempts","history"].includes(adapter)){
   const a=d?.[adapter];if(Array.isArray(a)){done=new Set(a.filter(v=>object(v)&&(typeof v.id==="string"||typeof v.id==="number")).map(v=>String(v.id))).size;last=a.reduce((v,x)=>Math.max(v,num(x?.at??x?.time??x?.t)),0)}
  }else return none;
@@ -50,8 +54,8 @@ function progress(m){
 function snapshot(){cache=new Map(catalog.map(m=>[m.id,progress(m)]))}
 function p(m){return cache.get(m.id)||progress(m)}
 function status(m){return state.statuses[m.id]||(p(m).activity?"doing":"todo")}
-function setStatus(m,value){state.statuses[m.id]=value;save();renderAll();msg(value==="done"?"Kurs oznaczony jako ukończony.":"Zapisano status: "+STATUS[value])}
-function link(m,label){const a=E("a","button primary",label);a.href=m.path;a.append(E("span","","→"));a.addEventListener("click",()=>{state.last=m.id;if(status(m)==="todo")state.statuses[m.id]="doing";save()});return a}
+function setStatus(m,value){if(value==="auto")delete state.statuses[m.id];else if(Object.hasOwn(STATUS,value))state.statuses[m.id]=value;else return;save();renderAll();msg(value==="auto"?"Status automatyczny: "+STATUS[status(m)]:value==="done"?"Kurs oznaczony jako ukończony.":"Zapisano status: "+STATUS[value])}
+function link(m,label){const a=E("a","button primary",label);a.href=m.path;a.append(E("span","","→"));a.addEventListener("click",()=>{state.last=m.id;save()});return a}
 function statusBadge(value){const b=E("span","status");b.dataset.status=value;b.append(E("span","status-dot"),E("span","",STATUS[value]));return b}
 function fmtDate(s){if(!dateValid(s))return "Data nieznana";const [y,m,d]=s.split("-");return d+"."+m+"."+y}
 function applyTheme(){document.documentElement.dataset.theme=state.theme;$("theme").innerHTML=icon(state.theme==="dark"?"sun":"moon");$("theme").setAttribute("aria-label",state.theme==="dark"?"Włącz jasny motyw":"Włącz ciemny motyw")}
@@ -72,8 +76,8 @@ function overview(){
  $("overall-pct").textContent=pct+"%";$("donut").style.setProperty("--pct",pct);$("donut").setAttribute("aria-label","Ukończone kursy: "+pct+"%");$("overview-count").textContent=done+" z "+catalog.length+" kursów";
  const d=$("resume");d.replaceChildren();
  const ordered=[...catalog].sort((a,b)=>Number(b.edition==="platform")-Number(a.edition==="platform")||b.added.localeCompare(a.added));
- const last=catalog.find(m=>m.id===state.last&&status(m)!=="done");
- const recent=[...catalog].filter(m=>status(m)!=="done"&&p(m).activity).sort((a,b)=>p(b).last-p(a).last)[0];
+ const last=catalog.find(m=>m.id===state.last&&status(m)==="doing");
+ const recent=[...catalog].filter(m=>status(m)==="doing"&&p(m).activity).sort((a,b)=>p(b).last-p(a).last)[0];
  const next=last||recent||ordered.find(m=>status(m)==="doing")||ordered.find(m=>status(m)==="todo")||ordered[0];
  d.append(E("span","eyebrow",last||recent?"KONTYNUUJ NAUKĘ":next&&status(next)==="done"?"CZAS NA POWTÓRKĘ":"NASTĘPNY KURS"));
  if(next){d.append(E("h2","",next.title),E("p","resume-desc",next.description));const bottom=E("div","resume-bottom");bottom.append(link(next,status(next)==="todo"?"Rozpocznij kurs":status(next)==="done"?"Powtórz kurs":"Kontynuuj"),statusBadge(status(next)));d.append(bottom)}else d.append(E("h2","","Brak kursów w katalogu"));
@@ -88,8 +92,8 @@ function makeCourse(m){
  const tags=E("div","tags");for(const v of m.tags)tags.append(E("span","tag",v));body.append(tags);
  const counts=E("div","course-counts");counts.append(stat(m,m.progress?.adapter==="learned"?"Aminokwasy":"Działy",m.counts.lessons||"—"),stat(m,m.progress?.adapter==="learned"?"Quiz losowy":"Zadania",m.progress?.adapter==="learned"?"10 / sesję":m.counts.questions||"—"),stat(m,"Fiszki",m.counts.cards||"—"));body.append(counts);
  const progressEl=E("div","module-progress");if(pr.tracked){progressEl.append(E("span","",pr.label+": "+pr.done+" / "+pr.total),E("strong","",pr.pct+"%"),bar(pr.pct))}else progressEl.append(E("span","","Samodzielny kurs"));body.append(progressEl);
- const actions=E("div","actions");const completed=E("button","complete-btn");completed.type="button";completed.innerHTML=icon("check");completed.setAttribute("aria-pressed",String(st==="done"));completed.setAttribute("aria-label",st==="done"?"Cofnij ukończenie: "+m.title:"Oznacz jako ukończony: "+m.title);completed.title=st==="done"?"Cofnij ukończenie":"Oznacz jako ukończony";completed.addEventListener("click",()=>setStatus(m,st==="done"?"doing":"done"));actions.append(link(m,st==="done"?"Powtórz kurs":st==="doing"?"Kontynuuj":"Otwórz kurs"),completed);body.append(actions);
- const pick=E("label","status-picker");pick.append(E("span","","Status kursu"));const sel=E("select");sel.setAttribute("aria-label","Status: "+m.title);for(const [val,label] of Object.entries(STATUS)){const o=E("option","",label);o.value=val;sel.append(o)}sel.value=st;sel.addEventListener("change",()=>setStatus(m,sel.value));pick.append(sel);body.append(pick);card.append(head,body);return card;
+ const actions=E("div","actions");const completed=E("button","complete-btn");completed.type="button";completed.innerHTML=icon("check");completed.setAttribute("aria-pressed",String(st==="done"));completed.setAttribute("aria-label",st==="done"?"Cofnij ukończenie: "+m.title:"Oznacz jako ukończony: "+m.title);completed.title=st==="done"?"Cofnij ukończenie":"Oznacz jako ukończony";completed.addEventListener("click",()=>setStatus(m,st==="done"?"auto":"done"));actions.append(link(m,st==="done"?"Powtórz kurs":st==="doing"?"Kontynuuj":"Otwórz kurs"),completed);body.append(actions);
+ const pick=E("label","status-picker");pick.append(E("span","","Status kursu"));const sel=E("select");sel.setAttribute("aria-label","Status: "+m.title);for(const [val,label] of [["auto","Automatycznie"],...Object.entries(STATUS)]){const o=E("option","",label);o.value=val;sel.append(o)}sel.value=state.statuses[m.id]||"auto";sel.addEventListener("change",()=>setStatus(m,sel.value));pick.append(sel);body.append(pick);card.append(head,body);return card;
 }
 function renderCards(){
  const q=normalize($("search").value),f=catalog.filter(m=>(subject==="all"||m.subject===subject)&&(editionFilter==="all"||editionFilter===m.edition)&&(statusFilter==="all"||statusFilter==="favorites"&&state.favorites.includes(m.id)||status(m)===statusFilter)&&(!q||normalize([m.subject,m.title,m.category,m.description,...m.tags].join(" ")).includes(q)));
@@ -118,9 +122,9 @@ $("search").addEventListener("input",renderCards);$("clear").addEventListener("c
 $("quick-todo").addEventListener("click",()=>{subject="all";statusFilter="todo";editionFilter="all";$("search").value="";renderAll();focusCatalog()});
 for(const type of ["grid","list"])$(type+"-view").addEventListener("click",()=>{state.view=type;save();renderCards()});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable){e.preventDefault();$("search").focus()}});
-$("export").addEventListener("click",()=>{const b=new Blob([JSON.stringify({format:"medstudy-statuses",version:1,statuses:state.statuses,favorites:state.favorites,last:state.last},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=E("a");a.href=u;a.download="medstudy-statusy.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("Wyeksportowano statusy i ulubione.")});
+$("export").addEventListener("click",()=>{const b=new Blob([JSON.stringify({format:"medstudy-statuses",version:2,statuses:state.statuses,favorites:state.favorites,last:state.last},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=E("a");a.href=u;a.download="medstudy-statusy.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("Wyeksportowano statusy i ulubione.")});
 $("import").addEventListener("click",()=>$("import-file").click());
-$("import-file").addEventListener("change",async()=>{const f=$("import-file").files?.[0];if(!f)return;try{if(f.size>500000)throw new Error();const d=JSON.parse(await f.text());if(d?.format!=="medstudy-statuses"||d.version!==1||!object(d.statuses)||!Array.isArray(d.favorites))throw new Error();if(!confirm("Zastąpić obecne statusy i ulubione zapisanymi w kopii?"))return;state.statuses=assignStatuses(d.statuses);state.favorites=[...new Set(d.favorites.filter(x=>ids.has(x)))];state.last=ids.has(d.last)?d.last:"";save();renderAll();msg("Zaimportowano statusy i ulubione.")}catch{msg("Nieprawidłowy plik kopii statusów.")}finally{$("import-file").value=""}});
-window.addEventListener("pageshow",renderAll);window.addEventListener("storage",e=>{if(e.key===KEY){const d=read(KEY);if(object(d)){state.statuses=assignStatuses(d.statuses);state.favorites=Array.isArray(d.favorites)?d.favorites.filter(x=>ids.has(x)):[];state.last=ids.has(d.last)?d.last:""}}renderAll()});
+$("import-file").addEventListener("change",async()=>{const f=$("import-file").files?.[0];if(!f)return;try{if(f.size>500000)throw new Error();const d=JSON.parse(await f.text());if(d?.format!=="medstudy-statuses"||![1,2].includes(d.version)||!object(d.statuses)||!Array.isArray(d.favorites))throw new Error();if(!confirm("Zastąpić obecne statusy i ulubione zapisanymi w kopii?"))return;state.statuses=assignStatuses(d.statuses,d.version===1);state.favorites=[...new Set(d.favorites.filter(x=>ids.has(x)))];state.last=ids.has(d.last)?d.last:"";save();renderAll();msg("Zaimportowano statusy i ulubione.")}catch{msg("Nieprawidłowy plik kopii statusów.")}finally{$("import-file").value=""}});
+window.addEventListener("pageshow",renderAll);window.addEventListener("storage",e=>{if(e.key===KEY){const d=read(KEY);if(object(d)){state.statuses=assignStatuses(d.statuses,d.version!==3);state.favorites=Array.isArray(d.favorites)?d.favorites.filter(x=>ids.has(x)):[];state.last=ids.has(d.last)?d.last:""}}renderAll()});
 applyTheme();renderAll();
 })();
