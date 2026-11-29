@@ -6,7 +6,7 @@ Portal edukacyjny dla studentów kierunku lekarskiego. Biblioteka samodzielnych 
 
 ## Katalog
 
-Kursy są domyślnie uporządkowane malejąco według daty powstania materiału. Można je filtrować według przedmiotu, statusu lub ulubionych i sortować także alfabetycznie lub według postępów. Moduł ma własny zapis postępu; status „Ukończony” w bibliotece jest oddzielnym, ręcznie ustawianym oznaczeniem.
+Biblioteka jest podzielona na pełne platformy nauki i wcześniejsze materiały. Kursy w każdej sekcji są domyślnie uporządkowane malejąco według daty powstania materiału. Można je filtrować według przedmiotu, statusu lub ulubionych i sortować także alfabetycznie lub według postępów. Moduł ma własny zapis postępu; status „Ukończony” w bibliotece jest oddzielnym, ręcznie ustawianym oznaczeniem.
 
 - `index.html` – pulpit i katalog.
 - `catalog.js` – centralna lista modułów.
@@ -32,7 +32,8 @@ Skopiuj gotowy plik do `modules/nazwa-modulu/index.html` i dopisz obiekt do `cat
   "counts": {"lessons": 0, "questions": 0, "cards": 0, "cases": 0},
   "added": "2026-11-29",
   "updated": "2026-11-29",
-  "format": "Kurs + zadania"
+  "format": "Platforma · nauka i trening",
+  "edition": "platform"
 }
 ```
 
@@ -54,7 +55,9 @@ Każdy kurs może mieć opcjonalny adapter i własny klucz localStorage:
 "progress": {"storageKey": "unikalny_klucz_modulu", "adapter": "clinical-v1"}
 ```
 
-Obsługiwane adaptery: clinical-v1 (attempts/read), events, history, attempts (historie prób), answers, checked (mapy odpowiedzi), learned (lista ID atlasu aminokwasów). Automatyczna miara to liczba rozwiązanych unikalnych zadań lub opanowanych aminokwasów. Ukończenie całego kursu ustawia użytkownik. Portal nie zmienia zapisów poszczególnych modułów.
+Pole `edition`: `platform` (pełna nowa platforma; domyślnie) lub `legacy` (wcześniejsze materiały).
+
+Obsługiwane adaptery: records-v3 (records/lessons), clinical-v1 (attempts/read), events, history, attempts (historie prób), answers, checked (mapy odpowiedzi), learned (lista ID atlasu aminokwasów). Automatyczna miara to liczba rozwiązanych unikalnych zadań lub opanowanych aminokwasów. Ukończenie całego kursu ustawia użytkownik. Portal nie zmienia zapisów poszczególnych modułów.
 
 Eksport/import statusów kopiuje ręczne statusy, ulubione i ostatni kurs; nie kopiuje odpowiedzi, notatek ani zapisów wewnątrz kursów. Każda domena ma osobny localStorage. Przed przenosinami na własną subdomenę użyj eksportu statusów oraz dostępnych wewnątrz modułów funkcji eksportu postępów.
 

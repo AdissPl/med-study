@@ -1,6 +1,36 @@
 /* Katalog modułów MED.STUDY – dopisz wpis przy dodawaniu nowego kursu. */
 window.MED_STUDY_CATALOG = [
   {
+    "id": "biochemia-sacharydy",
+    "subject": "Biochemia",
+    "title": "Biochemia — sacharydy i metabolizm",
+    "category": "Nauki podstawowe",
+    "description": "Kompletna platforma: budowa sacharydów, ćwiczenia laboratoryjne, trawienie i glikemia, glikoliza, PPP, glukoneogeneza, galaktoza, fruktoza, poliole i glikobiologia.",
+    "path": "modules/biochemia-sacharydy/index.html",
+    "icon": "molecule",
+    "color": "blue",
+    "tags": [
+      "Sacharydy",
+      "Metabolizm",
+      "Glikobiologia",
+      "Laboratorium"
+    ],
+    "counts": {
+      "lessons": 8,
+      "questions": 180,
+      "cards": 137,
+      "cases": 0
+    },
+    "added": "2026-11-29",
+    "updated": "2026-11-29",
+    "format": "Platforma · nauka i trening",
+    "progress": {
+      "storageKey": "medstudy-sacharydy-v3",
+      "adapter": "records-v3"
+    },
+    "edition": "platform"
+  },
+  {
     "id": "komunikacja-lekarz-pacjent",
     "subject": "Komunikacja lekarz–pacjent",
     "title": "Komunikacja lekarz–pacjent",
@@ -28,7 +58,8 @@ window.MED_STUDY_CATALOG = [
       "adapter": "clinical-v1"
     },
     "added": "2026-11-29",
-    "format": "Kurs + scenki"
+    "format": "Platforma · nauka i scenki",
+    "edition": "platform"
   },
   {
     "id": "mikrobiologia-cwiczenia",
@@ -56,7 +87,8 @@ window.MED_STUDY_CATALOG = [
     "progress": {
       "storageKey": "mikrobiologia.pracownia.bez-wykladu.v1",
       "adapter": "events"
-    }
+    },
+    "edition": "legacy"
   },
   {
     "id": "mikrobiologia-pelna",
@@ -84,35 +116,8 @@ window.MED_STUDY_CATALOG = [
     "progress": {
       "storageKey": "mikrobiologia.pracownia.v1",
       "adapter": "events"
-    }
-  },
-  {
-    "id": "biochemia-sacharydy",
-    "subject": "Biochemia",
-    "title": "Biochemia — sacharydy",
-    "category": "Nauki podstawowe",
-    "description": "Budowa i transport cukrów, glikemia, glikoliza, szlak pentozofosforanowy i glukoneogeneza.",
-    "path": "modules/biochemia-sacharydy/index.html",
-    "icon": "molecule",
-    "color": "blue",
-    "tags": [
-      "Glikoliza",
-      "Glukoneogeneza",
-      "Sacharydy"
-    ],
-    "counts": {
-      "lessons": 5,
-      "questions": 150,
-      "cards": 12,
-      "cases": 0
     },
-    "added": "2026-11-19",
-    "updated": "2026-11-19",
-    "format": "Kurs + zadania",
-    "progress": {
-      "storageKey": "sacharydy.study.v1",
-      "adapter": "attempts"
-    }
+    "edition": "legacy"
   },
   {
     "id": "fizjologia-miesni",
@@ -140,7 +145,8 @@ window.MED_STUDY_CATALOG = [
     "progress": {
       "storageKey": "atlas.fizjologia.miesnie.v1",
       "adapter": "history"
-    }
+    },
+    "edition": "legacy"
   },
   {
     "id": "biochemia-lab-2",
@@ -168,7 +174,8 @@ window.MED_STUDY_CATALOG = [
     "progress": {
       "storageKey": "biochem_lab2_v1_progress",
       "adapter": "answers"
-    }
+    },
+    "edition": "legacy"
   },
   {
     "id": "biochemia-trening-80",
@@ -196,7 +203,8 @@ window.MED_STUDY_CATALOG = [
     "progress": {
       "storageKey": "biochemia_80_2026_v1",
       "adapter": "checked"
-    }
+    },
+    "edition": "legacy"
   },
   {
     "id": "biochemia-aminokwasy",
@@ -224,6 +232,7 @@ window.MED_STUDY_CATALOG = [
     "progress": {
       "storageKey": "aminolab-learned-v1",
       "adapter": "learned"
-    }
+    },
+    "edition": "legacy"
   }
 ];

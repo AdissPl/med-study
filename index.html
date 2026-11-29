@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b7165"><meta name="description" content="MED.STUDY – biblioteka interaktywnych materiałów dla studentów kierunku lekarskiego.">
 <title>MED.STUDY · Centrum nauki</title>
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
-<script defer src="catalog.js"></script><script defer src="assets/app.js"></script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261129-2">
+<script defer src="catalog.js?v=20261129-2"></script><script defer src="assets/app.js?v=20261129-2"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">Przejdź do biblioteki</a>
@@ -20,13 +20,14 @@
 <section class="stats" aria-label="Statystyki"><article class="stat"><span class="stat-icon" data-icon="book"></span><div><strong id="stat-courses">—</strong><small>Kursy w bibliotece</small></div></article><article class="stat"><span class="stat-icon" data-icon="layers"></span><div><strong id="stat-subjects">—</strong><small>Przedmioty</small></div></article><article class="stat"><span class="stat-icon" data-icon="checklist"></span><div><strong id="stat-questions">—</strong><small>Zadania w bazach</small></div></article><article class="stat"><span class="stat-icon" data-icon="check"></span><div><strong id="stat-done">—</strong><small>Ukończone kursy</small></div></article></section>
 <section class="resume-area"><article class="resume" id="resume"><div class="empty">Wybierz pierwszy kurs.</div></article><article class="subject-summary"><div class="section-mini"><div><span class="eyebrow">PRZEDMIOTY</span><h2>Mapa nauki</h2></div><span class="muted micro">Kliknij, aby przejść</span></div><div id="subject-summary" class="subject-list"></div></article></section>
 <section id="catalog" class="catalog" aria-labelledby="catalog-title">
-<div class="section-heading"><div><div class="eyebrow">KATALOG KURSÓW</div><h2 id="catalog-title">Biblioteka przedmiotów</h2><p>Otwieraj, powtarzaj i oznaczaj ukończenie kursów.</p></div><div id="filter-count" class="filter-count" aria-live="polite"></div></div>
+<div class="section-heading"><div><div class="eyebrow">KATALOG KURSÓW</div><h2 id="catalog-title">Biblioteka przedmiotów</h2><p>Nowe platformy nauki są oddzielone od wcześniejszych kursów i ćwiczeń.</p></div><div id="filter-count" class="filter-count" aria-live="polite"></div></div>
 <div class="filter-panel">
 <div class="filter-top"><label class="search" for="search"><span data-icon="search"></span><input id="search" type="search" autocomplete="off" placeholder="Szukaj kursu, przedmiotu, zagadnienia…"><kbd>/</kbd></label><label class="select"><span class="sr-only">Sortuj kursy</span><select id="sort"><option value="newest">Najnowsze najpierw</option><option value="oldest">Najstarsze najpierw</option><option value="subject">Według przedmiotu</option><option value="az">Alfabetycznie A–Z</option><option value="progress">Według postępów</option></select></label><div class="view-toggle"><button id="grid-view" type="button" aria-label="Widok kart" aria-pressed="true" data-icon="grid"></button><button id="list-view" type="button" aria-label="Widok listy" aria-pressed="false" data-icon="list"></button></div></div>
 <div class="filter-line"><span class="filter-label">Przedmiot</span><div id="subject-filters" class="pills" role="group" aria-label="Przedmioty"></div></div>
+<div class="filter-line"><span class="filter-label">Rodzaj</span><div id="edition-filters" class="pills" role="group" aria-label="Rodzaj materiału"></div></div>
 <div class="filter-line"><span class="filter-label">Status</span><div id="status-filters" class="pills" role="group" aria-label="Status kursu"></div></div>
 </div>
-<div id="cards" class="course-grid" aria-live="polite"></div>
+<div id="cards" class="course-groups" aria-live="polite"></div>
 <div class="empty-state" id="empty" hidden><span data-icon="search"></span><h3>Nie znaleziono kursów</h3><p>Zmień filtry lub wpisz inną frazę.</p><button id="clear" class="button outline" type="button">Wyczyść filtry</button></div>
 <noscript><p>Do obsługi katalogu potrzebny jest JavaScript.</p><a href="modules/komunikacja-lekarz-pacjent/index.html">Komunikacja lekarz–pacjent</a></noscript>
 </section>

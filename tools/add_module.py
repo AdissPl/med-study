@@ -34,9 +34,10 @@ def main():
     for name in ("lessons", "questions", "cards", "cases"):
         p.add_argument("--"+name, type=int, default=0)
     p.add_argument("--storage-key", help="opcjonalnie: klucz localStorage")
-    p.add_argument("--adapter", choices=("clinical-v1","events","attempts","history","answers","checked","learned"), default="clinical-v1")
+    p.add_argument("--adapter", choices=("clinical-v1","events","attempts","history","answers","checked","learned","records-v3"), default="clinical-v1")
     p.add_argument("--added", type=dt.date.fromisoformat, default=dt.date.today(), help="data powstania kursu RRRR-MM-DD")
-    p.add_argument("--format", default="Kurs + zadania")
+    p.add_argument("--format", default="Platforma · nauka i trening")
+    p.add_argument("--edition", choices=("platform","legacy"), default="platform")
     args = p.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.id):
         p.error("Identyfikator musi składać się z małych liter ASCII, cyfr i myślników.")
@@ -54,7 +55,7 @@ def main():
          "category":args.category,"description":args.description,
          "path":f"modules/{args.id}/index.html","icon":args.icon,"color":args.color,
          "tags":args.tag,"counts":{key:getattr(args,key) for key in ("lessons","questions","cards","cases")},
-         "added":args.added.isoformat(),"updated":dt.date.today().isoformat(),"format":args.format}
+         "added":args.added.isoformat(),"updated":dt.date.today().isoformat(),"format":args.format,"edition":args.edition}
     if args.storage_key: m["progress"] = {"storageKey":args.storage_key,"adapter":args.adapter}
     catalog.append(m)
     new_text = prefix + "window.MED_STUDY_CATALOG = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";\n"

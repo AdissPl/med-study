@@ -15,14 +15,14 @@ const ids=new Set();
 const catalog=(Array.isArray(window.MED_STUDY_CATALOG)?window.MED_STUDY_CATALOG:[]).filter(m=>{
  if(!object(m)||!/^[a-z0-9][a-z0-9-]*$/.test(text(m.id))||ids.has(m.id)||!text(m.subject)||!text(m.title)||!/^modules\/[a-z0-9][a-z0-9-]*\/index\.html$/.test(text(m.path)))return false;
  ids.add(m.id);return true;
-}).map(m=>({...m,added:dateValid(m.added)?m.added:dateValid(m.updated)?m.updated:"",tags:Array.isArray(m.tags)?m.tags.filter(t=>typeof t==="string"):[],counts:Object.fromEntries(["lessons","questions","cards","cases"].map(k=>[k,num(m.counts?.[k])]))}));
+}).map(m=>({...m,edition:m.edition==="legacy"?"legacy":"platform",added:dateValid(m.added)?m.added:dateValid(m.updated)?m.updated:"",tags:Array.isArray(m.tags)?m.tags.filter(t=>typeof t==="string"):[],counts:Object.fromEntries(["lessons","questions","cards","cases"].map(k=>[k,num(m.counts?.[k])]))}));
 const assignStatuses=r=>{const out=Object.create(null);if(object(r))for(const id of ids){if(Object.hasOwn(STATUS,r[id]))out[id]=r[id]}return out};
 const state={version:2,favorites:Array.isArray(raw.favorites)?[...new Set(raw.favorites.filter(id=>ids.has(id)))]:[],last:ids.has(raw.last)?raw.last:"",theme:["light","dark"].includes(raw.theme)?raw.theme:(window.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light"),statuses:assignStatuses(raw.statuses),sort:["newest","oldest","subject","az","progress"].includes(raw.sort)?raw.sort:"newest",view:raw.view==="list"?"list":"grid"};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{return false}}
 function msg(s){const t=$("toast");t.textContent=s;t.hidden=false;clearTimeout(msg.timer);msg.timer=setTimeout(()=>t.hidden=true,2800)}
 const normalize=s=>text(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").toLocaleLowerCase("pl").trim();
 const subjectList=[...new Set(catalog.map(m=>m.subject))].sort((a,b)=>a.localeCompare(b,"pl"));
-let subject="all",statusFilter="all",cache=new Map();
+let subject="all",statusFilter="all",editionFilter="all",cache=new Map();
 function progress(m){
  const none={done:0,total:0,label:"",last:0,pct:0,tracked:false};
  const key=m.progress?.storageKey, adapter=m.progress?.adapter;
@@ -33,6 +33,10 @@ function progress(m){
   total=m.counts.questions;done=object(d?.attempts)?Object.values(d.attempts).filter(a=>a&&num(a.total)>0).length:0;last=num(d?.lastActivity);
   if(!done&&total===0){total=m.counts.lessons;done=object(d?.read)?Object.values(d.read).filter(x=>x===true).length:0;label="Lekcje"}
   return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||Object.values(d?.read||{}).some(v=>v===true)};
+ }
+ if(adapter==="records-v3"){
+  if(d?.version===3&&object(d.records)){const rows=Object.values(d.records).filter(r=>object(r)&&num(r.attempts)>0);done=rows.length;last=rows.reduce((v,r)=>Math.max(v,num(r.time)),0)}
+  return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||object(d?.lessons)&&Object.values(d.lessons).some(v=>v===true)};
  }
  if(adapter==="learned"){
   total=20;done=Array.isArray(d)?new Set(d.filter(v=>Number.isInteger(v)&&v>=0&&v<20)).size:0;label="Opanowane aminokwasy";
@@ -55,6 +59,8 @@ function pill(label,selected,fn){const b=E("button","pill",label);b.type="button
 function focusCatalog(){document.getElementById("catalog").scrollIntoView({block:"start",behavior:"smooth"})}
 function renderFilters(){
  $("subject-filters").replaceChildren(...[{id:"all",label:"Wszystkie ("+catalog.length+")"},...subjectList.map(s=>({id:s,label:s+" ("+catalog.filter(m=>m.subject===s).length+")"}))].map(x=>pill(x.label,subject===x.id,()=>{subject=x.id;renderAll()})));
+ const editions=[["all","Wszystkie"],["platform","Platformy nauki"],["legacy","Starsze materiały"]];
+ $("edition-filters").replaceChildren(...editions.map(([id,label])=>pill(label+(id==="all"?"":" ("+catalog.filter(m=>m.edition===id).length+")"),editionFilter===id,()=>{editionFilter=id;renderAll()})));
  const filters=[["all","Wszystkie"],...Object.entries(STATUS),["favorites","★ Ulubione"]];
  $("status-filters").replaceChildren(...filters.map(([id,label])=>pill(label,statusFilter===id,()=>{statusFilter=id;renderAll()})));
 }
@@ -65,13 +71,13 @@ function overview(){
  $("stat-courses").textContent=catalog.length;$("stat-subjects").textContent=subjectList.length;$("stat-questions").textContent=catalog.reduce((n,m)=>n+m.counts.questions,0);$("stat-done").textContent=done;
  $("overall-pct").textContent=pct+"%";$("donut").style.setProperty("--pct",pct);$("donut").setAttribute("aria-label","Ukończone kursy: "+pct+"%");$("overview-count").textContent=done+" z "+catalog.length+" kursów";
  const d=$("resume");d.replaceChildren();
- const ordered=[...catalog].sort((a,b)=>b.added.localeCompare(a.added));
+ const ordered=[...catalog].sort((a,b)=>Number(b.edition==="platform")-Number(a.edition==="platform")||b.added.localeCompare(a.added));
  const last=catalog.find(m=>m.id===state.last&&status(m)!=="done");
  const recent=[...catalog].filter(m=>status(m)!=="done"&&p(m).activity).sort((a,b)=>p(b).last-p(a).last)[0];
  const next=last||recent||ordered.find(m=>status(m)==="doing")||ordered.find(m=>status(m)==="todo")||ordered[0];
  d.append(E("span","eyebrow",last||recent?"KONTYNUUJ NAUKĘ":next&&status(next)==="done"?"CZAS NA POWTÓRKĘ":"NASTĘPNY KURS"));
  if(next){d.append(E("h2","",next.title),E("p","resume-desc",next.description));const bottom=E("div","resume-bottom");bottom.append(link(next,status(next)==="todo"?"Rozpocznij kurs":status(next)==="done"?"Powtórz kurs":"Kontynuuj"),statusBadge(status(next)));d.append(bottom)}else d.append(E("h2","","Brak kursów w katalogu"));
- const list=$("subject-summary");list.replaceChildren(...subjectList.map(s=>{const ms=catalog.filter(m=>m.subject===s),n=ms.filter(m=>status(m)==="done").length, b=E("button","subject-tile");b.type="button";const words=E("div");words.append(E("strong","",s),E("small","",n+" / "+ms.length+" ukończonych"));b.append(I(ms[0].icon,"subject-icon"),words);b.addEventListener("click",()=>{subject=s;statusFilter="all";$("search").value="";renderAll();focusCatalog()});return b}));
+ const list=$("subject-summary");list.replaceChildren(...subjectList.map(s=>{const ms=catalog.filter(m=>m.subject===s),n=ms.filter(m=>status(m)==="done").length, b=E("button","subject-tile");b.type="button";const words=E("div");words.append(E("strong","",s),E("small","",n+" / "+ms.length+" ukończonych"));b.append(I(ms[0].icon,"subject-icon"),words);b.addEventListener("click",()=>{subject=s;statusFilter="all";editionFilter="all";$("search").value="";renderAll();focusCatalog()});return b}));
 }
 function makeCourse(m){
  const st=status(m),pr=p(m),card=E("article","course"+(st==="done"?" completed":"")),head=E("div","course-head");head.dataset.color=["teal","blue","plum","coral","amber"].includes(m.color)?m.color:"teal";
@@ -86,19 +92,30 @@ function makeCourse(m){
  const pick=E("label","status-picker");pick.append(E("span","","Status kursu"));const sel=E("select");sel.setAttribute("aria-label","Status: "+m.title);for(const [val,label] of Object.entries(STATUS)){const o=E("option","",label);o.value=val;sel.append(o)}sel.value=st;sel.addEventListener("change",()=>setStatus(m,sel.value));pick.append(sel);body.append(pick);card.append(head,body);return card;
 }
 function renderCards(){
- const q=normalize($("search").value),f=catalog.filter(m=>(subject==="all"||m.subject===subject)&&(statusFilter==="all"||statusFilter==="favorites"&&state.favorites.includes(m.id)||status(m)===statusFilter)&&(!q||normalize([m.subject,m.title,m.category,m.description,...m.tags].join(" ")).includes(q)));
+ const q=normalize($("search").value),f=catalog.filter(m=>(subject==="all"||m.subject===subject)&&(editionFilter==="all"||editionFilter===m.edition)&&(statusFilter==="all"||statusFilter==="favorites"&&state.favorites.includes(m.id)||status(m)===statusFilter)&&(!q||normalize([m.subject,m.title,m.category,m.description,...m.tags].join(" ")).includes(q)));
  const newest=(a,b)=>b.added.localeCompare(a.added)||a.title.localeCompare(b.title,"pl");
  f.sort((a,b)=>state.sort==="oldest"?a.added.localeCompare(b.added)||a.title.localeCompare(b.title,"pl"):state.sort==="subject"?a.subject.localeCompare(b.subject,"pl")||newest(a,b):state.sort==="az"?a.title.localeCompare(b.title,"pl"):state.sort==="progress"?(Number(status(b)==="done")-Number(status(a)==="done"))||p(b).pct-p(a).pct||newest(a,b):newest(a,b));
- const cards=$("cards");cards.className="course-grid"+(state.view==="list"?" list":"");cards.replaceChildren(...f.map(makeCourse));
+ const cards=$("cards");cards.replaceChildren();
+ for(const [edition,title,description] of [
+  ["platform","Platformy nauki","Rozbudowane kursy tworzone według nowego standardu: kompendium, trening, egzaminy i powtórki."],
+  ["legacy","Wcześniejsze materiały","Pozostałe kursy, atlasy i zestawy ćwiczeń — nadal dostępne do nauki i powtórek."]
+ ]){
+  const modules=f.filter(m=>m.edition===edition);if(!modules.length)continue;
+  const group=E("section","course-group "+edition);group.setAttribute("aria-label",title);
+  const h=E("div","group-heading"),heading=E("div","group-title"),titleRow=E("div","group-title-row");
+  titleRow.append(I(edition==="platform"?"layers":"book","group-icon"),E("h3","",title),E("span","group-count",String(modules.length)));
+  heading.append(titleRow,E("p","",description));h.append(heading);group.append(h);
+  const grid=E("div","course-grid"+(state.view==="list"?" list":""));grid.replaceChildren(...modules.map(makeCourse));group.append(grid);cards.append(group);
+ }
  $("filter-count").textContent=f.length+" z "+catalog.length+" kursów";$("empty").hidden=!!f.length;$("grid-view").setAttribute("aria-pressed",String(state.view==="grid"));$("list-view").setAttribute("aria-pressed",String(state.view==="list"));
 }
 function renderAll(){snapshot();overview();renderFilters();renderCards()}
-function clear(){subject="all";statusFilter="all";$("search").value="";renderAll()}
+function clear(){subject="all";statusFilter="all";editionFilter="all";$("search").value="";renderAll()}
 document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
 $("theme").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";save();applyTheme()});
 $("sort").value=state.sort;$("sort").addEventListener("change",()=>{state.sort=$("sort").value;save();renderCards()});
 $("search").addEventListener("input",renderCards);$("clear").addEventListener("click",clear);
-$("quick-todo").addEventListener("click",()=>{subject="all";statusFilter="todo";$("search").value="";renderAll();focusCatalog()});
+$("quick-todo").addEventListener("click",()=>{subject="all";statusFilter="todo";editionFilter="all";$("search").value="";renderAll();focusCatalog()});
 for(const type of ["grid","list"])$(type+"-view").addEventListener("click",()=>{state.view=type;save();renderCards()});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable){e.preventDefault();$("search").focus()}});
 $("export").addEventListener("click",()=>{const b=new Blob([JSON.stringify({format:"medstudy-statuses",version:1,statuses:state.statuses,favorites:state.favorites,last:state.last},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=E("a");a.href=u;a.download="medstudy-statusy.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("Wyeksportowano statusy i ulubione.")});
