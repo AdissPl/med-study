@@ -97,10 +97,15 @@ function overview(){
 }
 function makeCourse(m){
  const st=status(m),pr=p(m),card=E("article","course"+(st==="done"?" completed":"")),head=E("div","course-head");head.dataset.color=["teal","blue","plum","coral","amber"].includes(m.color)?m.color:"teal";
- const meta=E("div","head-meta");meta.append(E("strong","",m.subject),E("small","",m.format||m.category));
+ const meta=E("div","head-meta");
+ if(m.edition==="platform"){
+  meta.append(E("strong","",m.format||"Platforma nauki"));
+ }else{
+  meta.append(E("strong","",m.subject),E("small","",m.format||m.category));
+ }
  const fav=E("button","favorite");fav.type="button";fav.innerHTML=icon("star");const favorite=state.favorites.includes(m.id);fav.setAttribute("aria-pressed",String(favorite));fav.setAttribute("aria-label",(favorite?"Usuń z ulubionych: ":"Dodaj do ulubionych: ")+m.title);fav.title=favorite?"Usuń z ulubionych":"Dodaj do ulubionych";fav.addEventListener("click",()=>{state.favorites=favorite?state.favorites.filter(x=>x!==m.id):[...state.favorites,m.id];save();renderAll();msg(favorite?"Usunięto z ulubionych.":"Dodano do ulubionych.")});
  head.append(I(m.icon,"course-icon"),meta,fav);
- const body=E("div","course-body"),row=E("div","meta-row");row.append(E("span","date","Dodano "+fmtDate(m.added)),statusBadge(st));body.append(row,E("h3","",m.title),E("p","desc",m.description));
+ const body=E("div","course-body"),row=E("div","meta-row");row.append(E("span","date","Dodano "+fmtDate(m.added)),statusBadge(st));body.append(row,E(m.edition==="platform"?"h5":"h4","course-title",m.title),E("p","desc",m.description));
  const tags=E("div","tags");for(const v of m.tags)tags.append(E("span","tag",v));body.append(tags);
  const counts=E("div","course-counts");counts.append(stat(m,m.progress?.adapter==="learned"?"Aminokwasy":"Działy",m.counts.lessons||"—"),stat(m,m.progress?.adapter==="learned"?"Quiz losowy":"Zadania",m.progress?.adapter==="learned"?"10 / sesję":m.counts.questions||"—"),stat(m,"Fiszki",m.counts.cards||"—"));body.append(counts);
  const progressEl=E("div","module-progress");if(pr.tracked){progressEl.append(E("span","",pr.label+": "+pr.done+" / "+pr.total),E("strong","",pr.pct+"%"),bar(pr.pct))}else progressEl.append(E("span","","Samodzielny kurs"));body.append(progressEl);
@@ -113,7 +118,7 @@ function renderCards(){
  f.sort((a,b)=>state.sort==="oldest"?a.added.localeCompare(b.added)||a.title.localeCompare(b.title,"pl"):state.sort==="subject"?a.subject.localeCompare(b.subject,"pl")||newest(a,b):state.sort==="az"?a.title.localeCompare(b.title,"pl"):state.sort==="progress"?(Number(status(b)==="done")-Number(status(a)==="done"))||p(b).pct-p(a).pct||newest(a,b):newest(a,b));
  const cards=$("cards");cards.replaceChildren();
  for(const [edition,title,description] of [
-  ["platform","Platformy nauki","Rozbudowane kursy tworzone według nowego standardu: kompendium, trening, egzaminy i powtórki."],
+  ["platform","Platformy nauki","Kompendia, trening i egzaminy pogrupowane według przedmiotu."],
   ["legacy","Wcześniejsze materiały","Pozostałe kursy, atlasy i zestawy ćwiczeń — nadal dostępne do nauki i powtórek."]
  ]){
   const modules=f.filter(m=>m.edition===edition);if(!modules.length)continue;
@@ -121,7 +126,32 @@ function renderCards(){
   const h=E("div","group-heading"),heading=E("div","group-title"),titleRow=E("div","group-title-row");
   titleRow.append(I(edition==="platform"?"layers":"book","group-icon"),E("h3","",title),E("span","group-count",String(modules.length)));
   heading.append(titleRow,E("p","",description));h.append(heading);group.append(h);
-  const grid=E("div","course-grid"+(state.view==="list"?" list":""));grid.replaceChildren(...modules.map(makeCourse));group.append(grid);cards.append(group);
+  const gridClass = "course-grid" + (state.view==="list" ? " list" : "");
+  if(edition==="platform"){
+   const subjects = E("div","platform-subjects");
+   const sortedSubjects = [...new Set(modules.map(module => module.subject))]
+    .sort((a,b) => a.localeCompare(b,"pl"));
+   for(const name of sortedSubjects){
+    const courses = modules.filter(module => module.subject===name);
+    const section = E("section","platform-subject");
+    section.setAttribute("aria-label",name);
+    const heading = E("div","subject-heading");
+    heading.append(E("h4","subject-name",name));
+    const count = E("span","subject-count",courses.length);
+    count.setAttribute("aria-label","Liczba widocznych kursów: "+courses.length);
+    heading.append(count);
+    const grid = E("div",gridClass);
+    grid.replaceChildren(...courses.map(makeCourse));
+    section.append(heading,grid);
+    subjects.append(section);
+   }
+   group.append(subjects);
+  }else{
+   const grid = E("div",gridClass);
+   grid.replaceChildren(...modules.map(makeCourse));
+   group.append(grid);
+  }
+  cards.append(group);
  }
  $("filter-count").textContent=f.length+" z "+catalog.length+" kursów";$("empty").hidden=!!f.length;$("grid-view").setAttribute("aria-pressed",String(state.view==="grid"));$("list-view").setAttribute("aria-pressed",String(state.view==="list"));
 }
