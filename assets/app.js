@@ -38,6 +38,18 @@ function progress(m){
   if(!done&&total===0){total=m.counts.lessons;done=object(d?.read)?Object.values(d.read).filter(x=>x===true).length:0;label="Lekcje"}
   return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||object(d?.read)&&Object.values(d.read).some(v=>v===true)};
  }
+ if(adapter==="clinical-questions"){
+  const valid = d?.v === 1;
+  const attempts = valid && object(d.questions)
+   ? Object.values(d.questions).filter(record => object(record) && num(record.n) > 0) : [];
+  const cards = valid && object(d.cards)
+   ? Object.values(d.cards).filter(record => object(record) && num(record.n) > 0) : [];
+  const lessonRead = valid && object(d.read) && Object.values(d.read).some(value => value === true);
+  const recent = valid && Array.isArray(d.activity) ? d.activity : [];
+  const done = Math.min(attempts.length, total);
+  const last = [...attempts, ...cards, ...recent].reduce((latest, record) => Math.max(latest, num(record?.t)), 0);
+  return {done, total, label, last, pct:total ? Math.round(done/total*100) : 0, tracked:true, activity:done>0 || lessonRead || cards.length>0};
+ }
  if(adapter==="records-v3"){
   if(d?.version===3&&object(d.records)){const rows=Object.values(d.records).filter(r=>object(r)&&num(r.attempts)>0);done=rows.length;last=rows.reduce((v,r)=>Math.max(v,num(r.time)),0)}
   return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||d?.version===3&&object(d.lessons)&&Object.values(d.lessons).some(v=>v===true)};

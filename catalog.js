@@ -1,6 +1,36 @@
 /* Katalog modułów MED.STUDY – dopisz wpis przy dodawaniu nowego kursu. */
 window.MED_STUDY_CATALOG = [
   {
+    "id": "komunikacja-lekarz-pacjent-trudne-rozmowy",
+    "subject": "Komunikacja lekarz–pacjent",
+    "title": "Komunikacja lekarz–pacjent — trudne rozmowy",
+    "category": "Kompetencje kliniczne",
+    "description": "Oczekiwania pacjenta, deeskalacja, teach-back, uzgadnianie zaleceń i rozmowy o niekorzystnych wiadomościach. Zawiera scenki i egzamin próbny.",
+    "path": "modules/komunikacja-lekarz-pacjent-trudne-rozmowy/index.html",
+    "icon": "conversation",
+    "color": "teal",
+    "tags": [
+      "Teach-back",
+      "Deeskalacja",
+      "Zgoda i odmowa",
+      "Trudne wiadomości"
+    ],
+    "counts": {
+      "lessons": 12,
+      "questions": 162,
+      "cards": 105,
+      "cases": 4
+    },
+    "added": "2026-12-03",
+    "updated": "2026-12-03",
+    "format": "Platforma · nauka i scenki",
+    "edition": "platform",
+    "progress": {
+      "storageKey": "medstudy.komunikacja-lekarz-pacjent.20261203.v1",
+      "adapter": "clinical-questions"
+    }
+  },
+  {
     "id": "biochemia-sacharydy",
     "subject": "Biochemia",
     "title": "Biochemia — sacharydy i metabolizm",
