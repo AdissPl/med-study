@@ -1,6 +1,36 @@
 /* Katalog modułów MED.STUDY – dopisz wpis przy dodawaniu nowego kursu. */
 window.MED_STUDY_CATALOG = [
   {
+    "id": "mikrobiologia-lekarska-wyklady",
+    "subject": "Mikrobiologia",
+    "title": "Mikrobiologia lekarska — wykłady",
+    "category": "Kompetencje kliniczne",
+    "description": "Bakteriologia, mykologia, antybiotyki i leki przeciwgrzybicze. Zawiera fiszki, zadania praktyczne i egzaminy próbne.",
+    "path": "modules/mikrobiologia-lekarska-wyklady/index.html",
+    "icon": "microbe",
+    "color": "plum",
+    "tags": [
+      "Bakteriologia",
+      "Mykologia",
+      "Antybiotyki",
+      "Lekowrażliwość"
+    ],
+    "counts": {
+      "lessons": 31,
+      "questions": 213,
+      "cards": 155,
+      "cases": 4
+    },
+    "added": "2026-12-07",
+    "updated": "2026-12-07",
+    "format": "Platforma · nauka i trening",
+    "edition": "platform",
+    "progress": {
+      "storageKey": "medstudy-mikrobiologia-lekarska-wyklady-2026-v1",
+      "adapter": "microbiology-v1"
+    }
+  },
+  {
     "id": "komunikacja-lekarz-pacjent-trudne-rozmowy",
     "subject": "Komunikacja lekarz–pacjent",
     "title": "Komunikacja lekarz–pacjent — trudne rozmowy",

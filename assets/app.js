@@ -50,6 +50,20 @@ function progress(m){
   const last = [...attempts, ...cards, ...recent].reduce((latest, record) => Math.max(latest, num(record?.t)), 0);
   return {done, total, label, last, pct:total ? Math.round(done/total*100) : 0, tracked:true, activity:done>0 || lessonRead || cards.length>0};
  }
+ if(adapter==="microbiology-v1"){
+  const valid = d?.version === 1;
+  const attempts = valid && object(d.attempts)
+   ? Object.values(d.attempts).filter(record => object(record) && num(record.n) > 0) : [];
+  const cards = valid && object(d.cards)
+   ? Object.values(d.cards).filter(record => object(record) && num(record.n) > 0) : [];
+  const readDates = valid && object(d.read) ? Object.values(d.read).filter(date => num(date) > 0) : [];
+  const simulationDone = valid && object(d.sim) && Object.values(d.sim).some(value => value === true);
+  const done = Math.min(attempts.length, total);
+  const last = [...attempts, ...cards].reduce((latest, record) => Math.max(latest, num(record.at)), 0);
+  const lastRead = readDates.reduce((latest, date) => Math.max(latest, num(date)), 0);
+  return {done, total, label, last:Math.max(last,lastRead), pct:total ? Math.round(done/total*100) : 0,
+   tracked:true, activity:done>0 || cards.length>0 || readDates.length>0 || simulationDone};
+ }
  if(adapter==="records-v3"){
   if(d?.version===3&&object(d.records)){const rows=Object.values(d.records).filter(r=>object(r)&&num(r.attempts)>0);done=rows.length;last=rows.reduce((v,r)=>Math.max(v,num(r.time)),0)}
   return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||d?.version===3&&object(d.lessons)&&Object.values(d.lessons).some(v=>v===true)};
