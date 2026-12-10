@@ -64,9 +64,15 @@ function progress(m){
   return {done, total, label, last:Math.max(last,lastRead), pct:total ? Math.round(done/total*100) : 0,
    tracked:true, activity:done>0 || cards.length>0 || readDates.length>0 || simulationDone};
  }
- if(adapter==="records-v3"){
-  if(d?.version===3&&object(d.records)){const rows=Object.values(d.records).filter(r=>object(r)&&num(r.attempts)>0);done=rows.length;last=rows.reduce((v,r)=>Math.max(v,num(r.time)),0)}
-  return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||d?.version===3&&object(d.lessons)&&Object.values(d.lessons).some(v=>v===true)};
+ if(adapter==="records-v1"||adapter==="records-v3"){
+  const isV3=adapter==="records-v3", valid=d?.version===(isV3?3:1);
+  const timestamp=isV3?"time":"at";
+  if(valid&&object(d.records)){
+   const rows=Object.values(d.records).filter(r=>object(r)&&num(r.attempts)>0);
+   done=rows.length;last=rows.reduce((latest,record)=>Math.max(latest,num(record[timestamp])),0);
+  }
+  const lessonRead=isV3&&valid&&object(d.lessons)&&Object.values(d.lessons).some(v=>v===true);
+  return {done:Math.min(done,total),total,label,last,pct:total?Math.min(100,Math.round(done/total*100)):0,tracked:true,activity:done>0||lessonRead};
  }
  if(adapter==="learned"){
   total=20;done=Array.isArray(d)?new Set(d.filter(v=>Number.isInteger(v)&&v>=0&&v<20)).size:0;label="Opanowane aminokwasy";

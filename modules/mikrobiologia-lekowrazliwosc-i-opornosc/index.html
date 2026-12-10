@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interaktywna platforma offline z mikrobiologii lekarskiej, lekowrażliwości i mechanizmów oporności.">
+<meta name="color-scheme" content="light dark">
+<title>Lekowrażliwość i oporność bakterii · MedStudy</title>
+<style>:root {
+  color-scheme:light;
+  --bg:#f4f3ee;--surface:#fffefa;--ink:#172a2b;--muted:#526464;--line:#dce1db;
+  --nav:#163532;--hero:#143c37;--hero-lite:#20564b;--nav-ink:#e0ede5;--lime:#d8f68c;
+  --green:#245344;--green-soft:#e4eedf;--blue:#dfe9ed;--bad:#9b332e;--bad-bg:#f9e9e3;
+  --good:#1c6241;--good-bg:#e5f3e5;--warn:#7b5018;--warn-bg:#f7ecd5;
+  --focus:#136a9e;--shadow:0 10px 24px #283e3410;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#14211f;--surface:#1d2e2a;--ink:#edf5ee;--muted:#bdc9bf;--line:#40534b;
+  --nav:#101e1b;--hero:#163c34;--hero-lite:#245b4e;--nav-ink:#e0ede5;--lime:#d8f68c;
+  --green:#ceeabf;--green-soft:#294238;--blue:#2f4750;--bad:#ffc1b5;--bad-bg:#4c302d;
+  --good:#b7ecc3;--good-bg:#224434;--warn:#f2d393;--warn-bg:#443928;
+  --focus:#93d0ff;--shadow:0 10px 24px #0003;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.53 Aptos,"Segoe UI",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+a{color:var(--green);text-underline-offset:.2em}
+button{border:0}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.043em;line-height:1.08}
+h1{font-size:clamp(2rem,4vw,3.55rem)}
+h2{font-size:1.62rem}
+h3{font-size:1.03rem;line-height:1.33}
+p+ p{margin-top:.65rem}
+small{font-size:.79rem}
+svg{max-width:100%}
+.skip{position:fixed;left:1rem;top:1rem;z-index:10;transform:translateY(-180%);padding:.6rem 1rem;background:var(--surface);border-radius:.5rem}
+.skip:focus{transform:none}
+.frame{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100dvh;background:var(--nav);color:var(--nav-ink);padding:24px 13px 15px;display:flex;flex-direction:column;z-index:3;overflow:auto}
+.brand{display:flex;align-items:center;text-align:left;background:none;color:white;gap:12px;margin:0 5px 25px;padding:4px;font-size:1.35rem;font-weight:800;letter-spacing:-.06em;line-height:1.05}
+.brand small{display:block;color:#abc6b8;letter-spacing:0;font-size:.67rem;font-weight:600;margin-top:6px}
+.brand-icon{display:grid;place-items:center;width:39px;height:39px;background:var(--lime);color:#163d34;border-radius:13px;font-size:1.5rem;flex:none}
+.nav-group{display:grid;gap:4px;margin-bottom:16px}
+.nav-caption{color:#aac9bb;font-size:.65rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:0 10px;margin-bottom:4px}
+.nav-btn{background:none;color:inherit;min-height:42px;width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;border-radius:8px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-size:.88rem}
+.nav-btn:hover{background:#ffffff14}
+.nav-btn[aria-current=page]{background:#d8f68c;color:#163532;font-weight:800}
+.nav-icon{font-size:1.03rem;width:17px;text-align:center}
+.side-footer{margin-top:auto;border-top:1px solid #ffffff27;padding:14px 5px 0;display:flex;align-items:center;gap:7px;color:#cadfd1;font-size:.74rem;white-space:nowrap}
+.online-dot{width:7px;height:7px;background:var(--lime);border-radius:50%;display:inline-block}
+.icon-btn{min-width:36px;min-height:36px;border-radius:9px;background:var(--green-soft);font-weight:700}
+.side-footer .icon-btn{margin-left:auto;background:#ffffff19;color:#fff}
+.mobile-theme{display:none}
+.workspace{min-width:0;display:flex;flex-direction:column}
+.topbar{height:61px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4.2vw,55px);border-bottom:1px solid var(--line);font-size:.82rem;gap:8px}
+.crumb,.top-right{display:flex;gap:8px;align-items:center}
+.crumb span,.course{color:var(--muted)}
+.course{font-weight:600;text-align:right}
+.portal-return{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:9px;background:var(--green-soft);font-weight:700;text-decoration:none;white-space:nowrap}
+.portal-return:hover{text-decoration:underline}
+@media(max-width:580px){.topbar .course{display:none}}
+main{width:min(100%,1270px);margin:0 auto;padding:clamp(16px,3vw,42px);flex:1}
+main:focus{outline:none}
+.footer{padding:18px clamp(16px,4.2vw,55px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.72rem}
+.footer span:first-child{font-weight:800}
+.hero{background:radial-gradient(ellipse at 87% 45%,var(--hero-lite),transparent 64%),var(--hero);color:#f9fff4;min-height:286px;border-radius:23px;position:relative;overflow:hidden;padding:clamp(23px,4vw,48px);display:flex;align-items:center;isolation:isolate;box-shadow:var(--shadow)}
+.hero-copy{position:relative;z-index:1;max-width:660px}
+.hero h1{max-width:14ch;line-height:1.01}
+.hero p{margin:13px 0 21px;color:#d4e5d9;max-width:46ch}
+.hero-kicker{display:flex;align-items:center;gap:.45rem;color:var(--lime);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.71rem;margin-bottom:11px}
+.hero-kicker::before{content:"";width:20px;height:1px;background:currentColor}
+.hero-art{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 39px,#d8f68c0c 40px),repeating-linear-gradient(0deg,transparent 0 39px,#d8f68c0c 40px);mask-image:linear-gradient(90deg,transparent 32%,#000 75%)}
+.plate{position:absolute;top:50%;right:5%;width:clamp(180px,27vw,350px);aspect-ratio:1;border:1px solid #bef48670;border-radius:50%;transform:translateY(-50%) rotate(-14deg);background:repeating-radial-gradient(circle,#b2ed7038 0 1px,transparent 1px 18px);box-shadow:inset 0 0 36px #a0ff5a2a,0 0 48px #132f2666}
+.plate::before,.plate::after{content:"";position:absolute;inset:15px;border:1px solid #c6f39679;border-radius:50%}
+.plate::after{inset:35px;border-style:dashed}
+.plate i{display:block;position:absolute;border-radius:50%;width:19%;aspect-ratio:1;background:radial-gradient(circle,#f1f8aa 0 7%,#9ee58740 8% 36%,#cef97688 37% 39%,#8cdd7938 40% 72%);box-shadow:0 0 24px #d4ff7855}
+.plate i:nth-child(1){top:20%;left:30%}
+.plate i:nth-child(2){top:34%;right:19%;width:23%}
+.plate i:nth-child(3){bottom:13%;left:33%;width:24%}
+.plate i:nth-child(4){bottom:35%;left:12%;width:12%}
+.plate i:nth-child(5){top:15%;right:27%;width:9%}
+.plate i:nth-child(6){bottom:22%;right:19%;width:10%}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0 27px}
+.metric,.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;min-width:0}
+.metric{padding:15px 17px}
+.metric span,.hint,.muted,.source{color:var(--muted)}
+.metric strong{display:block;font-size:1.8rem;line-height:1.05;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:5px 0 2px}
+.metric .metric-detail{display:block;font-size:.72rem}
+.panel,.card{padding:clamp(14px,2.4vw,27px)}
+.card{box-shadow:var(--shadow)}
+.split{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:15px}
+.stack{display:grid;gap:12px}
+.dashboard .stack{align-content:start}
+.panel-head,.section-head,.between{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.panel-head{margin-bottom:13px}
+.section-head{margin:0 0 14px}
+.section-head p,.page-title p{color:var(--muted);margin-top:7px}
+.page-title{margin-bottom:19px}
+.page-title h1{font-size:clamp(2rem,4vw,3.05rem)}
+.page-title p{max-width:70ch}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:.55rem .87rem;border:1px solid transparent;border-radius:9px;font-weight:750;line-height:1.2;text-align:center;background:var(--green-soft);text-decoration:none;color:var(--ink)}
+.btn:hover,.icon-btn:hover{filter:brightness(.93)}
+.btn.primary{background:#245447;color:#fff}
+:root[data-theme=dark] .btn.primary{background:#caeaa7;color:#153b32}
+.btn.quiet{background:var(--surface);border-color:var(--line)}
+.btn.lime{background:var(--lime);color:#18362e}
+.hero .btn.quiet{background:#122c262e;border-color:#94b1a3;color:#f9fff4}
+.btn.danger{background:var(--bad-bg);color:var(--bad)}
+.btn.small{min-height:35px;font-size:.8rem}
+.row-button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;background:transparent;text-align:left;padding:9px 0;color:var(--ink);border-bottom:1px solid var(--line)}
+.row-button:last-child{border-bottom:0}
+.row-button:hover,.list-item:hover{background:var(--green-soft)}
+.row-symbol{height:28px;width:28px;border-radius:8px;background:var(--green-soft);display:grid;place-items:center;font-size:.73rem;font-weight:800}
+.module-name{display:block;margin-bottom:5px;font-weight:700;line-height:1.25}
+.module-count,.counter{font-size:.75rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:10px;overflow:hidden;background:var(--line);color:#488567}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:#488567}
+progress::-moz-progress-bar{background:#488567}
+.pill{display:inline-flex;align-items:center;border-radius:100px;padding:4px 9px;background:var(--green-soft);color:var(--green);font-size:.72rem;font-weight:750;line-height:1.24}
+.pill.hard{background:var(--warn-bg);color:var(--warn)}
+.pill.err{background:var(--bad-bg);color:var(--bad)}
+.pill.ok{background:var(--good-bg);color:var(--good)}
+.activity{padding:11px 0;border-bottom:1px solid var(--line)}
+.activity:last-child{border:0;padding-bottom:0}
+.activity p{font-size:.84rem;margin-top:3px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px}
+.form-grid .wide{grid-column:span 2}
+label.field{display:grid;gap:5px;min-width:0;font-weight:700;font-size:.84rem}
+.field input,.field select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:8px 10px}
+textarea{resize:vertical;min-height:100px}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+legend{font-weight:750;margin-bottom:6px}
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 15px}
+.check{display:flex;align-items:flex-start;gap:8px;padding:5px 0}
+input[type=checkbox],input[type=radio]{accent-color:#40835e;width:18px;height:18px;flex:none;margin:3px 0 0}
+.list-box{margin-top:15px}
+.list-item{background:none;border-bottom:1px solid var(--line);width:100%;display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;padding:10px 5px}
+.list-item:last-of-type{border-bottom:0}
+.list-item strong{display:block;margin-bottom:2px;line-height:1.34}
+.list-tags{font-size:.74rem;color:var(--muted)}
+.search-count{margin:9px 0;font-size:.83rem;color:var(--muted)}
+.question-shell{max-width:910px;margin:0 auto}
+.question-top{margin-bottom:12px}
+.question-title{font-size:clamp(1.35rem,3vw,2.15rem);line-height:1.2;letter-spacing:-.03em;margin:12px 0 18px;overflow-wrap:anywhere}
+.question-labels{display:flex;gap:6px;flex-wrap:wrap}
+.answer-option{position:relative;display:grid;grid-template-columns:24px 30px 1fr;align-items:center;gap:9px;text-align:left;min-height:47px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;margin:6px 0;background:var(--surface);cursor:pointer}
+.answer-option input{margin:0}
+.answer-option:has(input:checked){border-color:#44936d;background:var(--green-soft)}
+.answer-option.correct{background:var(--good-bg);border-color:var(--good)}
+.answer-option.incorrect{background:var(--bad-bg);border-color:var(--bad)}
+.letter{font-weight:850;font-size:.85rem;width:26px;height:26px;display:grid;place-items:center;border-radius:6px;background:var(--green-soft)}
+.answer-option>span:last-child{overflow-wrap:anywhere}
+.feedback{border-radius:12px;margin:15px 0 0;padding:15px;background:var(--green-soft)}
+.feedback.success{background:var(--good-bg)}
+.feedback.wrong{background:var(--bad-bg)}
+.feedback.partial{background:var(--warn-bg)}
+.feedback p,.feedback ol{margin:6px 0}
+.feedback .check{font-weight:550}
+.feedback .source{margin-top:10px;font-size:.78rem}
+.note-details{margin-top:12px}
+details>summary{cursor:pointer;font-weight:750;list-style-position:outside;margin-left:17px}
+details>summary:hover{color:var(--green)}
+details p,details .field{margin-top:7px}
+.criteria{margin:9px 0}
+.navstrip{display:flex;justify-content:space-between;gap:8px;margin-top:15px;align-items:center}
+.review-bar{padding:12px;margin-bottom:12px;border:1px solid var(--line);border-radius:11px;background:var(--green-soft)}
+.notice{border-radius:9px;padding:10px 12px;color:var(--warn);background:var(--warn-bg);margin-bottom:13px}
+.time{font-size:1.14rem;font-weight:800;font-variant-numeric:tabular-nums}
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 175px;gap:13px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.map button{border:1px solid var(--line);border-radius:6px;background:var(--surface);height:34px;font-size:.75rem}
+.map .answered{background:var(--green-soft);font-weight:750}
+.map [aria-current=step]{outline:2px solid var(--good);outline-offset:-2px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:left}
+th,td{padding:9px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{padding-left:0}
+thead th{font-weight:800}
+.simple-list{margin:9px 0;padding-left:1.25rem}
+.simple-list li{margin:.32rem 0}
+.lesson-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.lesson-body section{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.lesson-body h3{margin-bottom:4px;color:var(--green)}
+.lesson-body p{margin:0}
+.lesson-card summary{font-size:1.12rem}
+.lesson-card .intro{margin-top:12px}
+.source{font-size:.78rem}
+.source-links{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:10px}
+.source-links a{font-size:.79rem}
+.spark{height:112px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid var(--line);padding:3px}
+.spark>div{flex:1;max-width:50px;min-width:0;text-align:center;font-size:.7rem;align-self:stretch;display:flex;flex-direction:column;justify-content:end;gap:4px}
+.spark b{display:block;background:#518568;border-radius:5px 5px 0 0;min-height:0}
+.flash-copy{min-height:72px;margin:8px 0 13px;max-width:66ch}
+.sim-plate{height:135px;width:min(100%,240px);margin:8px auto;background:#dfb46b;border-radius:50%;position:relative;overflow:hidden;border:4px solid #ab783e}
+.sim-disc{position:absolute;left:28%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:#fff7d6;display:grid;place-items:center;color:#41361b;font-size:.61rem;font-weight:900;z-index:1}
+.sim-disc.cc{left:66%}
+.sim-zone{position:absolute;width:78px;height:78px;left:66%;top:50%;transform:translate(-50%,-50%);background:#765b31;border-radius:50%}
+.sim-zone.induced{clip-path:inset(0 0 0 36%)}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);max-width:min(550px,calc(100vw - 28px));border-radius:14px;box-shadow:var(--shadow)}
+dialog::backdrop{background:#0d2525b0}
+.dialog-body{padding:10px;display:grid;gap:12px}
+.toast{position:fixed;bottom:15px;right:15px;background:#1e4d40;color:white;border:1px solid #aac7b8;border-radius:10px;padding:10px 15px;z-index:5;max-width:min(420px,calc(100vw - 30px));box-shadow:var(--shadow)}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:12px 0}
+@media(min-width:1000px){.hero-art{mask-image:linear-gradient(90deg,transparent 36%,#000 63%)}}
+@media(max-width:980px){.frame{grid-template-columns:176px minmax(0,1fr)}.sidebar{padding-inline:9px}.hero-copy{max-width:63%}.hero-art{mask-image:linear-gradient(90deg,transparent 42%,#000 77%)}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.frame{display:block}.sidebar{height:auto;position:sticky;overflow:visible;padding:7px 10px 5px}.brand,.side-footer,.nav-caption{display:none}.mobile-theme{display:block}.sidebar nav{display:flex;overflow:auto;scrollbar-width:thin;gap:9px}.nav-group{display:flex;flex:none;margin:0}.nav-btn{min-height:37px;padding:5px 8px;font-size:.77rem}.nav-icon{font-size:.87rem;width:13px}.topbar{height:48px}.topbar .icon-btn{min-width:31px;min-height:31px}.split{grid-template-columns:1fr}.metrics{margin-bottom:17px}.panel-head h2{font-size:1.35rem}}
+@media(max-width:490px){.hero{min-height:256px}.hero-copy{max-width:90%}.hero h1{font-size:2.08rem}.hero p{max-width:34ch}.hero-art{opacity:.53;mask-image:linear-gradient(90deg,transparent 47%,#000 100%)}.plate{right:-48px;top:34%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.metric{padding:10px 12px}.metric strong{font-size:1.53rem}.lesson-body,.exam-grid{grid-template-columns:1fr}.check-grid{grid-template-columns:1fr}.map{grid-template-columns:repeat(7,minmax(0,1fr))}.footer{display:block}.footer span{display:block}.topbar .course{font-size:.67rem}.question-top .btn{font-size:.75rem;min-height:35px}.question-top .counter{white-space:normal}.navstrip .btn{font-size:.78rem}.question-title{margin-bottom:12px}.answer-option{padding:7px;gap:5px;grid-template-columns:20px 26px 1fr}}
+@media(prefers-reduced-motion:no-preference){.btn,.nav-btn,.answer-option{transition:background-color .15s,filter .15s,border-color .15s} .card{animation:appear .18s ease-out} @keyframes appear{from{opacity:.8;transform:translateY(3px)}to{opacity:1;transform:none}}}
+.exam-options .check{font-size:.84rem;padding:3px 0}
+.exam-options{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lesson-card{scroll-margin-top:70px}
+@media(max-width:760px){.sidebar nav{scroll-padding-inline:8px;overscroll-behavior-inline:contain}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="frame">
+<aside class="sidebar" aria-label="Menu główne">
+  <button type="button" class="brand" data-nav="home" aria-label="MedStudy, pulpit"><span class="brand-icon" aria-hidden="true">✦</span><span>MedStudy<small>Mikrobiologia lekarska</small></span></button>
+  <nav id="nav" aria-label="Sekcje platformy"></nav>
+  <div class="side-footer"><span class="online-dot" aria-hidden="true"></span> Dostęp offline <button type="button" class="icon-btn theme" data-action="theme" aria-label="Zmień motyw" title="Zmień motyw">◐</button></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div class="crumb"><span>Mikrobiologia</span><span aria-hidden="true">/</span><strong id="crumb">Pulpit</strong></div><div class="top-right"><a class="portal-return" href="../../#catalog" aria-label="Wróć do biblioteki MED.STUDY"><span aria-hidden="true">←</span> Biblioteka</a><span class="course">Kierunek lekarski · rok II</span><button type="button" class="icon-btn theme mobile-theme" data-action="theme" aria-label="Zmień motyw" title="Zmień motyw">◐</button></div></header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer"><span>MedStudy</span><span>Mikrobiologia lekarska · lekowrażliwość i oporność bakterii</span></footer>
+</div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form method="dialog" class="dialog-body">
+    <h2 id="dialog-title"></h2><p id="dialog-text"></p>
+    <div class="actions"><button type="submit" class="btn quiet" value="cancel" autofocus>Anuluj</button><button type="submit" class="btn primary" value="confirm">Potwierdź</button></div>
+  </form>
+</dialog>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<noscript>Platforma wymaga obsługi JavaScript w przeglądarce.</noscript>
+<script id="data" type="application/json">{"qs":[{"id":"mc-001","mod":"A","topic":"Metody","level":1,"ref":"Ć 3–7","prompt":"Co jest bezpośrednim pomiarem w klasycznej metodzie dyfuzyjno-krążkowej?","kind":"mc","opts":["MIC w mg/l","Stężenie leku w surowicy","Kategoria S, I lub R","MBC w mg/l","Średnica strefy zahamowania w mm"],"key":4,"model":"Najpierw odczytuje się średnicę, a kategorię przypisuje według właściwego progu. Rozcieńczenia i paski gradientowe pozwalają oszacować MIC.","trap":"Kategoria jest interpretacją pomiaru."},{"id":"mc-002","mod":"A","topic":"Metody","level":2,"ref":"Ć 5, 11","prompt":"Strefy kontroli jakości są poza zakresem. Co ma pierwszeństwo przed interpretacją wyników izolatów?","kind":"mc","opts":["Zmiana progu kategorii dla wszystkich izolatów","Zastąpienie pomiarów wartością średnią","Wyjaśnienie odchylenia kontroli i wstrzymanie powiązanych wyników","Przypisanie ATU całej serii","Raport ze wszystkich stref opisanych jako I"],"key":2,"model":"Poza zakresem QC trzeba ustalić przyczynę, np. podłoże, inokulum, krążki lub inkubację. ATU dotyczy określonej pary i wartości wyniku.","trap":"QC i ATU dotyczą różnych źródeł niepewności."},{"id":"mc-003","mod":"A","topic":"Metody","level":1,"ref":"Ć 6–7","prompt":"Która obserwacja definiuje MIC w ważnej serii rozcieńczeń?","kind":"mc","opts":["Najniższe stężenie bez widocznego wzrostu","Pierwsze stężenie z widocznym wzrostem","Najniższe stężenie bez żadnych żywych bakterii","Stężenie graniczne z tabeli EUCAST","Najwyższe stężenie bez wzrostu"],"key":0,"model":"MIC jest punktem końcowym hamowania wzrostu w określonych warunkach, podczas gdy eliminacja żywych komórek wymaga innej oceny.","trap":"Brak widocznego wzrostu nie dowodzi zabicia bakterii."},{"id":"mc-004","mod":"A","topic":"Metody","level":2,"ref":"Ć 4–5, 11","prompt":"Uczeń mierzy od środka krążka do brzegu strefy i otrzymuje 11 mm. Co wpisze jako średnicę idealnie kołowej strefy?","kind":"mc","opts":["17 mm","5,5 mm","22 mm","11 mm","28 mm"],"key":2,"model":"Odległość od środka to promień, a wynik w tabelach dyfuzyjnych jest średnicą pełnej strefy z krążkiem.","trap":"Jednostka jest poprawna także przy błędnej geometrii."},{"id":"mc-005","mod":"A","topic":"Metody","level":3,"ref":"Ć 7–8, 11","prompt":"Dla kolistyny pasek gradientowy dał czytelny punkt przecięcia. Który wniosek jest prawidłowy?","kind":"mc","opts":["Wynik jest równoważny metodzie referencyjnej, gdy elipsa jest symetryczna","Brak kolonii w elipsie rozwiązuje problem dyfuzji","Zaokrąglenie wyniku paska usuwa błąd metody","Czytelność nie potwierdza ważności metody, właściwym odniesieniem są mikrorozcieńczenia w bulionie","Duża strefa krążkowa potwierdzi wynik ilościowy paska"],"key":3,"model":"Dla kolistyny metody dyfuzyjne nie gwarantują wiarygodnego oznaczenia. Zagrożenie wynika z walidacji metody, a nie z czytelności rysunku.","trap":"Wyraźny punkt odczytu może pochodzić z niewłaściwej metody."},{"id":"mc-006","mod":"A","topic":"Metody","level":2,"ref":"Ć 8","prompt":"Elipsa dla zatwierdzonego połączenia leku i gatunku przecina skalę między następującymi podziałkami 0,5 i 0,75 mg/l. Co odczytasz zgodnie z regułą ćwiczeń?","kind":"mc","opts":["1 mg/l jako bezpośrednią wartość z paska","0,625 mg/l z paska","0,25 mg/l po uwzględnieniu dyfuzji","0,5 mg/l z paska","0,75 mg/l z paska"],"key":4,"model":"Przy przecięciu między kreskami wybiera się wyższą podziałkę paska. Osobną czynnością może być przeliczenie na standardową serię według instrukcji.","trap":"Pytanie dotyczy bezpośredniego odczytu skali."},{"id":"mc-007","mod":"A","topic":"Metody","level":3,"ref":"Ć 7, 11–12","prompt":"System automatyczny podał MIC dla pary, dla której jego zakres pomiarowy nie obejmuje potrzebnego progu. Jak postąpić z kategorią?","kind":"mc","opts":["Przyjąć środek zakresu jako MIC","Przenieść kategorię z innego leku o tym samym celu","Oznaczyć wynik jako I bez dalszej weryfikacji","Zweryfikować możliwość interpretacji i w razie potrzeby użyć zwalidowanej metody obejmującej próg","Wpisać S, bo system wyświetlił liczbę"],"key":3,"model":"Systemy automatyczne mają ograniczony zakres oznaczenia. Litery S/I/R wymagają danych pozwalających odnieść wynik do odpowiednich progów.","trap":"Raport aparatu nie zastępuje walidacji laboratoryjnej."},{"id":"mc-008","mod":"A","topic":"EUCAST","level":1,"ref":"Ć 13","prompt":"Co oznacza kategoria I w EUCAST?","kind":"mc","opts":["Brak dowodów do ustalenia progu","Wrażliwość przy zwiększonej ekspozycji","Oporność przy każdej ekspozycji","Wynik w ATU","Wynik graniczny oznaczający połowę szans na sukces"],"key":1,"model":"Zwiększoną ekspozycję może zapewnić schemat podania albo dystrybucja leku do miejsca zakażenia. S oraz I są kategoriami wrażliwości.","trap":"Znaczenie litery I zależy od standardu i wersji."},{"id":"mc-009","mod":"A","topic":"EUCAST","level":3,"ref":"Ć 13–17","prompt":"W zadaniu dydaktycznym MIC S ≤ 2 i R > 4 mg/l. Wartość 4 mg/l ma oznaczenie ATU. Co raportujesz na podstawie samego odczytu 4?","kind":"mc","opts":["S, ponieważ próg R nie został przekroczony","I automatycznie, bo pomiar leży między progami","R, ponieważ ATU dolicza się do R","Kategoria wymaga rozwiązania niepewności według instrukcji dla pary","IE automatycznie, ponieważ MIC jest bliżej R"],"key":3,"model":"Bez oznaczenia ATU próg dawałby I. Podane ATU wymaga decyzji technicznej, np. alternatywnej metody, zgodnie ze wskazówką dla pary.","trap":"Liczby progowe i ATU należy odczytać łącznie."},{"id":"mc-010","mod":"A","topic":"EUCAST","level":2,"ref":"Ć 13–17","prompt":"Jak odróżnisz IE od myślnika w tabeli EUCAST?","kind":"mc","opts":["IE jest ECOFF, myślnik oznacza typ dziki","IE oznacza niepewność pomiaru, myślnik oznacza potrzebę większej ekspozycji","Myślnik automatycznie oznacza wskazanie do oznaczenia MIC","IE sygnalizuje niedostateczne dowody, myślnik oznacza, że lek nie jest odpowiedni i badania należy unikać","IE i myślnik są równoważnymi skrótami R"],"key":3,"model":"Dla myślnika EUCAST przewiduje R, jeżeli konieczne jest raportowanie. IE wymaga postępowania według osobnej wskazówki.","trap":"Brak liczby w tabeli ma różne możliwe powody."},{"id":"mc-011","mod":"A","topic":"EUCAST","level":3,"ref":"Ć 14–17","prompt":"Krążek daje strefę 19 mm. Ćwiczebny wiersz ma S ≥ 23, R \u003c 19 mm i żadnych dodatkowych uwag. Jaka jest kategoria?","kind":"mc","opts":["R","ATU","I","S","IE"],"key":2,"model":"Wartość 19 nie spełnia ścisłej nierówności R i nie osiąga progu S. Pozostaje I.","trap":"Dla strefy nierówności są skierowane odwrotnie niż dla MIC."},{"id":"mc-012","mod":"A","topic":"EUCAST","level":3,"ref":"Ć 9, 14","prompt":"Czy przy progach MIC S ≤ 2 mg/l i R > 2 mg/l występuje przedział I?","kind":"mc","opts":["Tak, ale wyłącznie w metodzie gradientowej","Tak, obejmuje dokładnie 2 mg/l","Tak, tylko dla wartości 4 mg/l","Nie, granica 2 mg/l należy do S, a każda większa wartość do R","Tak, między 1 a 2 mg/l"],"key":3,"model":"Nierówności dzielą całą dodatnią oś na dwie dopełniające się części.","trap":"Jedna wspólna wartość progowa nie tworzy trzeciego przedziału."},{"id":"mc-013","mod":"A","topic":"EUCAST","level":4,"ref":"Ć 14–17","prompt":"Wiersz Pseudomonas ma umowny, praktycznie nieosiągalny próg S. Co z typowym izolatem poniżej progu R, dla którego reguła to przewiduje?","kind":"mc","opts":["Otrzymuje R z powodu niemożności uzyskania S","Otrzymuje I, co skłania do sprawdzenia założeń zwiększonej ekspozycji","Otrzymuje IE, bo granica S jest umowna","Uzyskuje ATU bez względu na pomiar","Otrzymuje S, bo typ dziki wymusza tę kategorię"],"key":1,"model":"EUCAST używa umownych progów, aby rozkład izolatów bez wykrywalnego mechanizmu mieścił się w I przy określonych parach.","trap":"Typ dziki to pojęcie epidemiologiczne."},{"id":"mc-014","mod":"A","topic":"EUCAST","level":4,"ref":"Ć 9, 15, 17","prompt":"Co oznacza próg EUCAST podany w nawiasie?","kind":"mc","opts":["Automatyczne S, gdy izolat jest WT","Alternatywną średnicę dla innej siły krążka","Próg oparty na ECOFF lub równoważnej granicy, który rozróżnia populacje i wymaga wytycznych przy interpretacji klinicznej","Próg raportowania kategorii I niezależnie od przypisu","Dowolny próg działający wyłącznie w PMR"],"key":2,"model":"Progi w nawiasie stosuje się w szczególnych sytuacjach, gdy brakuje samodzielnych podstaw do standardowej interpretacji klinicznej.","trap":"Nawiasu nie należy odczytywać jako zwykłego przypisu o miejscu zakażenia."},{"id":"mc-015","mod":"A","topic":"PK/PD","level":2,"ref":"Ć 6, 9","prompt":"Lek X ma MIC 0,5 mg/l, a Y ma 2 mg/l. Jakiej informacji brakuje do nadania kategorii?","kind":"mc","opts":["Progów dla odpowiednich par gatunek–lek i właściwego kontekstu","Jedynie mocy krążka używanego dla leku X","Jedynie sumy MIC","Wyłącznie średniej arytmetycznej obu MIC","Wyłącznie wyniku MBC dla leku Y"],"key":0,"model":"Kategoria zależy od progu właściwego dla danej pary i niekiedy wskazania. Surowe liczby nie porządkują leków klinicznie.","trap":"Nawet położenie względem progów nie wystarcza do wyboru leku."},{"id":"mc-016","mod":"A","topic":"PK/PD","level":3,"ref":"Ć 10","prompt":"Krzywa stężenia wolnego β-laktamu pozostaje dłużej powyżej MIC, lecz jej maksimum jest niższe. Który wskaźnik poprawia się z definicji?","kind":"mc","opts":["AUC/MIC w każdym przypadku","ECOFF","Cmax/MIC","fT > MIC","MIC/MBC"],"key":3,"model":"fT > MIC to czas lub odsetek okresu dawkowania z wolnym stężeniem ponad MIC. AUC zależy od pola pod całą krzywą.","trap":"Wysokość szczytu i czas nad progiem można zmieniać niezależnie."},{"id":"mc-017","mod":"A","topic":"PK/PD","level":3,"ref":"Ć 6, 10","prompt":"Która para lek–wskaźnik jest zgodna z dydaktycznymi przykładami?","kind":"mc","opts":["Cefalosporyny – ECOFF/MIC","β-laktamy – wyłącznie Cmax/MIC","Aminoglikozydy – wyłącznie fT > MIC","Wankomycyna – wyłącznie Cmax/MIC","Wankomycyna – AUC/MIC"],"key":4,"model":"Slajd zestawia czas nad MIC dla β-laktamów, relację szczytu do MIC dla aminoglikozydów i pole pod krzywą do MIC dla wankomycyny.","trap":"Wskaźnik zależności PK/PD nie stanowi gotowego schematu dawkowania."},{"id":"mc-018","mod":"B","topic":"PBP i klasyfikacja","level":1,"ref":"W 8–12, Ć 28","prompt":"Co bezpośrednio blokuje typowy β-laktam?","kind":"mc","opts":["Wiązanie wankomycyny z D-Ala-D-Ala","Transpeptydację katalizowaną przez PBP","Syntetazę dihydropteronianową","Bakteryjną gyrazę DNA","Wiązanie aminoacylo-tRNA z 30S"],"key":1,"model":"Acylacja odpowiedniego PBP zaburza sieciowanie peptydoglikanu, osłabiając ścianę. Glikopeptydy działają na prekursor ściany inną drogą.","trap":"Wspólna ściana komórkowa nie oznacza wspólnego celu."},{"id":"mc-019","mod":"B","topic":"PBP i klasyfikacja","level":3,"ref":"W 9–12","prompt":"Co odróżnia produktywny cykl hydrolizy przez serynową β-laktamazę od długotrwałego blokowania PBP przez β-laktam?","kind":"mc","opts":["β-laktamaza zatrzymuje się po jednej cząsteczce substratu","PBP działa przez metylację leku","β-laktamaza sprawnie deacyluje kompleks i odzyskuje aktywność","Hydroliza przez β-laktamazę zawsze wymaga cynku","PBP uwalnia aktywny pierścień β-laktamowy"],"key":2,"model":"Serynowa β-laktamaza hydrolizuje acyloenzym, uwalniając rozłożony lek. W PBP trwała acylacja skutkuje zahamowaniem transpeptydacji.","trap":"Należy rozdzielić dwie reakcje po powstaniu acyloenzymu."},{"id":"mc-020","mod":"B","topic":"PBP i klasyfikacja","level":3,"ref":"W 10–12","prompt":"Które zestawienie łączy klasyfikację strukturalną z czynnościową poprawnie?","kind":"mc","opts":["OXA-48 – Ambler C, Bush–Jacoby 1","NDM – Ambler A, Bush–Jacoby 2be","KPC – Ambler B, Bush–Jacoby 2f","AmpC – Ambler C, Bush–Jacoby grupa 1","Typowy ESBL klasy A – Bush–Jacoby 2df"],"key":3,"model":"Ambler opisuje pokrewieństwo molekularne. Bush–Jacoby uwzględnia m.in. substraty oraz efekt inhibitorów. KPC to A/2f, typowy ESBL A/2be, a OXA z aktywnością karbapenemazy D/2df.","trap":"Klasa A zawiera enzymy o różnych profilach."},{"id":"mc-021","mod":"B","topic":"ESBL i AmpC","level":3,"ref":"W 11, 16–19, Ć 18–20","prompt":"Który profil jest najbardziej zgodny z typowym ESBL w izolacie bez dodatkowego mechanizmu?","kind":"mc","opts":["Hydroliza imipenemu i dominująca oporność na temocylinę","Hydroliza meropenemu przy zachowaniu aztreonamu","Hydroliza cefoksytyny, brak efektu klawulanianu i oszczędzenie cefotaksymu","Hydroliza cefotaksymu i aztreonamu, bez istotnej hydrolizy cefoksytyny i karbapenemów","Metylacja 23S rRNA po ekspozycji na makrolid"],"key":3,"model":"Klasyczny ESBL rozszerza zakres o oksyimino-cefalosporyny i aztreonam. AmpC silniej wiąże się z cefamycynami, a MBL z hydrolizą karbapenemów.","trap":"Profil enzymu może zostać zmieniony przez dodatkowe mechanizmy izolatu."},{"id":"mc-022","mod":"B","topic":"ESBL i AmpC","level":3,"ref":"W 16–17, Ć 19","prompt":"Strefa wokół cefalosporyny poszerza się w kierunku klawulanianu. Która obserwacja najlepiej wyjaśnia zjawisko?","kind":"mc","opts":["Klawulanian przyspiesza działanie effluxu","Cefalosporyna blokuje MBL, uwalniając cynk","Klawulanian indukuje oporność na cefalosporynę","Lokalne zahamowanie β-laktamazy przywraca aktywność cefalosporyny","Klawulanian metyluje 23S rRNA"],"key":3,"model":"Wzrost strefy wskazuje na synergię zgodną z ESBL. Spłaszczenie strefy przy induktorze to inna obserwacja z D-testu.","trap":"Kształt i kierunek zmiany strefy są częścią interpretacji."},{"id":"mc-023","mod":"B","topic":"ESBL i AmpC","level":4,"ref":"W 16–19, Ć 18–20","prompt":"Dlaczego u izolatu z ESBL i silnie eksprymowaną AmpC typowa synergia z klawulanianem może być słaba?","kind":"mc","opts":["AmpC zmienia białko PBP2a","AmpC chemicznie rozkłada wyłącznie karbapenemy","AmpC może nadal hydrolizować substrat mimo zablokowania ESBL","ESBL wykorzystuje cynk, który hamuje dyfuzję krążka","Klawulanian hamuje oba enzymy tak samo"],"key":2,"model":"Współistniejąca aktywność AmpC może zmniejszać efekt ochrony po zahamowaniu ESBL. Wynik ujemny nie wyklucza współistnienia obu enzymów.","trap":"Jeden fenotyp może maskować drugi."},{"id":"mc-024","mod":"B","topic":"ESBL i AmpC","level":4,"ref":"W 18–19, Ć 20","prompt":"Który zestaw obejmuje trzy klasyczne Enterobacterales o umiarkowanym ryzyku klinicznie istotnej nadekspresji indukowalnej AmpC?","kind":"mc","opts":["Kompleks E. cloacae, K. aerogenes, C. freundii","E. coli, K. pneumoniae, P. mirabilis","C. koseri, P. vulgaris, P. mirabilis","S. marcescens, M. morganii, Providencia spp.","H. influenzae, S. pneumoniae, S. aureus"],"key":0,"model":"Ryzyko nie jest wspólne dla wszystkich dawniej wymienianych gatunków. Serratia, Morganella i Providencia mają zwykle mniejsze ryzyko, a C. koseri nie jest odpowiednikiem C. freundii.","trap":"W identycznie brzmiących nazwach rodzajowych mogą kryć się odmienne reguły."},{"id":"mc-025","mod":"B","topic":"ESBL i AmpC","level":4,"ref":"W 18–19, Ć 20","prompt":"Co odróżnia derepresję od przejściowej indukcji chromosomalnej AmpC?","kind":"mc","opts":["Utrwalona wysoka ekspresja po zmianie regulacji","Przejściowy wzrost po sygnale i powrót do stanu wyjściowego","Samo wykrycie chromosomalnego ampC","Jednorazowa degradacja enzymu przez inhibitor","Zamiana genu ampC na gen metaloenzymu"],"key":0,"model":"Indukcja jest odpowiedzią odwracalną, derepresja wiąże się z utrzymanym wysokim poziomem ekspresji, także po usunięciu sygnału.","trap":"Lokalizacja genu sama nie opisuje jego regulacji."},{"id":"mc-026","mod":"B","topic":"ESBL i AmpC","level":3,"ref":"W 16, 18–19, Ć 19–20","prompt":"Który wniosek o oporności na cefoksytynę ma właściwą ostrożność?","kind":"mc","opts":["Wyklucza utratę poryn","Pasuje do wielu AmpC, ale sama nie potwierdza AmpC","Potwierdza KPC niezależnie od gatunku","Potwierdza ESBL jako jedyny mechanizm","Wyklucza każdy wariant AmpC"],"key":1,"model":"Wiele AmpC hydrolizuje cefamycyny, ale na wynik mogą wpływać inne mechanizmy. Istnieją też wyjątki substratowe, np. ACC-1.","trap":"Pojedynczy substrat nie identyfikuje mechanizmu."},{"id":"mc-027","mod":"B","topic":"Inhibitory","level":2,"ref":"W 13–15, Ć 29","prompt":"Który inhibitor należy do odwracalnych związków boronowych?","kind":"mc","opts":["Klawulanian","Awibaktam","Sulbaktam","Waborbaktam","Relebaktam"],"key":3,"model":"Waborbaktam tworzy odwracalne wiązanie z seryną. Awibaktam i relebaktam należą do DBO, a klawulanian i sulbaktam są inhibitorami β-laktamowymi.","trap":"Podobny efekt na KPC nie oznacza tej samej chemii."},{"id":"mc-028","mod":"B","topic":"Inhibitory","level":4,"ref":"W 13–15","prompt":"Na schemacie część cząsteczek klawulanianu ulega hydrolizie, a część prowadzi do trwałego unieczynnienia enzymu. Co z tego wynika?","kind":"mc","opts":["Współczynnik podziału jest identyczny dla wszystkich β-laktamaz","Klawulanian działa wyłącznie niekowalencyjnie","Każda cząsteczka inhibitora trwale unieczynnia dokładnie jeden enzym","Klawulanian należy do tej samej grupy chemicznej co waborbaktam","Koszt inaktywacji może przekraczać jedną cząsteczkę inhibitora na enzym"],"key":4,"model":"Konkurują dwie drogi losu związanej cząsteczki. Ich udział zależy od pary inhibitor–enzym, więc nie ma jednej uniwersalnej stechiometrii.","trap":"Czas rezydencji i współczynnik podziału opisują inne wielkości."},{"id":"mc-029","mod":"B","topic":"Inhibitory","level":4,"ref":"W 15, 20, Ć 29","prompt":"Dlaczego aztreonam z awibaktamem może zachować aktywność wobec izolatu z NDM i współistniejącym ESBL?","kind":"mc","opts":["ESBL przestaje działać wyłącznie dzięki usunięciu poryn","Aztreonam bezpośrednio inaktywuje NDM","Awibaktam naprawia zmutowane PBP i hydrolizuje NDM","Aztreonam jest odporny na typową hydrolizę przez MBL, a awibaktam blokuje współistniejący ESBL","Awibaktam wiąże cynk NDM, a aztreonam blokuje PBP ESBL"],"key":3,"model":"Mechanizmy obu składników są komplementarne. Aktywność konkretnego połączenia wobec izolatu pozostaje odrębnym wynikiem.","trap":"Plus w tabeli połączeń nie dowodzi hamowania MBL przez inhibitor."},{"id":"mc-030","mod":"B","topic":"Inhibitory","level":3,"ref":"W 15, 20, Ć 29","prompt":"Która para inhibitor–typ enzymu stanowi najbardziej klasyczny przykład dopasowania?","kind":"mc","opts":["Awibaktam – OXA-48","Klawulanian – AmpC","Relebaktam – VIM","Tazobaktam – IMP","Waborbaktam – NDM"],"key":0,"model":"Awibaktam hamuje wybrane enzymy klasy D, w tym OXA-48. Wymienione MBL należą do klasy B, a klawulanian nie jest efektywnym inhibitorem typowych AmpC.","trap":"Profil OXA-48 nie opisuje wszystkich oksacylinaz."},{"id":"mc-031","mod":"B","topic":"Inhibitory","level":3,"ref":"W 13, 15, 24","prompt":"Które stwierdzenie podważa regułę, że każdy inhibitor β-laktamaz stanowi jedynie osłonę drugiego składnika?","kind":"mc","opts":["Relebaktam tworzy odwracalny kompleks","Sulbaktam wykazuje własną aktywność wobec Acinetobacter","Tazobaktam zwalnia hydrolizę leku przez ESBL","Awibaktam hamuje wybrane enzymy klasy A i C","Waborbaktam jest związkiem boronowym"],"key":1,"model":"Sulbaktam może oddziaływać na PBP Acinetobacter. Durlobaktam chroni go przed odpowiednimi enzymami. Pozostałe odpowiedzi opisują samą inhibicję lub chemię inhibitora.","trap":"Własna aktywność składnika i działanie ochronne mogą współistnieć."},{"id":"mc-032","mod":"B","topic":"Karbapenemazy","level":2,"ref":"W 20, Ć 21","prompt":"Która trójka zawiera wyłącznie metalo-β-laktamazy?","kind":"mc","opts":["IMP, OXA-48, NDM","KPC, OXA-23, VIM","NDM, KPC, VIM","NDM, VIM, IMP","KPC, OXA-48, AmpC"],"key":3,"model":"NDM, VIM i IMP wymagają cynku i należą do klasy B. KPC jest klasy A, OXA klasy D, AmpC klasy C.","trap":"Karbapenemazy występują w kilku klasach Amblera."},{"id":"mc-033","mod":"B","topic":"Karbapenemazy","level":4,"ref":"W 20–22, Ć 21","prompt":"Jak wyjaśnisz obniżoną wrażliwość na karbapenem przy braku wykrywalnej aktywności karbapenemazy?","kind":"mc","opts":["Brak karbapenemazy dowodzi obecności NDM w każdym izolacie","Karbapenem może się wiązać wyłącznie z D-Ala-D-Ala","Każdy ESBL jest z definicji karbapenemazą","Połączenie utraty poryn i ESBL lub AmpC może zmniejszyć wrażliwość","Sam wynik automatycznie potwierdza KPC"],"key":3,"model":"Mniejszy napływ i hydroliza części leku mogą się sumować. Fenotyp przesiewowy nie przypisuje konkretnego mechanizmu.","trap":"CRE opisuje fenotyp, CPE obecność karbapenemazy."},{"id":"mc-034","mod":"B","topic":"Karbapenemazy","level":3,"ref":"W 21–22, Ć 21","prompt":"Co mierzy Carba NP na poziomie zasady działania?","kind":"mc","opts":["Wiązanie przeciwciała z określonym enzymem","Obecność konkretnego fragmentu DNA","Rozkład populacji MIC w gatunku","Stężenie leku w osoczu pacjenta","Zmianę pH związaną z hydrolizą karbapenemu"],"key":4,"model":"Test biochemiczny wykrywa aktywność enzymatyczną po zmianie barwy wskaźnika. Sam nie identyfikuje genu ani klasy enzymu.","trap":"Test aktywności, antygenu i DNA daje trzy różne rodzaje informacji."},{"id":"mc-035","mod":"B","topic":"Karbapenemazy","level":4,"ref":"W 21–22","prompt":"Panel PCR ujemny, a wiarygodny test aktywności dodatni. Co najlepiej uzasadnia dalszą diagnostykę?","kind":"mc","opts":["Panel może nie obejmować genu lub wariantu odpowiedzialnego za aktywność","Należy sklasyfikować wynik jako I bez sprawdzania MIC","Test aktywności rozpoznaje wyłącznie sekwencję blaKPC","Ujemny panel zawsze unieważnia każdy test fenotypowy","PCR bezpośrednio mierzy szybkość hydrolizy"],"key":0,"model":"Zakres PCR zależy od celów panelu. Również test fenotypowy ma ograniczenia, więc rozbieżność wymaga potwierdzenia odpowiednią metodą.","trap":"Pojęcie „ujemny” odnosi się do zakresu testu."},{"id":"mc-036","mod":"B","topic":"Karbapenemazy","level":4,"ref":"W 20–22","prompt":"Mała strefa wokół temocyliny sugeruje OXA-48-like. Jakie zdanie jest prawidłowe?","kind":"mc","opts":["Obserwacja ustala kategorię dla wszystkich karbapenemów","Temocylina identyfikuje gen OXA-48 bez pomyłek","Typowy OXA-48 zawsze intensywnie hydrolizuje cefalosporyny III generacji","Oporność na temocylinę jest równoznaczna z obecnością MBL","To wskazówka wymagająca potwierdzenia, zwłaszcza gdy możliwe są inne przyczyny wzorca"],"key":4,"model":"Fenotyp sugerujący OXA-48 nie zastępuje potwierdzenia. Cefalosporyny III generacji mogą być dodatkowo unieczynniane np. przez współistniejący ESBL.","trap":"Profil jednego enzymu i profil całego izolatu to osobne informacje."},{"id":"mc-037","mod":"C","topic":"Pałeczki Gram-ujemne","level":3,"ref":"W 23–24","prompt":"Który układ opisuje mechanizm ograniczonego napływu, a nie aktywnego wyrzutu?","kind":"mc","opts":["Nadekspresja NorA","Aktywność białka QepA","Zwiększona aktywność MexAB-OprM","Zwiększona aktywność AcrAB-TolC","Ubytek kanału OprD u P. aeruginosa"],"key":4,"model":"Poryna umożliwia przechodzenie przez osłonę. Pompy wykorzystują energię do usuwania leku i obniżają jego dostępność inną drogą.","trap":"Oba mechanizmy obniżają stężenie leku w przedziale docelowym."},{"id":"mc-038","mod":"C","topic":"Pałeczki Gram-ujemne","level":4,"ref":"W 23–24","prompt":"Izolat P. aeruginosa ma wyraźnie zmniejszoną wrażliwość na imipenem, przy odmiennym profilu innego karbapenemu. Który wniosek jest obroniony?","kind":"mc","opts":["Wyklucza współudział mechanizmów nieenzymatycznych","Potwierdza hydrolizę przez VanA","Zawsze oznacza metylację PBP2a","Jest to definitywny dowód KPC","Zmiana OprD jest prawdopodobnym wyjaśnieniem, lecz wzorzec nie wystarcza do ustalenia mechanizmu"],"key":4,"model":"OprD ma znaczenie dla penetracji imipenemu. U niefermentujących kilka barier może działać jednocześnie, więc potwierdzenie wymaga odpowiednich danych.","trap":"Izolaty o podobnym fenotypie mogą mieć różne mechanizmy."},{"id":"mc-039","mod":"C","topic":"Pałeczki Gram-ujemne","level":4,"ref":"W 24, 57","prompt":"Jakie mechanizmy należy uwzględnić, interpretując oczekiwaną oporność S. maltophilia na karbapenemy?","kind":"mc","opts":["VanC oraz pogrubienie ściany","Metalo-β-laktamazę L1, element szerszego zestawu barier i enzymów gatunku","Wyłącznie mutację podjednostki RpoB","Penicylinazę BlaZ i PBP2a typowe dla gronkowca","Wyłącznie metylazę 16S rRNA"],"key":1,"model":"L1 jest chromosomalną MBL, a L2 serynową β-laktamazą. Do fenotypu gatunku dokładają się inne bariery i mechanizmy.","trap":"Nie należy przenosić reguł Enterobacterales na niefermentujące."},{"id":"mc-040","mod":"C","topic":"Pałeczki Gram-ujemne","level":4,"ref":"W 25","prompt":"H. influenzae jest oporny na ampicylinę, ale test β-laktamazy jest ujemny. Jaką hipotezę i krok logiczny wybierasz?","kind":"mc","opts":["Oporność wynika z D-Ala-D-Ser","Wniosek o mechanizmie wymaga wyłącznie badania metycyliny","Zmiana PBP3 zgodna z BLNAR, do oceny według algorytmu AST","Dodatni wynik dla BLNAR dowodzi TEM-1","Wrażliwość na ampicylinę wynika z ujemnej β-laktamazy"],"key":2,"model":"BLNAR oznacza β-laktamazo-ujemną oporność na ampicylinę. Ujemny test enzymu nie ocenia powinowactwa PBP3.","trap":"Ujemny test na jeden mechanizm nie wyklucza oporności."},{"id":"mc-041","mod":"C","topic":"Pałeczki Gram-ujemne","level":4,"ref":"W 25","prompt":"Co odróżnia BLPACR od izolatu H. influenzae, którego oporność wynika wyłącznie z typowej β-laktamazy?","kind":"mc","opts":["Brak β-laktamazy jest definicją BLPACR","Wynik BLPACR dotyczy wyłącznie aminoglikozydów","Klawulanian odwraca zmianę PBP","Zmiana celu zachodzi w rybosomie 30S","Oporność na amoksycylinę z klawulanianem wiąże się z dodatkową zmianą celu"],"key":4,"model":"BLPACR łączy produkcję β-laktamazy z fenotypem opornym na połączenie. W ujęciu wykładu zwykle współuczestniczą zmiany PBP3.","trap":"Osłona przed hydrolizą nie przywraca powinowactwa zmienionego PBP."},{"id":"mc-042","mod":"C","topic":"Gronkowce i paciorkowce","level":3,"ref":"W 26–28, Ć 22","prompt":"Czy oporność S. aureus na benzylopenicylinę sama dowodzi MRSA?","kind":"mc","opts":["Nie, sama penicylinaza BlaZ może wyjaśniać wynik","Nie, ponieważ penicylina rozpoznaje wyłącznie metylację 23S","Tak, jeżeli β-laktam jest penicyliną","Tak, wynik potwierdza mecC zamiast mecA","Tak, każdy enzym klasy A nadaje MRSA"],"key":0,"model":"BlaZ hydrolizuje niektóre penicyliny, a MRSA wynika zwykle z PBP kodowanego przez mecA lub mecC. Rozróżnienie wymaga właściwego testu.","trap":"MSSA nadal może być oporny na penicylinę."},{"id":"mc-043","mod":"C","topic":"Gronkowce i paciorkowce","level":3,"ref":"W 26","prompt":"W badaniu benzylopenicyliny u S. aureus średnica znajduje się po stronie S, ale krawędź strefy jest ostra jak odcięta nożem. Co sprawdzisz?","kind":"mc","opts":["Czy krawędź oznacza automatycznie hVISA","Tylko obecność vanA","Czy gatunek należy do Enterobacterales","Algorytm oceny penicylinazy, bo sam rozmiar strefy nie wystarcza","Czy D-test wykrywa KPC"],"key":3,"model":"Dla tej pary ocena krawędzi strefy pomaga wykryć penicylinazę i może zmienić końcową interpretację.","trap":"Interpretacja jakości krawędzi zależy od pary gatunek–lek."},{"id":"mc-044","mod":"C","topic":"Gronkowce i paciorkowce","level":3,"ref":"W 27–28, Ć 22","prompt":"Dlaczego cefoksytyna pojawia się w algorytmie wykrywania MRSA?","kind":"mc","opts":["Wykrywa bezpośrednio wszystkie sekwencje mecA i mecC","Każdy MRSA jest klinicznie leczony cefoksytyną","Ujemny wynik jest bezwzględny we wszystkich gatunkach gronkowców","Jest wskaźnikiem fenotypu oporności związanej z mec u S. aureus","Hamuje swoiście PBP2a obecne tylko u MSSA"],"key":3,"model":"Cefoksytyna jest środkiem przesiewowym o dobrych właściwościach dla określonych gatunków. PCR i test wykrywający białko to inne pomiary.","trap":"Zasady przesiewu są gatunkowo swoiste."},{"id":"mc-045","mod":"C","topic":"Gronkowce i paciorkowce","level":4,"ref":"W 27–28, Ć 22","prompt":"Jak uwzględnisz ceftarolinę i ceftobiprol w interpretacji β-laktamów wobec MRSA?","kind":"mc","opts":["Przenosi się wynik cefoksytyny na oba leki jako R","Automatycznie raportuje się S dla obu","Sprawdza się odrębne wyniki i odpowiednie progi dla leków o aktywności wobec PBP2a","Ocena wymaga wyłącznie obecności blaZ","Uznaje się je za inhibitory β-laktamaz"],"key":2,"model":"Te cefalosporyny są ważnymi wyjątkami od uogólnienia o β-laktamach u MRSA. Aktywność konkretnego leku wymaga osobnej oceny.","trap":"Wyjątek od reguły klasowej nie gwarantuje wrażliwości."},{"id":"mc-046","mod":"C","topic":"Gronkowce i paciorkowce","level":4,"ref":"W 27–29","prompt":"Porównując MRSA z pneumokokiem o zmniejszonej wrażliwości na penicylinę, wskaż poprawną parę mechanizmów.","kind":"mc","opts":["PBP o niskim powinowactwie związane z mec u MRSA, mozaikowe PBP u pneumokoka","PBP2a związane z mecA w obu","VanA w pneumokoku, AmpC w MRSA","Metalo-β-laktamaza w MRSA, metylacja 23S w pneumokoku","BlaZ w obu"],"key":0,"model":"Oba fenotypy dotyczą celu β-laktamów, ale mają różne podstawy genetyczne. U pneumokoka nie jest to typowy mechanizm produkcji β-laktamazy.","trap":"Podobna kategoria leku nie implikuje identycznego białka."},{"id":"mc-047","mod":"C","topic":"Gronkowce i paciorkowce","level":4,"ref":"W 29, Ć 6, 15","prompt":"Dlaczego wynik MIC pneumokoka może wymagać osobnej interpretacji przy zapaleniu opon?","kind":"mc","opts":["W zapaleniu opon wartości EUCAST zawsze interpretuje się tylko według ECOFF","MIC izolatu wyrażone w mg/l zmienia się po wpisaniu miejsca zakażenia","Formalnie każda średnica strefy przelicza się na dokładne MIC","Odmienny próg dowodzi nabycia mecA","Obowiązują zasady i progi zależne od wskazania oraz osiąganej ekspozycji w miejscu zakażenia"],"key":4,"model":"Pomiar pozostaje ten sam, ale właściwy wiersz i próg mogą zależeć od wskazania. Jest to przykład odrębności pomiaru i interpretacji.","trap":"Nie wystarcza wyszukać gatunku i nazwy leku."},{"id":"mc-048","mod":"D","topic":"Glikopeptydy i van","level":2,"ref":"W 30–33, Ć 27, 30","prompt":"Do którego celu wiąże się wankomycyna?","kind":"mc","opts":["Lipid A","D-Ala-D-Ala prekursora peptydoglikanu","Adenina 23S rRNA","Miejsce aktywne PBP2a","Podjednostka β polimerazy RNA"],"key":1,"model":"Motyw prekursora umożliwia związanie glikopeptydu i blokowanie budowy ściany. PBP jest miejscem wiązania β-laktamów.","trap":"Dwa leki ścianowe mogą oddziaływać na różne cząsteczki."},{"id":"mc-049","mod":"D","topic":"Glikopeptydy i van","level":3,"ref":"W 31, 57, Ć 30","prompt":"Dlaczego wankomycyna zwykle nie działa na bakterie Gram-ujemne z błoną zewnętrzną?","kind":"mc","opts":["Wrażliwość zależy wyłącznie od mutacji rpoB","Duża cząsteczka ma ograniczony dostęp do prekursora za błoną zewnętrzną","Wankomycyna wiąże wyłącznie Lipid A","Cel D-Ala-D-Ala nie występuje u żadnych Gram-ujemnych","Wszystkie Gram-ujemne wytwarzają VanA"],"key":1,"model":"Bariera osłon oddziela cząsteczkę od celu. Obecność celu sama nie zapewnia aktywności leku.","trap":"Brak efektu może wynikać z penetracji."},{"id":"mc-050","mod":"D","topic":"Glikopeptydy i van","level":3,"ref":"W 31","prompt":"Który element budowy odróżnia lipoglikopeptydy omawiane na wykładzie?","kind":"mc","opts":["Podjednostka 30S w cząsteczce leku","Łańcuch lipofilny związany z interakcją z błoną","Cynk w centrum aktywnym inhibitora","Miejsce P wbudowane w cząsteczkę","Wyłącznie pierścień β-laktamowy"],"key":1,"model":"Lipoglikopeptydy zachowują rusztowanie glikopeptydowe i wykazują związane z łańcuchem lipofilnym właściwości oddziaływania z błoną, zależne od leku.","trap":"Dalbawancyna i teikoplanina występują w zakresie tego tematu."},{"id":"mc-051","mod":"D","topic":"Glikopeptydy i van","level":3,"ref":"W 32–34, Ć 27","prompt":"Enterokok wykazuje typowy nabyty fenotyp: oporność na wankomycynę i zachowana wrażliwość na teikoplaninę. Która hipoteza jest najbardziej prawdopodobna?","kind":"mc","opts":["PBP2a","HLGR","VanA z typowym profilem R/R","Gronkowcowy hVISA","VanB"],"key":4,"model":"Typowy VanB daje zmienny poziom oporności na wankomycynę i zachowaną wrażliwość na teikoplaninę. Profil należy potwierdzić, jeśli potrzebny jest genotyp.","trap":"Fenotyp VanC także może dawać taki zarys, ale pytanie dotyczy mechanizmu nabytego."},{"id":"mc-052","mod":"D","topic":"Glikopeptydy i van","level":3,"ref":"W 33, 48, Ć 27","prompt":"Która para fenotyp–zakończenie prekursora jest poprawna?","kind":"mc","opts":["VanA – D-Ala-D-Ser","VanB – niezmienione D-Ala-D-Ala","VanC – D-Ala-D-Ser","VanC – D-Ala-D-Lac","VISA – obowiązkowo D-Ala-D-Ser"],"key":2,"model":"VanA i VanB wiążą się z D-Ala-D-Lac, VanC z D-Ala-D-Ser. VanC jest cechą chromosomalną m.in. E. gallinarum i E. casseliflavus.","trap":"Ogólne zdanie z ćwiczeń o operonach van ma wyjątek VanC."},{"id":"mc-053","mod":"D","topic":"Diagnostyka glikopeptydów","level":4,"ref":"W 34, Ć 27","prompt":"Strefa wokół wankomycyny u E. faecium ma dużą średnicę, ale rozmyty brzeg i kolonie wewnątrz. Co powinno poprzedzić raport S?","kind":"mc","opts":["Przeliczenie średnicy na jedno konkretne MIC","Test cefoksytynowy zamiast oceny strefy","Zignorowanie kolonii przy dużej średnicy","Weryfikacja według algorytmu enterokoków, z uwzględnieniem wyglądu strefy","Raport S po skróceniu czasu obserwacji"],"key":3,"model":"Cechy krawędzi i kolonie mogą wskazywać oporność mimo pozornie wystarczającej średnicy. Należy uwzględnić ograniczenia wyniku i odpowiedni test potwierdzający.","trap":"Taką pułapkę opisano zwłaszcza dla VanB."},{"id":"mc-054","mod":"D","topic":"Diagnostyka glikopeptydów","level":4,"ref":"W 34, 39","prompt":"Test wykazuje wysokopoziomową oporność na gentamycynę u enterokoka. Co wynika z tego badania?","kind":"mc","opts":["Streptomycyna zawsze jest oporna z tego samego mechanizmu","Gentamycyna powinna być oceniana jako skuteczna w monoterapii","Każdy wynik oznacza VanB","Przewidywana synergia połączenia z gentamycyną jest utracona, streptomycyna wymaga odrębnej oceny","Wysoki poziom oporności dotyczy wszystkich glikopeptydów"],"key":3,"model":"HLGR dotyczy gentamycyny i przewidywanej synergii z lekiem ścianowym. HLSR ocenia się odrębnie, ponieważ mechanizmy mogą się różnić.","trap":"Badanie wysokopoziomowe dotyczy synergii, a nie samodzielnej terapii aminoglikozydem."},{"id":"mc-055","mod":"D","topic":"Diagnostyka glikopeptydów","level":4,"ref":"W 35–36","prompt":"Rutynowe MIC wankomycyny S. aureus leży w zakresie S, lecz odrębna analiza wykazuje mniejszościową subpopulację o obniżonej wrażliwości. Najtrafniejsze pojęcie to?","kind":"mc","opts":["MRSA jako wniosek z tych danych","VRSA","Jednorodny VISA","hVISA","VanC"],"key":3,"model":"hVISA ujawnia się w profilu populacji, mimo że standardowy MIC może być w zakresie S. VISA obejmuje obniżenie wrażliwości widoczne w MIC izolatu.","trap":"Mała subpopulacja może zostać przeoczona w standardowym pomiarze."},{"id":"mc-056","mod":"D","topic":"Diagnostyka glikopeptydów","level":4,"ref":"W 35–36","prompt":"Co najlepiej odróżnia klasyczny VISA od typowego VRSA?","kind":"mc","opts":["W VISA istotne jest pogrubienie i przebudowa ściany, VRSA często wiąże się z vanA","W obu jedynym mechanizmem jest mecC","Oba rozpoznaje się równoważnie metodą krążkową","W VRSA działa jedynie pompa Mef, a w VISA NDM","VISA zawsze wykazuje D-Ala-D-Ser, VRSA utratę OprD"],"key":0,"model":"VISA/hVISA często działają przez zmienioną ścianę i zatrzymywanie leku. Wysoce oporny VRSA często ma mechanizm związany z VanA, który zmienia prekursor.","trap":"Fenotypy wymagają innych dowodów laboratoryjnych."},{"id":"mc-057","mod":"D","topic":"Diagnostyka glikopeptydów","level":4,"ref":"W 36, Ć 9, 11","prompt":"Dla S. aureus MIC wankomycyny wynosi 4 mg/l. Jak pogodzić oznaczenie VISA w nomenklaturze CDC/CLSI z klasyfikacją EUCAST podaną dla S ≤ 2 i R > 2?","kind":"mc","opts":["S w EUCAST, ponieważ VISA nie jest VRSA","I w obu systemach","Fenotyp VISA w nomenklaturze CDC/CLSI, kategoria R w podanej tabeli EUCAST","R wyłącznie w CDC i S w EUCAST","ATU w EUCAST wynikające z nazwy VISA"],"key":2,"model":"Te systemy nadają rozbieżne etykiety, ponieważ odpowiadają na różnie zdefiniowane pytania. Nie należy przenosić litery I między standardami.","trap":"MIC liczbowo pozostaje takie samo."},{"id":"mc-058","mod":"E","topic":"30S","level":2,"ref":"W 37–39, Ć 30","prompt":"Która właściwość najlepiej odróżnia aminoglikozydy od typowych tetracyklin?","kind":"mc","opts":["Tetracykliny acylują PBP","Aminoglikozydy działają przez hamowanie podjednostki β RNA-polimerazy","Aminoglikozydy blokują DHFR","Aminoglikozydy zaburzają wierność odczytu mRNA i są zwykle bakteriobójcze","Tetracykliny wiążą wyłącznie centrum 50S"],"key":3,"model":"Obie grupy działają na 30S. Tetracykliny blokują przyłączanie aminoacylo-tRNA, a aminoglikozydy zaburzają odczyt i działają bakteriobójczo.","trap":"Wspólna podjednostka nie przewiduje identycznego efektu."},{"id":"mc-059","mod":"E","topic":"30S","level":3,"ref":"W 38–39, Ć 30","prompt":"Jak wyjaśnić typowy brak aktywności aminoglikozydów wobec ścisłych beztlenowców?","kind":"mc","opts":["Brak podjednostki 30S","Ograniczone wnikanie zależne od warunków energetycznych transportu","Konieczność wiązania lipidów A","Nieuchronna produkcja CAT przez każdy gatunek","Tylko całkowita nieobecność PBP"],"key":1,"model":"Transport aminoglikozydów jest związany z potencjałem błonowym i wydajnym metabolizmem oddechowym. Rybosom pozostaje obecny.","trap":"Oporność naturalna może wynikać z dostępu do zachowanego celu."},{"id":"mc-060","mod":"E","topic":"30S","level":3,"ref":"W 39, 48","prompt":"Które zestawienie odróżnia AME od metylazy ArmA?","kind":"mc","opts":["AME i ArmA są transporterami błonowymi","Oba białka hydrolizują β-laktamy","AME modyfikuje PBP, ArmA rozkłada lek","AME modyfikuje lek, ArmA modyfikuje 16S rRNA","AME metyluje 23S rRNA, ArmA usuwa poryny"],"key":3,"model":"AME obejmują m.in. acetylotransferazy, fosfotransferazy i nukleotydylotransferazy. ArmA zmienia miejsce docelowe aminoglikozydów.","trap":"Sam fakt, że działa enzym, nie mówi, czy zmieniono lek."},{"id":"mc-061","mod":"E","topic":"30S","level":4,"ref":"W 38–39, 43, 48","prompt":"Który zestaw poprawnie wiąże mechanizmy z opornością na tetracykliny?","kind":"mc","opts":["Tet(M) – metylacja 23S, Tet(K) – hydroliza leku, Tet(X) – zmiana PBP","Tet(M) – ochrona rybosomu, Tet(K) – efflux, Tet(X) – modyfikacja leku","Tet(M) – efflux, Tet(K) – ochrona rybosomu, Tet(X) – brak celu","Tet(M) – fosforylacja leku, Tet(K) – 16S metylacja, Tet(X) – efflux","Wszystkie trzy to białka ochrony rybosomu"],"key":1,"model":"Tet(M)/Tet(O) osłaniają rybosom, Tet(K)/Tet(L) są przykładami pomp, a Tet(X) enzymatycznie unieczynnia tetracykliny, również tygecyklinę.","trap":"Tygecyklina może pokonać część mechanizmów typowych dla starszych tetracyklin."},{"id":"mc-062","mod":"E","topic":"50S i MLSB","level":2,"ref":"W 40–42, Ć 23–26","prompt":"Który zestaw odpowiada skrótowi MLSB?","kind":"mc","opts":["Makrolidy, linezolid, streptograminy A","Makrolidy, lipoglikopeptydy, sulfonamidy","Makrolidy, linkozamidy, streptograminy B","Metronidazol, linkozamidy, streptomycyna","Mupirocyna, linezolid, β-laktamy"],"key":2,"model":"Człony skrótu dotyczą trzech grup o nakładających się rejonach wiązania na 50S. Część B ma znaczenie.","trap":"Linezolid także działa na 50S, lecz nie należy do skrótu."},{"id":"mc-063","mod":"E","topic":"50S i MLSB","level":3,"ref":"W 41–42, Ć 23–26","prompt":"Erytromycyna R, klindamycyna w izolacji pozornie S, strefa klindamycyny spłaszczona od strony erytromycyny. Co rozpoznajesz?","kind":"mc","opts":["HLGR","iMLSB z indukowaną zmianą 23S rRNA","Karbapenemazę klasy B","Fenotyp M z niezmienioną strefą","cMLSB na podstawie dwóch symetrycznych stref S"],"key":1,"model":"Erytromycyna może indukować ekspresję Erm. Spłaszczenie strefy klindamycyny jest podstawą do interpretacji indukowanej oporności, a raport klindamycyny wymaga reguły R dla tej sytuacji.","trap":"Wynik klindamycyny ocenianej w izolacji może wprowadzić w błąd."},{"id":"mc-064","mod":"E","topic":"50S i MLSB","level":4,"ref":"W 41–42, Ć 23–25","prompt":"Przy profilu erytromycyna R i klindamycyna S D-test jest ujemny. Co uzasadniają te dane?","kind":"mc","opts":["Pewność obecności ermB","Profil zgodny z M/MSB zależnie od gatunku, bez identyfikacji konkretnego genu","Pewność obecności mef u każdego gronkowca","Fenotyp L jako jedyne możliwe wyjaśnienie","Konieczność raportowania klindamycyny R jako iMLSB"],"key":1,"model":"Ujemny D-test wspiera oddzielenie oporności na makrolidy od indukowanej oporności na klindamycynę. Genotypu nie można przypisać samym kształtem strefy.","trap":"Mef i Msr to różne mechanizmy."},{"id":"mc-065","mod":"E","topic":"50S i MLSB","level":4,"ref":"W 41, 43, 48, Ć 25","prompt":"Jak odróżniasz Mef od Msr w świetle badań białek ABC-F?","kind":"mc","opts":["Mef jest transporterem, Msr z rodziny ABC-F chroni rybosom","Mef modyfikuje D-Ala-D-Ala, Msr hydrolizuje linkozamidy","Oba są identycznymi β-laktamazami","Oba są klasycznymi transporterami błonowymi typu MFS","Mef chroni rybosom, a Msr jest poryną błony zewnętrznej"],"key":0,"model":"Określenie Msr jako pompy jest historycznym uproszczeniem. Białka ABC-F działają na rybosomie, w odróżnieniu od transbłonowych transporterów Mef.","trap":"Podobny fenotyp testowy nie implikuje tej samej biochemii."},{"id":"mc-066","mod":"E","topic":"50S i MLSB","level":4,"ref":"W 41–42, Ć 24–25","prompt":"Erytromycyna S, klindamycyna R. Która interpretacja jest najbardziej uzasadniona?","kind":"mc","opts":["Typowy iMLSB definiowany dodatnim testem D przy erytromycynie R","Fenotyp M makrolidooporny","Wzorzec fenotypu L lub problem pomiarowy do zweryfikowania","cMLSB przy obu lekach R","Wrażliwość na klindamycynę wynikająca z erytromycyny S"],"key":2,"model":"Fenotyp L jest izolowaną opornością na linkozamidy. Możliwe jest m.in. ich enzymatyczne unieczynnienie, które wymaga odrębnego potwierdzenia, jeśli wskazane.","trap":"Nie diagnozuj iMLSB z odwrotnego zestawu wyników."},{"id":"mc-067","mod":"E","topic":"50S i MLSB","level":3,"ref":"W 40, 43, 48","prompt":"Które zestawienie mechanizmu leku i oporności jest poprawne?","kind":"mc","opts":["Linezolid wiąże lipid A, a Cfr uszkadza błonę","Linezolid zaburza inicjację translacji, a zmiany 23S rRNA mogą osłabiać jego wiązanie","Linezolid blokuje 30S, a VanA hydrolizuje lek","Chloramfenikol blokuje PBP, a CAT modyfikuje wyłącznie ścianę","Tedizolid blokuje gyrazę, a OptrA hydrolizuje cząsteczkę"],"key":1,"model":"Oksazolidynony działają w 50S. Oporność może obejmować zmiany 23S, metylację Cfr lub ochronę rybosomu przez OptrA/PoxtA.","trap":"Wspólne miejsce peptydylotransferazy wyjaśnia nakładanie profili."},{"id":"mc-068","mod":"E","topic":"50S i MLSB","level":4,"ref":"W 43, 48","prompt":"Który mechanizm może powiązać oporność na chloramfenikol i linezolid poprzez zmianę wspólnego rejonu wiązania?","kind":"mc","opts":["Hydroliza pierścienia przez KPC","Metylacja 23S rRNA przez Cfr","Osłona gyrazy przez Qnr","Zmiana lipidów A przez Mcr","Acetylacja chloramfenikolu przez CAT"],"key":1,"model":"Cfr modyfikuje okolice centrum peptydylotransferazy, co może wpływać na kilka grup. CAT działa na cząsteczkę chloramfenikolu i sam nie wyjaśnia oporności na linezolid.","trap":"Modyfikacja leku i modyfikacja celu mogą dotyczyć tego samego antybiotyku."},{"id":"mc-069","mod":"E","topic":"50S i MLSB","level":3,"ref":"W 40–41, Ć 30","prompt":"Które przyporządkowanie pozostaje poprawne mimo nakładania się miejsc wiązania wielu inhibitorów translacji?","kind":"mc","opts":["Chloramfenikol i tygecyklina – ten sam cel w 50S","Makrolidy 14- i 15-członowe – wyłącznie podjednostka 30S","Mupirocyna i klindamycyna – ta sama syntetaza izoleucylo-tRNA","Chinuprystyna i dalfoprystyna – dwa synergistyczne składniki streptogramin działające na 50S","Telitromycyna – typowa cefalosporyna IV generacji"],"key":3,"model":"Dwa składniki streptogramin oddziałują w sąsiednich miejscach 50S. Mupirocyna ma inny cel, choć także zaburza syntezę białek.","trap":"Inhibitor syntezy białka nie zawsze wiąże się z rybosomem."},{"id":"mc-070","mod":"F","topic":"DNA i RNA","level":3,"ref":"W 44–46, 48, Ć 30","prompt":"Które połączenie wyjaśnia działanie fluorochinolonów?","kind":"mc","opts":["Oszczędzenie gyrazy i zahamowanie DHFR","Kowalencyjna modyfikacja lipidów A","Wiązanie podjednostki β RNA-polimerazy","Zablokowanie miejsca P rybosomu 50S","Stabilizacja kompleksu topoizomerazy z przeciętym DNA, z udziałem gyrazy lub topoizomerazy IV"],"key":4,"model":"Fluorochinolony zaburzają cykl cięcia i ponownego łączenia DNA przez topoizomerazy. Ryfampicyna działa na polimerazę RNA.","trap":"Obie grupy wpływają na kwasy nukleinowe za pośrednictwem innych enzymów."},{"id":"mc-071","mod":"F","topic":"DNA i RNA","level":4,"ref":"W 45–46, 48","prompt":"Które stwierdzenie o pierwszym celu fluorochinolonów jest najlepiej uzasadnione?","kind":"mc","opts":["Zależy od gatunku i leku, z typowymi tendencjami dla gyrazy i topoizomerazy IV","Wyeliminowanie jednej poryny pozwala ustalić pierwszą mutację","Zawsze jest nim gyraza niezależnie od gatunku","Zawsze jest nim topoizomeraza IV u każdego Gram-dodatniego","Zależy wyłącznie od tego, czy lek został podany doustnie"],"key":0,"model":"Często gyraza ma pierwszeństwo u Gram-ujemnych, a topoizomeraza IV u niektórych Gram-dodatnich. Różne fluorochinolony mogą zmieniać ten układ.","trap":"Tendencji dydaktycznej nie należy traktować jak reguły uniwersalnej."},{"id":"mc-072","mod":"F","topic":"DNA i RNA","level":3,"ref":"W 45, 48","prompt":"Jaki mechanizm opisuje Qnr?","kind":"mc","opts":["Metylację 16S rRNA","Wyrzut z udziałem pompy błonowej","Rozkład antybiotyku przez zmianę pH","Acetylację cyprofloksacyny","Ochronę celu topoizomerazowego"],"key":4,"model":"Qnr chroni cel. AAC(6′)-Ib-cr może modyfikować niektóre fluorochinolony, a QepA jest przykładem effluxu.","trap":"Mechanizmy PMQR mogą mieć podobny efekt liczbowy i różną biochemię."},{"id":"mc-073","mod":"F","topic":"DNA i RNA","level":4,"ref":"W 45, 48","prompt":"Wykryto mechanizm PMQR, ale MIC nadal należy do S. Jaki wniosek jest prawidłowy?","kind":"mc","opts":["Każdy mechanizm PMQR oznacza R niezależnie od przypisów","S dowodzi braku wszystkich mechanizmów","Wykrywalny mechanizm może zwiększyć MIC bez przekroczenia granicy klinicznej","ECOFF z definicji jest równy progowi S","MIC musi być błędne, jeśli wykryto gen"],"key":2,"model":"Genotyp, położenie względem rozkładu dzikiego i kategoria kliniczna to różne poziomy oceny. Niski poziom oporności nie wymusza R w każdej parze.","trap":"Pojęcie S nie jest synonimem typu dzikiego."},{"id":"mc-074","mod":"F","topic":"DNA i RNA","level":3,"ref":"W 47–48, Ć 30","prompt":"Który układ opisuje główny mechanizm działania ryfampicyny i częsty mechanizm oporności?","kind":"mc","opts":["Gyraza i ochrona przez Qnr","Rybosom 30S i modyfikacja przez CAT","Podjednostka β polimerazy RNA i zmiana związana z rpoB","DHPS i zmiana związana z dfr","Lipid A i D-Ala-D-Lac"],"key":2,"model":"Ryfampicyna hamuje bakteryjną polimerazę RNA zależną od DNA. Zmiany RpoB mogą ograniczać wiązanie. Wykład przekrojowo wymienia również enzymy Arr.","trap":"Najczęstszy mechanizm nie wyklucza innych mechanizmów."},{"id":"mc-075","mod":"F","topic":"Foliany i błona","level":3,"ref":"W 47–48, Ć 30","prompt":"Które zestawienie prawidłowo opisuje działanie kotrimoksazolu?","kind":"mc","opts":["Sulfametoksazol zmienia lipid A, a trimetoprim PBP","Sulfametoksazol hamuje DHFR, a trimetoprim DHPS","Oba blokują tę samą gyrazę","Sulfametoksazol hamuje DHPS, a trimetoprim DHFR","Trimetoprim hamuje DHPS, a sulfametoksazol peptydylotransferazę"],"key":3,"model":"Połączenie daje sekwencyjną blokadę szlaku folianów. Geny sul i dfr mogą kodować niewrażliwe wersje odpowiednich enzymów.","trap":"Nazwy dwóch enzymów różnią się jednym członem."},{"id":"mc-076","mod":"F","topic":"Foliany i błona","level":4,"ref":"W 47–48, 54, Ć 30","prompt":"Kolistyna wiąże się słabiej po działaniu transferazy Mcr. Co zostało bezpośrednio zmienione?","kind":"mc","opts":["Cząsteczka kolistyny przez hydrolizę","Podjednostka β polimerazy RNA","Estry makrolidu w centrum rybosomu","Lipid A, czyli cel w osłonie bakterii","Wiązania D-Ala-D-Ala w ścianie"],"key":3,"model":"Mcr modyfikuje osłonę i osłabia oddziaływanie kationowej kolistyny z lipidem A. W klasyfikacji wykładu to zmiana celu, mimo że reakcję katalizuje enzym.","trap":"Pytaj o modyfikowaną cząsteczkę."},{"id":"mc-077","mod":"F","topic":"Foliany i błona","level":4,"ref":"W 47–48, 55","prompt":"Co ma wspólnego modyfikacja lipidu A zależna od Mcr ze zmianami zaburzającymi wiązanie glikopeptydów?","kind":"mc","opts":["W obu zmienia się cel lub struktura wiązana przez lek","W obu powstaje PBP2a","Oba procesy zmieniają 23S rRNA","W obu działa ta sama pompa Mef","Oba procesy przecinają pierścień β-laktamowy"],"key":0,"model":"Każdy mechanizm zmienia inną strukturę bakteryjną, ale w obu lek wiąże się gorzej bez jego bezpośredniego chemicznego inaktywowania.","trap":"Podobna kategoria funkcjonalna może obejmować bardzo różne cząsteczki."},{"id":"mc-078","mod":"F","topic":"Pozostałe leki","level":2,"ref":"Ć 30","prompt":"Która para lek–cel jest poprawna?","kind":"mc","opts":["Metronidazol – PBP2a","Daptomycyna – podjednostka 30S","Nitrofurantoina – wyłącznie DHPS","Mupirocyna – topoizomeraza IV","Fosfomycyna – wczesny etap syntezy peptydoglikanu"],"key":4,"model":"Fosfomycyna działa wcześnie w szlaku ściany, daptomycyna na błonę, metronidazol przez reaktywne metabolity, a mupirocyna na syntetazę izoleucylo-tRNA.","trap":"Pojęcie „antybiotyk ścianowy” obejmuje więcej niż β-laktamy."},{"id":"mc-079","mod":"F","topic":"Pozostałe leki","level":3,"ref":"Ć 30","prompt":"Co łączy metronidazol i nitrofurantoinę na poziomie opisu ich działania z ćwiczeń?","kind":"mc","opts":["Oba działają przez wyłączne, bezpośrednie hamowanie PBP","Oba hamują wyłącznie reduktazę dihydrofolianową","Reaktywne produkty mogą uszkadzać składniki komórki, w tym DNA","Mają identyczne spektrum wobec beztlenowców","Są inhibitorami karbapenemaz"],"key":2,"model":"Czynne produkty redukcji odpowiadają za uszkodzenia struktur komórkowych, ale aktywacja, spektrum i zastosowania leków się różnią.","trap":"Podobny efekt na DNA nie oznacza zamienności leków."},{"id":"mc-080","mod":"G","topic":"Historia i epidemiologia","level":2,"ref":"W 2–5","prompt":"Które zdanie odpowiada głównej tezie historycznej wykładu?","kind":"mc","opts":["Oporność naturalna jest skutkiem wyłącznie terapii szpitalnej","Każda klasa leku wchodziła do praktyki przed pierwszym wykryciem oporności","Pierwsze mechanizmy miały wyłącznie charakter effluxu","Oporność pojawiła się dopiero po wprowadzeniu imipenemu","Determinanty oporności istniały przed powszechnym lecznictwem antybiotykowym"],"key":4,"model":"Oporność jest starsza od medycyny antybiotykowej. Rozpowszechnienie leków zmieniło presję selekcyjną i kliniczną widoczność zjawiska.","trap":"Data opisu mechanizmu nie jest datą jego powstania."},{"id":"mc-081","mod":"G","topic":"Historia i epidemiologia","level":3,"ref":"W 2","prompt":"Jak poprawnie rozróżnić miary attributable i associated w badaniu Global Burden of AMR za 2019 r.?","kind":"mc","opts":["Obie liczby są prostą liczbą zgonów z potwierdzonymi posiewami","Obie używają tylko hipotetycznego braku zakażenia","Associated oznacza wyłącznie wszystkie zgony po zastosowaniu właściwego leku","Attributable porównuje z brakiem zakażenia, a associated z zakażeniem wrażliwym","Pierwsza miara porównuje z zakażeniem szczepem wrażliwym, druga z brakiem zakażenia"],"key":4,"model":"W 2019 r. oszacowano ok. 1,27 mln zgonów przypisywanych oporności i ok. 4,95 mln związanych z opornością. Każda liczba opiera się na innym kontrfaktycznym porównaniu.","trap":"Miara associated ma szerszą interpretację i nie oznacza wyłącznie przypadkowej koincydencji."},{"id":"mc-082","mod":"G","topic":"Historia i epidemiologia","level":4,"ref":"W 2","prompt":"Szacunek EARS-Net ma niskie pokrycie populacji, a w części izolatów nie oznaczono leku. Co najbardziej ogranicza wnioskowanie?","kind":"mc","opts":["Jednostka na 100 tys. usuwa skutki niepełnego nadzoru","Każda zmiana roczna musi wynikać z błędu metody MIC","Każdy nieoznaczony izolat na pewno był wrażliwy","Reprezentatywność i kompletność danych utrudniają proste uogólnienie na populację","Kategorii R w ogóle nie da się zdefiniować"],"key":3,"model":"Częstotliwość na 100 tys. ułatwia porównania, ale nie rozwiązuje problemu pokrycia i selekcji próby.","trap":"Duże różnice liczbowe nie gwarantują istotności statystycznej."},{"id":"mc-083","mod":"G","topic":"Historia i epidemiologia","level":2,"ref":"W 3–5","prompt":"Które wydarzenie dotyczy mobilnej oporności na kolistynę opisywanej w połowie lat 2010?","kind":"mc","opts":["Początek stosowania penicyliny","Opis SHV-2","Doniesienie o mcr-1","Pierwsze doniesienie o MRSA","Identyfikacja BlaZ jako PBP2a"],"key":2,"model":"Mcr-1 wiąże się z modyfikacją lipidu A i mobilnym determinantem oporności. SHV-2 dotyczy historii ESBL.","trap":"Zestawiaj rok z klasą leku i mechanizmem."},{"id":"mc-084","mod":"G","topic":"Historia i epidemiologia","level":3,"ref":"W 3–5","prompt":"Dlaczego daty wprowadzenia wankomycyny i pierwszego opisu MRSA na slajdach mogą się różnić?","kind":"mc","opts":["Rok zależy od jednostki użytej do wyrażenia MIC","Pierwszy opis oznacza zawsze to samo co rejestracja lekowa","Powstanie oporności i jej publikacja zawsze mają tę samą datę","Wankomycyna została wprowadzona po pierwszym opisie mcr-1","Materiały mieszają daty dopuszczenia, upowszechnienia i sprawozdań, a zdarzenie trzeba nazwać precyzyjnie"],"key":4,"model":"W materiałach pojawiają się różne lata dla wankomycyny i MRSA. Przywołując datę należy wskazać zdarzenie i źródło, np. publikację Jevons z 1961 r.","trap":"Daty na osi wymagają sprawdzenia podpisu i tabeli."},{"id":"mc-085","mod":"G","topic":"Nabywanie i klasyfikacja","level":3,"ref":"W 50–51","prompt":"Jeden mechanizm Erm zmienia wrażliwość na trzy grupy. Jak to sklasyfikujesz?","kind":"mc","opts":["Wyłącznie tolerancja","Brak możliwości selekcji","PCR wielokrotny","Oporność krzyżowa","Współoporność z definicji wielu niezależnych genów"],"key":3,"model":"Oporność krzyżowa wynika ze wspólnego mechanizmu. Współoporność wiąże kilka odrębnych determinant, a ko-selekcja opisuje utrwalanie powiązanych cech pod presją.","trap":"Liczba grup leków nie mówi, ile mechanizmów działa."},{"id":"mc-086","mod":"G","topic":"Nabywanie i klasyfikacja","level":4,"ref":"W 50–51","prompt":"Dwa odrębne geny leżą na tym samym elemencie genetycznym. Ekspozycja dotyczy tylko jednego leku, ale rośnie częstość obu genów. Który zestaw pojęć jest właściwy?","kind":"mc","opts":["Zjawisko wyklucza sprzężenie genów","Współoporność opisuje układ determinant, ko-selekcja opisuje zmianę ich częstości","Presja zawsze usuwa drugi, niewykorzystywany gen","Ko-selekcja oznacza powstanie wspólnego miejsca działania obu leków","Oporność krzyżowa jest jedynym właściwym pojęciem"],"key":1,"model":"Selekcja może zwiększać częstość całego powiązanego elementu. To inna sytuacja niż wspólny mechanizm działający wobec obu leków.","trap":"Cecha struktury genetycznej i proces populacyjny to różne opisy."},{"id":"mc-087","mod":"G","topic":"Nabywanie i klasyfikacja","level":3,"ref":"W 50, 53–54","prompt":"Który zestaw dobrze rozróżnia źródło nabytej oporności i przenoszenie cechy?","kind":"mc","opts":["Zmiana celu może wynikać z mutacji, a gotową determinantę można nabyć przez HGT","Każda oporność nabyta jest chromosomalna od początku","HGT oznacza przekazywanie wyłącznie od komórki macierzystej potomnym","Plazmidy są białkami zmieniającymi miejsce docelowe","Integron jest z definicji samodzielnie przenoszącym się plazmidem"],"key":0,"model":"HGT to transfer poza dziedziczeniem pionowym. Zarówno mutacje, jak i nabyte determinanty mogą potem szerzyć się klonalnie.","trap":"Integron przechwytuje kasety, a jego mobilność może zależeć od innych elementów."},{"id":"mc-088","mod":"G","topic":"Nabywanie i klasyfikacja","level":4,"ref":"W 53–55","prompt":"Dlaczego na wykładzie metylazę Erm zaliczono do zmiany miejsca docelowego, mimo że Erm jest enzymem?","kind":"mc","opts":["Nazwa mechanizmu zależy wyłącznie od lokalizacji jego genu","Erm działa w osłonie zewnętrznej jako poryna","Erm zmienia 23S rRNA, podczas gdy lek pozostaje chemicznie niezmieniony","Erm jest białkiem nieaktywnym katalitycznie","Makrolid jest hydrolizowany, ale tylko w rybosomie"],"key":2,"model":"W tej klasyfikacji termin „enzymatyczna” odnosi się do bezpośredniego unieczynniania leku. W szerszym języku można powiedzieć, że metylacja celu także jest procesem katalizowanym przez enzym.","trap":"Nazwij kryterium klasyfikacji w odpowiedzi."},{"id":"mc-089","mod":"G","topic":"Nabywanie i klasyfikacja","level":4,"ref":"W 55","prompt":"MIC szczepu bez zmian, ale cała populacja ginie wolniej po ekspozycji. Który termin opisuje ten przypadek?","kind":"mc","opts":["Tolerancja","ECOFF","Persystencja z definicji wyłącznie całej populacji","Współoporność","Oporność nabyta definiowana wzrostem MIC"],"key":0,"model":"Tolerancja dotyczy dynamiki zabijania populacji bez koniecznego wzrostu MIC. Persystencja opisuje przede wszystkim wolniej ginącą subpopulację.","trap":"Miarą jest czas zabijania, a nie tylko punkt hamowania wzrostu."},{"id":"mc-090","mod":"G","topic":"Nabywanie i klasyfikacja","level":4,"ref":"W 55","prompt":"Krzywa przeżycia wykazuje szybki początkowy spadek, a potem ogon wolno ginących komórek. MIC po odroście nie wzrasta. Co najlepiej opisuje wynik?","kind":"mc","opts":["Persystencja mniejszościowej subpopulacji","MDR na podstawie dwóch faz krzywej","PDR","Heterooporność wykazana we wszystkich komórkach","CRAB"],"key":0,"model":"Dwufazowy przebieg ze stabilnym MIC pasuje do przejściowej persystencji. Heterooporność odnosi się do współistnienia odmiennie wrażliwych subpopulacji i wymaga osobnych danych.","trap":"Ogon krzywej sam nie dowodzi stabilnej oporności."},{"id":"mc-091","mod":"G","topic":"MDR i typ dziki","level":3,"ref":"W 52","prompt":"Który układ spełnia definicję MDR z konsensusu Magiorakos, jeśli chodzi wyłącznie o nabytą niewrażliwość?","kind":"mc","opts":["Po jednym leku w dwóch kategoriach","Dowolny dodatni gen karbapenemazy bez danych o innych lekach","Trzy leki w jednej kategorii","Jeden lek w jednej kategorii i dwa oczekiwane fenotypy oporne","Po co najmniej jednym leku w trzech adekwatnych kategoriach"],"key":4,"model":"MDR liczy kategorie zawierające co najmniej jeden lek z nabytą niewrażliwością. Jedna kategoria nie staje się trzema, gdy zbadano w niej trzy leki.","trap":"Konsensus ma własne zasady doboru kategorii i historyczną terminologię."},{"id":"mc-092","mod":"G","topic":"MDR i typ dziki","level":4,"ref":"W 52","prompt":"Izolat spełnia warunek XDR, ale część adekwatnych leków w panelu nie została zbadana. Jak oceniasz PDR?","kind":"mc","opts":["Potwierdzone, gdy laboratorium poda jeden wynik R","PDR to odrębna nazwa mechanizmu karbapenemazy","Niepotwierdzone, bo PDR wymaga niewrażliwości na wszystkie leki we wszystkich właściwych kategoriach","Potwierdzone automatycznie po XDR","Nieistotne, bo XDR i PDR liczą wyłącznie kategorie z jednym zbadanym lekiem"],"key":2,"model":"XDR opisuje znaczne zawężenie aktywnych kategorii. PDR ma ostrzejszy warunek kompletności i nie powinno być wnioskowane z braków.","trap":"Nieoznaczony wynik nie oznacza niewrażliwości."},{"id":"mc-093","mod":"G","topic":"MDR i typ dziki","level":4,"ref":"W 52","prompt":"Co odróżnia DTR od samego oznaczenia MDR?","kind":"mc","opts":["DTR to fenotyp określany wyłącznie przez ECOFF","DTR jest równoważne PDR u każdego gatunku","DTR skupia się na utracie dostępnych opcji pierwszego wyboru w określonym zestawie leków","DTR wyjaśnia również konkretny gen oporności","DTR polega na zliczeniu dokładnie trzech grup"],"key":2,"model":"DTR opisuje trudność terapii wobec braku typowych opcji o korzystnym profilu. Definicje źródłowe zależą od populacji i zestawu leków.","trap":"Duża liczba wyników R i utrata leków pierwszego wyboru to inne wymiary."},{"id":"mc-094","mod":"G","topic":"MDR i typ dziki","level":4,"ref":"W 57, Ć 13, 16–17","prompt":"Czy populacja typu dzikiego może odpowiadać kategorii I albo oczekiwanemu fenotypowi opornemu?","kind":"mc","opts":["Nie, WT jest równoznaczne z S we wszystkich tabelach","Tak, WT opisuje brak fenotypowo wykrywalnego nabytego mechanizmu wobec danego leku","Tak, ale wyłącznie jeśli wykaże się nabyty gen","Tak, lecz dotyczy to jedynie glikopeptydów","Nie, ECOFF jest definicją standardowej ekspozycji"],"key":1,"model":"Kategoria kliniczna wynika z osobnych danych i progów. Gatunkowe bariery lub właściwości molekularne mogą cechować cały typ dziki.","trap":"To dwa wymiary oceny tej samej pary gatunek–lek."},{"id":"mc-095","mod":"G","topic":"MDR i typ dziki","level":4,"ref":"W 6, 57, Ć 17","prompt":"Panel raportuje K. pneumoniae jako S dla ampicyliny. Co ma najwyższy priorytet?","kind":"mc","opts":["Sprawdzenie identyfikacji i wyniku wobec oczekiwanego fenotypu","Uznanie izolatu za WT i na tej podstawie S","Automatyczne wydanie S na podstawie wyniku panelu","Zmiana jednostki MIC na mm","Potwierdzenie wyniku testem D"],"key":0,"model":"Oczekiwany fenotyp oporny służy walidacji wyniku. Taką sprzeczność trzeba wyjaśnić zgodnie z regułami laboratorium.","trap":"Kontrola biologicznej wiarygodności jest niezależna od odczytu aparatu."},{"id":"mc-096","mod":"A","topic":"Metody","level":3,"ref":"Ć 11","prompt":"W notatkach zapisano S. aureus ATCC 29213. Które przyporządkowanie szczepu kontrolnego jest typowe dla EUCAST?","kind":"mc","opts":["ATCC 27853 jest szczepem S. aureus do obu metod","ATCC 29213 jako rutynowy szczep odniesienia EUCAST z zakresami MIC i średnic dla określonych leków","ATCC 29213 wyłącznie do kalibracji stężeń w surowicy","Oba numery gronkowca można wymieniać bez sprawdzania tabel QC","ATCC 25922 jest szczepem S. aureus do MIC"],"key":1,"model":"Kontrole są przypisane metodzie oraz parom lek–organizm. ATCC 25922 oznacza E. coli, a ATCC 27853 P. aeruginosa.","trap":"Nazwy szczepów z listy na slajdzie nie oznaczają zamienności."},{"id":"mc-097","mod":"B","topic":"ESBL i AmpC","level":3,"ref":"W 11–12, 16","prompt":"Które stwierdzenie prawidłowo rozróżnia rozwój rodzin ESBL?","kind":"mc","opts":["Każda penicylinaza klasy A jest z definicji ESBL","Część ESBL TEM/SHV pochodzi od szerszych penicylinaz, a CTX-M ma odrębną historię pochodzenia","Nazwa OXA oznacza, że wszystkie warianty są karbapenemazami","Klasyfikacja Amblera powstała wyłącznie na podstawie roku opisu","Każdy CTX-M to przemianowany TEM-1"],"key":1,"model":"Kategoria ESBL opisuje własności substratowe. Punktowe zmiany TEM/SHV są jednym ze szlaków rozwoju, a pochodzenie CTX-M wiąże się z bakteryjnymi chromosomalnymi cefotaksymazami.","trap":"Historia jednej rodziny nie definiuje wszystkich ESBL."},{"id":"mc-098","mod":"C","topic":"Gronkowce i paciorkowce","level":4,"ref":"W 29","prompt":"Co mówi dodatni przesiew oksacylinowy w pneumokoku, jeśli strefa jest po stronie sugerującej zmniejszoną wrażliwość?","kind":"mc","opts":["Dowodzi obecności BlaZ","Wymaga dalszego odczytu według algorytmu, np. MIC odpowiedniego β-laktamu i wskazania","Zastępuje ocenę wskazania zapalenia opon","Każdy β-laktam automatycznie jest R","Potwierdza mecA jak w MRSA"],"key":1,"model":"Przesiew służy wykluczaniu określonej zmniejszonej wrażliwości albo wskazaniu dalszego badania. Konkretna kategoria wynika z reguł gatunkowych.","trap":"Nazwy leków przesiewowych nie przesądzają o tożsamości mechanizmu."},{"id":"mc-099","mod":"D","topic":"Glikopeptydy i van","level":3,"ref":"W 32–34","prompt":"Co poprawnie odróżnia kolonizację VRE od zakażenia VRE w interpretacji nadzoru?","kind":"mc","opts":["Ocena kolonizacji zależy wyłącznie od wyniku wrażliwości na teikoplaninę","Kolonizacja z definicji podnosi MIC u pacjenta do konkretnej wartości","Tylko zakażenie może mieć znaczenie dla transmisji","Wykrycie vanA w każdym materiale samo wystarcza do dowodu zakażenia","Kolonizacja może być istotna epidemiologicznie mimo braku objawów przypisywanych zakażeniu"],"key":4,"model":"Znaczenie dodatniego wyniku zależy od materiału i obrazu klinicznego. Kolonizacja zwiększa znaczenie nadzoru epidemiologicznego bez konieczności rozpoznania choroby.","trap":"Informacja o izolacie i rozpoznanie kliniczne odpowiadają na różne pytania."},{"id":"mc-100","mod":"E","topic":"50S i MLSB","level":4,"ref":"W 40–43","prompt":"Który mechanizm ochrony rybosomu wiąże się z opornością na oksazolidynony?","kind":"mc","opts":["Ubytek poryny OprD u gronkowca","Białka ABC-F OptrA lub PoxtA","Podstawienie D-Ala-D-Lac w 23S rRNA","Rozkład streptograminy przez metylazę VanA","Hydroliza linezolidu przez CAT"],"key":1,"model":"OptrA i PoxtA oddziałują na rybosom. Zmiana rRNA przez Cfr stanowi niezależną drogę, a CAT modyfikuje chloramfenikol.","trap":"Ochrona rybosomu różni się od chemicznej zmiany miejsca docelowego."},{"id":"mc-101","mod":"F","topic":"Foliany i błona","level":3,"ref":"W 47–48, 57, Ć 30","prompt":"Dlaczego brak typowego celu kolistyny wyjaśnia oczekiwany fenotyp oporny u bakterii Gram-dodatnich?","kind":"mc","opts":["Wszystkie mają zakażenie z vanB","Nie mają błony zewnętrznej z LPS i lipidem A będącym celem kolistyny","Kolistyna wiąże PBP2a wyłącznie po acylacji","Każda ma tę samą nabytą determinantę Mcr","Brakuje u nich rybosomu 50S"],"key":1,"model":"Brak struktury docelowej jest odrębnym mechanizmem od modyfikacji istniejącego lipidu A u niektórych bakterii Gram-ujemnych.","trap":"Oczekiwany fenotyp nie wymaga nabytego mechanizmu."},{"id":"mc-102","mod":"G","topic":"Nabywanie i klasyfikacja","level":3,"ref":"W 3, 50, 53","prompt":"Jak odróżnisz selekcję oporności od indukcji ekspresji?","kind":"mc","opts":["Indukcja oznacza koniecznie mutację, a selekcja metylację","Selekcja zmienia udział wariantów w populacji, indukcja zmienia wytwarzanie białka w komórce","Selekcja jest odwracalną zmianą 23S w jednej komórce, indukcja zmianą populacji","Oba terminy zawsze oznaczają transfer DNA","Różnica sprowadza się wyłącznie do tego, jaki gatunek zbadano"],"key":1,"model":"Po selekcji zwiększa się udział wariantu, a po indukcji wzrasta aktywność określonego programu ekspresji. Te zjawiska mogą wystąpić równocześnie.","trap":"Wpływ leku na ekspresję nie oznacza, że lek nadał populacji nowy gen."},{"id":"open-001","mod":"A","topic":"Metody","level":3,"ref":"Ć 3–8, 11","prompt":"Od widocznej strefy do raportu. Wymień pięć decyzji, które trzeba podjąć, aby poprawnie zinterpretować oznaczenie dyfuzyjne nieznanego izolatu.","kind":"open","criteria":["Ustalić identyfikację oraz kontekst wskazania","Sprawdzić standard, wersję, warunki badania i kontrolę jakości","Odczytać pełną średnicę strefy i ewentualne cechy brzegu","Użyć odpowiedniego wiersza, zawartości krążka i przypisów","Ocenić ATU i zgodność z fenotypem przed raportowaniem"],"model":"Średnica jest obserwacją eksperymentalną. Gatunek i wskazanie kierują do odpowiedniego wiersza. Walidacja QC, uwzględnienie cech strefy i sprawdzenie oznaczeń specjalnych warunkują wiarygodność kategorii.","trap":"Pominięcie identyfikacji może zmienić wynik mimo idealnego pomiaru."},{"id":"open-002","mod":"A","topic":"Metody","level":3,"ref":"Ć 7, 11","prompt":"W płytce do oznaczania MIC z prawidłowej serii pojedynczych rozcieńczeń kontrola wzrostu bez leku jest przejrzysta. Wyjaśnij dlaczego nie wolno podać najniższego stężenia bez wzrostu.","kind":"open","criteria":["Brak wzrostu w kontroli unieważnia założenie o zdolności do wzrostu","Przejrzystości w dołkach nie można przypisać lekowi","Należy ustalić przyczynę i uzyskać ważne oznaczenie"],"model":"MIC zakłada możliwość obserwacji wzrostu w obecności odpowiednich warunków bez leku. Jeśli kontrola tego nie potwierdza, wszystkie przejrzyste dołki mogą mieć inne wyjaśnienie.","trap":"Najniższy dołek bez wzrostu daje MIC tylko w ważnym układzie kontrolnym."},{"id":"open-003","mod":"A","topic":"Metody","level":3,"ref":"Ć 5, 11–12","prompt":"Porównaj, co użytkownik uzyskuje z krążka, paska gradientowego, mikrorozcieńczeń i systemu automatycznego. Gdzie umieścisz EUCAST RAST i dRAST?","kind":"open","criteria":["Krążki dają średnicę, pasek oszacowanie MIC z elipsy","Mikrorozcieńczenia w bulionie są metodą referencyjną dla wielu par","System automatyczny zależy od zakresu i walidacji","EUCAST RAST to szybka metoda dyfuzyjna, a dRAST to odrębna automatyczna metoda oznaczania MIC z dodatniej hodowli krwi"],"model":"Odczyt w mm i oznaczenie w mg/l wymagają osobnych progów. EUCAST RAST używa średnicy, a warunki i progi różnią się od standardowego odczytu krążków. dRAST raportuje MIC. Systemy automatyczne różnią się techniką i zakresem.","trap":"Od właściwości aparatu zależy wynik ilościowy i sposób raportowania."},{"id":"open-004","mod":"A","topic":"EUCAST","level":4,"ref":"Ć 13–17, W 57","prompt":"Dla fikcyjnego gatunku ECOFF = 0,5 mg/l, S ≤ 1 mg/l, R > 4 mg/l. Izolat ma MIC 1 mg/l w ważnym badaniu. Wyjaśnij pozorną sprzeczność i ograniczenie wnioskowania.","kind":"open","criteria":["1 mg/l jest powyżej ECOFF","MIC wciąż mieści się w S","ECOFF i próg kliniczny opierają się na innych kryteriach","Z wyniku nie wynika identyfikacja konkretnego mechanizmu"],"model":"Wyższe MIC od ECOFF sugeruje fenotyp poza rozkładem dzikim. Kategoria S może mimo to obowiązywać na podstawie klinicznego progu i kontekstu. Wartości użyte w przykładzie są dydaktyczne.","trap":"NWT i R nie są synonimami."},{"id":"open-005","mod":"A","topic":"PK/PD","level":4,"ref":"Ć 6, 9–10","prompt":"Dwa leki mają tę samą wartość MIC wobec izolatu. Wyjaśnij dwa powody, dla których nie można z tego wywnioskować równoważności, i przypisz trzy wskaźniki PK/PD z ćwiczeń.","kind":"open","criteria":["Uwzględnić swoiste progi i wskazania","Uwzględnić ekspozycję w miejscu zakażenia","β-laktamy – fT > MIC","Aminoglikozydy – Cmax/MIC jako przykład","Wankomycyna – AUC/MIC"],"model":"Takie samo hamowanie wzrostu in vitro nie określa osiągniętej ekspozycji ani progu interpretacji. Przykładowe wskaźniki opisują czas wolnego stężenia ponad MIC, szczyt stężenia i całkowitą ekspozycję.","trap":"Równe MIC nie oznacza równych kategorii ani równych szans sukcesu."},{"id":"open-006","mod":"B","topic":"PBP i klasyfikacja","level":3,"ref":"W 9–12","prompt":"Odtwórz drogę od wiązania β-laktamu do uszkodzenia ściany. Wyjaśnij osobno, gdzie działają poryny, β-laktamazy i zmienione PBP.","kind":"open","criteria":["Lek musi osiągnąć przedział docelowy","Acylacja PBP ogranicza transpeptydację","Słabsze sieciowanie zaburza integralność ściany","Poryny zmieniają napływ, β-laktamazy hydrolizują lek, zmiana PBP ogranicza wiązanie"],"model":"Trzy mechanizmy odnoszą się do kolejnych etapów działania. Mniejsza penetracja i hydroliza zmniejszają pulę aktywnego leku, podczas gdy PBP o niższym powinowactwie zmniejsza działanie nawet wtedy, gdy cząsteczka dociera do celu.","trap":"Poryna nie rozkłada leku, a β-laktamaza nie naprawia ściany."},{"id":"open-007","mod":"B","topic":"ESBL i AmpC","level":4,"ref":"W 16–19, Ć 18–20","prompt":"Izolat z kompleksu E. cloacae ma zmieniający się profil cefalosporyn. Porównaj przejściową indukcję, derepresję i plazmidowe AmpC oraz uzasadnij, dlaczego jeden antybiogram nie ustala lokalizacji genu.","kind":"open","criteria":["Indukcja jest odwracalnym wzrostem ekspresji","Derepresja oznacza utrwaloną wysoką ekspresję","AmpC może być nabyte plazmidowo o różnej regulacji","Fenotyp zależy od ekspresji, dodatkowych mechanizmów i metody","Gatunek ukierunkowuje hipotezę"],"model":"Na wynik cefalosporyn mogą wpływać zarówno produkcja enzymu, jak i penetracja leku. Sam podobny wzorzec nie wyznacza źródła amplifikacji ekspresji ani lokalizacji genu.","trap":"Sama przynależność do rodzaju nie zastępuje identyfikacji gatunku."},{"id":"open-008","mod":"B","topic":"Inhibitory","level":4,"ref":"W 13–15, 20, Ć 29","prompt":"Porównaj mechanizm klawulanianu, awibaktamu i waborbaktamu. Wyjaśnij, dlaczego ranking inhibitorów bez podania enzymu nie ma sensu.","kind":"open","criteria":["Klawulanian jest β-laktamowym inaktywatorem mechanizmowym","Awibaktam jest odwracalnym DBO","Waborbaktam jest odwracalnym związkiem boronowym","Zakres zależy od klasy i wariantu enzymu","Samo hamowanie nie przesądza o wyniku kombinacji wobec izolatu"],"model":"Klawulanian konkuruje między hydrolizą i trwałą inaktywacją. Awibaktam odwracalnie karbamoiluje serynę, a waborbaktam tworzy odwracalny adukt z centrum aktywnym. Klasa B wymaga innego podejścia.","trap":"Wiązanie kowalencyjne może być odwracalne."},{"id":"open-009","mod":"B","topic":"Karbapenemazy","level":4,"ref":"W 20–22, Ć 21","prompt":"Wykryto oporność na karbapenem, immunochromatografia jest ujemna, a test hydrolizy dodatni. Zinterpretuj trzy wyniki i opisz, jakie rozstrzygnięcie nadal jest potrzebne.","kind":"open","criteria":["Antybiogram opisuje fenotyp lekowrażliwości","Test hydrolizy sugeruje aktywność karbapenemazy","Badanie antygenowe obejmuje określone cele i ma granice wykrywalności","Rozbieżność wymaga potwierdzenia odpowiednią metodą lub konsultacji referencyjnej"],"model":"Ujemny panel antygenowy nie zamyka rozpoznania, a aktywność hydrolityczna sama nie identyfikuje enzymu. Przy rozbieżności warto rozróżnić błąd pomiaru od detekcji wariantu spoza panelu.","trap":"Gen, białko, aktywność i kategoria kliniczna są odrębnymi pomiarami."},{"id":"open-010","mod":"B","topic":"Karbapenemazy","level":3,"ref":"W 20–22","prompt":"Zestaw Carba NP, CIM/mCIM, test immunochromatograficzny i PCR według tego, co wykrywają.","kind":"open","criteria":["Carba NP – aktywność hydrolizy przez zmianę pH","CIM/mCIM – inaktywacja karbapenemu oceniona po efekcie na organizm wskaźnikowy","Immunochromatografia – antygen enzymu","PCR – cel DNA danego panelu"],"model":"Metody fenotypowe służą ocenie aktywności, a pozostałe wskazują wybrane białka lub geny. Ujemny wynik ukierunkowanego panelu ogranicza się do jego zakresu.","trap":"Mały antybiogramowy obszar zahamowania nie identyfikuje białka."},{"id":"open-011","mod":"C","topic":"Pałeczki Gram-ujemne","level":4,"ref":"W 23–24","prompt":"Porównaj model oporności Enterobacterales po ubytku poryn, P. aeruginosa z ograniczoną penetracją i układem Mex oraz A. baumannii z oksacylinazą klasy D.","kind":"open","criteria":["Ubytek poryn zmniejsza napływ do przedziału docelowego","Układ Mex zwiększa aktywne usuwanie leku","Oksacylinaza chemicznie unieczynnia określone β-laktamy","Mechanizmy mogą współwystępować w jednym izolacie"],"model":"Każdy mechanizm opisuje inny punkt drogi cząsteczki. U niefermentujących wynik często odzwierciedla kilka barier, a samo określenie gatunku nie rozpoznaje enzymu.","trap":"Profil wielolekowy to wskazówka, a potwierdzenie wymaga odrębnych danych."},{"id":"open-012","mod":"C","topic":"Pałeczki Gram-ujemne","level":4,"ref":"W 25","prompt":"Wytłumacz różnicę między BLPAR, BLNAR i BLPACR u H. influenzae oraz ograniczenie pojedynczego testu na β-laktamazę.","kind":"open","criteria":["BLPAR – β-laktamaza i oporność na ampicylinę","BLNAR – oporność na ampicylinę przy ujemnym teście enzymu, zgodna ze zmianą PBP3","BLPACR – obecność β-laktamazy i oporność na amoksycylinę z klawulanianem, zwykle ze współistniejącą zmianą PBP3","Test enzymu nie mierzy powinowactwa PBP"],"model":"Ochrona cząsteczki inhibitorem działa na hydrolizę, a wariant celu może nadal być słabiej wiązany. Wyniki przesiewowe i AST trzeba czytać w odpowiednim algorytmie gatunkowym.","trap":"Ujemna nitrocefina nie jest automatycznym potwierdzeniem wrażliwości."},{"id":"open-013","mod":"C","topic":"Gronkowce i paciorkowce","level":4,"ref":"W 26–29, Ć 22","prompt":"Porównaj MSSA wytwarzającego BlaZ, MRSA i pneumokoka z mozaikowym PBP. Podaj dla każdego główny mechanizm oraz jedną konsekwencję interpretacyjną.","kind":"open","criteria":["BlaZ hydrolizuje lek i może dać penicylinową R u MSSA","MRSA wiąże się z PBP kodowanym przez mec, cefoksytyna służy wybranym regułom przesiewowym","Pneumokok ma zmienione PBP o niższym powinowactwie","Dla poszczególnych leków i wskazań obowiązują właściwe przypisy i wyjątki"],"model":"W pierwszym przypadku zmienia się cząsteczka, a w dwóch kolejnych cel. Reguła metycylinowa przewiduje wiele wyników u gronkowców, podczas gdy u pneumokoka znaczenie mają progi swoiste dla wskazania.","trap":"Słowo „oporny na penicylinę” bez gatunku jest mało informacyjne."},{"id":"open-014","mod":"D","topic":"Glikopeptydy i van","level":4,"ref":"W 31–34, 48, Ć 27","prompt":"Porównaj VanA, VanB i VanC według pochodzenia, końcówki prekursora i typowego profilu wankomycyna–teikoplanina.","kind":"open","criteria":["VanA nabyty, D-Ala-D-Lac, często R/R","VanB nabyty, D-Ala-D-Lac, wankomycyna zmiennie R i zwykle teikoplanina S","VanC chromosomalny, D-Ala-D-Ser, niska oporność na wankomycynę i zwykle teikoplanina S","Podać przykład gatunku VanC"],"model":"VanA jest często związany z elementem Tn1546. Fenotyp VanB może być trudny do rozpoznania. VanC występuje m.in. u E. gallinarum i E. casseliflavus.","trap":"Profil leków orientuje diagnostykę, ale sam nie identyfikuje genu."},{"id":"open-015","mod":"D","topic":"Diagnostyka glikopeptydów","level":4,"ref":"W 34–36, Ć 11, 27","prompt":"Dla dwóch raportów rozróżnij interpretację. E. faecium ma dużą strefę wokół wankomycyny z rozmytym brzegiem. S. aureus ma wyraźną, dużą strefę wokół tego samego leku.","kind":"open","criteria":["Enterokok – wygląd strefy może wskazywać oporność i wymaga sprawdzenia","Gronkowiec – metoda krążkowa nie jest właściwa","Gronkowiec – potrzebne zwalidowane MIC i odpowiednie progi","Reguły gatunkowe nie są przenośne"],"model":"U enterokoków jakość strefy jest ważnym elementem oceny. U gronkowców brak rozdzielczości metody krążkowej uniemożliwia nadanie kategorii na podstawie średnicy.","trap":"Tak samo wyglądająca strefa może mieć inną interpretację zależną od gatunku."},{"id":"open-016","mod":"D","topic":"Diagnostyka glikopeptydów","level":4,"ref":"W 35–36, 55","prompt":"Wyjaśnij, czym różnią się hVISA, VISA i VRSA i dlaczego „rozrost mniejszościowej subpopulacji” nie jest automatycznie persystencją.","kind":"open","criteria":["hVISA – subpopulacja o obniżonej wrażliwości przy możliwym MIC w S","VISA – podwyższony MIC i typowe zmiany ściany","VRSA – wysoki poziom oporności często związany z vanA","Persystencja dotyczy czasu zabijania bez utrwalonej zmiany MIC całej populacji"],"model":"hVISA opisuje heterogeniczność wrażliwości i może wymagać analizy profilu populacji. Persystencja opisuje kinetykę przeżycia. Ogólna obserwacja subpopulacji nie rozstrzyga, który fenomen badano.","trap":"Zawsze pytaj, czy mierzono wzrost w stężeniu, czy przeżycie w czasie."},{"id":"open-017","mod":"E","topic":"30S","level":4,"ref":"W 34, 38–39, 43","prompt":"Porównaj trzy powody nieskuteczności leków 30S. Użyj przykładów AME, ArmA i Tet(M), wskazując modyfikowany obiekt i typ reakcji.","kind":"open","criteria":["AME chemicznie modyfikuje aminoglikozyd","ArmA metyluje 16S rRNA","Tet(M) chroni rybosom przed tetracykliną","Wskazać różnicę między zmianą celu a ochroną celu"],"model":"Mechanizmy mogą ograniczać wiązanie przez zmianę leku, zmianę rybosomu lub odwracalne oddziaływanie ochronne. Dodatkowo penetracja i pompy stanowią inne osie oporności.","trap":"Sam termin „mechanizm rybosomalny” jest zbyt szeroki na pełną odpowiedź."},{"id":"open-018","mod":"E","topic":"50S i MLSB","level":4,"ref":"W 40–42, Ć 23–26","prompt":"Wyjaśnij znaczenie profili E R / CC R, E R / CC S z D+, E R / CC S z D− i E S / CC R. Jak daleko można wnioskować o genie?","kind":"open","criteria":["Dwa R są zgodne z cMLSB, ale nie identyfikują genu","D+ wspiera iMLSB i wymaga raportu CC R wg właściwej reguły","D− jest zgodny z M/MSB","E S / CC R sugeruje profil L albo błąd","Potwierdzenie genu wymaga odrębnego testu"],"model":"Uzasadnienie D+ powinno wskazywać efekt induktora i spłaszczenie strefy. Przy D− profil makrolidooporności jest odrębny od indukowanej oporności na klindamycynę.","trap":"Raport AST i dowód obecności konkretnego genu mają inny cel."},{"id":"open-019","mod":"E","topic":"50S i MLSB","level":3,"ref":"W 41–43, 48","prompt":"Porównaj EreA/B, enzymy Lin i Vgb, CAT oraz Cfr. Które działają na lek, a które na miejsce docelowe?","kind":"open","criteria":["EreA/B działają na makrolid","Lin i Vgb mogą unieczynniać odpowiednio linkozamidy i streptograminy B","CAT acetyluje chloramfenikol","Cfr modyfikuje 23S rRNA, a nie sam lek"],"model":"Esterazy nie są jedynym przykładem enzymatycznego unieczynniania leku w szerokiej grupie MLSB. W przypadku Cfr jedna zmiana celu może mieć skutki dla kilku grup leków.","trap":"Nie zakładaj, że wszystkie enzymy oporności katalizują ten sam typ reakcji."},{"id":"open-020","mod":"F","topic":"DNA i RNA","level":4,"ref":"W 45–46, 48","prompt":"Wyjaśnij cztery różne mechanizmy obniżonej wrażliwości na fluorochinolony i podaj dla każdego przykład z wykładu.","kind":"open","criteria":["Zmiana celu – QRDR w gyrazie lub topoizomerazie IV","Ochrona celu – Qnr","Chemiczna modyfikacja części leków – AAC(6′)-Ib-cr","Zmniejszanie stężenia – pompy np. QepA/NorA lub ograniczony napływ"],"model":"Zmieniony enzym może gorzej wiązać lek, chroniony enzym jest mniej dostępny, lek chemicznie zmieniony słabiej działa, a efektywnie usuwany nie osiąga wymaganego stężenia. Jeden wynik MIC może sumować kilka efektów.","trap":"PMQR to zbiorcza nazwa mechanizmów o różnych biochemicznych skutkach."},{"id":"open-021","mod":"F","topic":"Foliany i błona","level":4,"ref":"W 47–48, 54, Ć 30","prompt":"Porównaj mechanizmy oporności wynikające ze zmian RpoB, obecności sul/dfr i działania Mcr. Co zostaje zmienione w każdym przypadku?","kind":"open","criteria":["RpoB – cel ryfampicyny w RNA-polimerazie","sul/dfr – niewrażliwe wersje enzymów szlaku folianów","Mcr – lipid A i jego interakcja z kolistyną","Żaden z trzech opisanych mechanizmów nie wymaga bezpośredniej hydrolizy odpowiadającego leku"],"model":"Mutacja celu, zastąpienie enzymu czynnościowym odpowiednikiem oraz modyfikacja powierzchni to odrębne przypadki biochemiczne. Termin „enzymatyczny” trzeba odnieść do tego, co zostało zmienione.","trap":"RpoB może być najczęstszą przyczyną, ale Arr to odrębna droga unieczynnienia niektórych ryfamycyn."},{"id":"open-022","mod":"F","topic":"Pozostałe leki","level":3,"ref":"Ć 30, W 7","prompt":"Dopasuj cztery mechanizmy do fosfomycyny, daptomycyny, mupirocyny i metronidazolu. Dla pary leków zaburzających tę samą dużą funkcję komórki wyjaśnij, jak możesz mimo to odróżnić ich cel od innych leków w tej kategorii.","kind":"open","criteria":["Fosfomycyna – wczesny etap peptydoglikanu, odrębny od PBP","Daptomycyna – działanie na błonę, inna podstawa niż wiązanie LPS przez kolistynę","Mupirocyna – syntetaza izoleucylo-tRNA, poza 30S/50S","Metronidazol – reaktywne metabolity z uszkodzeniem DNA, inny mechanizm niż inhibicja topoizomeraz"],"model":"Cztery przykłady pokazują, że kategoria „ściana”, „błona”, „translacja” lub „DNA” jest początkiem klasyfikacji. Pełna odpowiedź podaje konkretny cel lub typ reakcji.","trap":"Nie utożsamiaj klasyfikacji wg funkcji z klasyfikacją molekularną."},{"id":"open-023","mod":"G","topic":"Historia i epidemiologia","level":4,"ref":"W 2–5","prompt":"Omów różnicę między datą publikacji, datą izolacji i datą wdrożenia leku. Użyj historii MRSA lub mcr-1 i podaj ograniczenie porównań z nadzorem epidemiologicznym.","kind":"open","criteria":["Odróżnić publikację od izolacji","Odróżnić obie daty od wdrożenia leku","Podać przykład z materiału z nazwanym typem zdarzenia","Wskazać wpływ pokrycia i metod nadzoru"],"model":"MRSA opisano w publikacji Jevons z 1961 r. Z kolei mcr-1 pojawił się w piśmiennictwie online w 2015 r., a wydanie czasopisma nosi rok 2016. Termin zgłoszenia ≠ moment powstania mechanizmu.","trap":"W osi czasu liczy się precyzyjny opis wydarzenia."},{"id":"open-024","mod":"G","topic":"Nabywanie i klasyfikacja","level":4,"ref":"W 50–55","prompt":"Scharakteryzuj trzy niezależne osie podziału oporności i zastosuj je do indukowanego MLSB u izolatu z nabytą determinantą.","kind":"open","criteria":["Pochodzenie – nabyte","Biochemia – zmiana celu, bez chemicznej inaktywacji leku","Ekspresja – indukowana","Wskazać zależność między Erm a 23S rRNA"],"model":"Na pierwszej osi pytamy skąd pochodzi determinant, na drugiej jaki etap blokuje, a na trzeciej kiedy działa. Oporność indukowana i nabyta mogą dotyczyć tego samego mechanizmu.","trap":"Metylaza jest enzymem, lecz jej substratem jest rRNA bakterii."},{"id":"open-025","mod":"G","topic":"Nabywanie i klasyfikacja","level":4,"ref":"W 55","prompt":"Zaproponuj minimalny zestaw obserwacji pozwalających odróżnić kliniczną oporność, tolerancję i persystencję, korzystając z opisu wykresów.","kind":"open","criteria":["MIC opisuje zdolność do wzrostu przy danym stężeniu","Krzywa przeżycia populacji opisuje dynamikę zabijania","Wolne zabijanie całej populacji sugeruje tolerancję","Dwufazowa krzywa i stabilny MIC mogą sugerować persystencję","Kategorię kliniczną odnieść do właściwych progów"],"model":"Sam MIC może nie wykryć opóźnionego zabijania. Heterooporność wymaga osobnego dowodu występowania subpopulacji o obniżonej wrażliwości, np. z wyższym MIC.","trap":"Zmiana tempa zabijania i zahamowania wzrostu to różne obserwacje."},{"id":"open-026","mod":"G","topic":"MDR i typ dziki","level":4,"ref":"W 52, 57","prompt":"Panel obejmuje trzy kategorie z przynajmniej jednym lekiem niewrażliwym, dwie kategorie niekompletnie ocenione oraz jeden fenotyp oczekiwany R. Jakie informacje podasz w podsumowaniu?","kind":"open","criteria":["MDR może być uzasadnione, jeśli trzy kategorie spełniają warunek nabytej niewrażliwości","Fenotyp oczekiwany R nie jest nabytym wynikiem do liczenia","Braki nie pozwalają wnioskować PDR","DTR wymaga wyników z konkretnego zestawu","MDR nie identyfikuje enzymu"],"model":"Do nadzoru należy stosować definicje właściwe dla gatunku i panelu. Proste liczenie wszystkich literek R miesza wyniki oczekiwane z nowo nabytą niewrażliwością.","trap":"Klasyfikacja wielolekooporności może pozostać częściowa przy niepełnym panelu."},{"id":"num-001","mod":"A","topic":"Metody","level":2,"ref":"Ć 6–7","prompt":"Pierwsze przejrzyste dołki w ważnej serii są przy 0,5; 1 i 2 mg/l. Przy 0,25 mg/l i niżej występuje wzrost. Podaj MIC.","kind":"num","val":0.5,"tol":1e-05,"unit":"mg/l","hint":"Szukaj pierwszego stężenia bez widocznego wzrostu od strony niższych stężeń.","steps":["Ułóż stężenia rosnąco","0,25 mg/l jeszcze nie hamuje widocznego wzrostu","0,5 mg/l jest pierwszym wynikiem bez wzrostu"],"trap":"Wybranie najwyższego albo ostatniego stężenia ze wzrostem."},{"id":"num-002","mod":"A","topic":"Metody","level":3,"ref":"Ć 6–8","prompt":"Dydaktyczny szereg dwukrotny od 0,125 mg/l do 4 mg/l. Ile kroków rozcieńczenia dzieli skrajne wartości?","kind":"num","val":5.0,"tol":0.0,"unit":"kroków","hint":"Policz przejścia, a nie wartości.","steps":["Oblicz 4 ÷ 0,125 = 32","32 = 2⁵","Między sześcioma stężeniami jest pięć przejść"],"trap":"Liczenie obu końców jako przejść."},{"id":"num-003","mod":"A","topic":"Metody","level":3,"ref":"Ć 6–8","prompt":"Dla zwalidowanego paska odczytano 1,5 mg/l. Instrukcja ćwiczenia wymaga zaokrąglenia w górę do najbliższego stężenia szeregu 0,5; 1; 2; 4. Podaj wartość przypisaną szeregowi.","kind":"num","val":2.0,"tol":1e-05,"unit":"mg/l","hint":"Oddziel bezpośredni odczyt paska od wartości szeregu.","steps":["1,5 mg/l leży między 1 a 2","Reguła ćwiczenia nakazuje zaokrąglenie w górę","Wynik przypisany szeregowi wynosi 2 mg/l"],"trap":"Podanie bezpośredniej skali albo wybranie 1 mg/l."},{"id":"num-004","mod":"A","topic":"Metody","level":3,"ref":"Ć 6–7, 15","prompt":"Pomiar MIC wynosi 0,25 mg/l. Zapisz tę wartość w µg/ml.","kind":"num","val":0.25,"tol":1e-05,"unit":"µg/ml","hint":"Przelicz osobno jednostki masy i objętości.","steps":["0,25 mg = 250 µg","1 l = 1000 ml","250 µg ÷ 1000 ml = 0,25 µg/ml"],"trap":"Przeliczenie tylko mg na µg zmienia liczbę tysiąckrotnie."},{"id":"num-005","mod":"A","topic":"EUCAST","level":3,"ref":"Ć 13–16","prompt":"Dane dydaktyczne MIC w mg/l: 0,5; 1; 2; 4; 8. Dla S ≤ 1 i R > 4, bez ATU, ile wartości należy do I?","kind":"num","val":2.0,"tol":0.0,"unit":"wyników","hint":"Zapisz obie nierówności i wyznacz środkowy przedział.","steps":["S obejmuje 0,5 oraz 1","R obejmuje 8","I obejmuje 2 oraz 4"],"trap":"Traktowanie 4 jako R mimo ostrej nierówności."},{"id":"num-006","mod":"A","topic":"EUCAST","level":4,"ref":"Ć 13–17","prompt":"Dydaktyczny wiersz średnic ma S ≥ 22, R \u003c 17 mm, a 17–18 mm oznacza ATU. Policzyć, ile z pomiarów 16, 17, 18, 19, 21, 22 mm można bezpośrednio oznaczyć jako I, bez rozwiązywania ATU.","kind":"num","val":2.0,"tol":0.0,"unit":"wyników","hint":"Najpierw wyjmij z listy przedział ATU.","steps":["Potencjalny przedział I to 17–21 mm","Wyniki 17 i 18 mm są w ATU","Pozostają 19 i 21 mm"],"trap":"Policzenie wszystkich wyników między S i R bez uwzględnienia ATU."},{"id":"num-007","mod":"A","topic":"PK/PD","level":3,"ref":"Ć 10","prompt":"W uproszczonym przykładzie stężenie wolnego β-laktamu przekracza MIC przez 5,5 h na każde 8 h. Podaj fT > MIC w procentach, do jednego miejsca po przecinku.","kind":"num","val":68.75,"tol":0.051,"unit":"%","hint":"W liczniku wpisz czas powyżej progu, w mianowniku cały okres.","steps":["5,5 ÷ 8 = 0,6875","Pomnóż przez 100","Wynik 68,75%, po zaokrągleniu 68,8%"],"trap":"Wpisanie 0,6875 jako procentu lub użycie czasu pod progiem."},{"id":"num-008","mod":"A","topic":"PK/PD","level":3,"ref":"Ć 10","prompt":"Dydaktyczne stężenie Cmax aminoglikozydu to 18 mg/l, a MIC 1,5 mg/l. Oblicz Cmax/MIC.","kind":"num","val":12.0,"tol":1e-05,"unit":"bez jednostki","hint":"Stężenia muszą być wyrażone w tych samych jednostkach.","steps":["Cmax i MIC są w mg/l","Oblicz 18 ÷ 1,5","Jednostki się skracają"],"trap":"Odwrócenie ilorazu lub dopisanie mg/l."},{"id":"num-009","mod":"A","topic":"PK/PD","level":4,"ref":"Ć 10","prompt":"W ćwiczeniu AUC₀–₂₄ = 460 mg·h/l, a MIC wynosi 1,5 mg/l. Oblicz AUC/MIC do jednego miejsca po przecinku.","kind":"num","val":306.6666666667,"tol":0.051,"unit":"h","hint":"Pamiętaj o jednostce pola pod krzywą.","steps":["AUC podziel przez MIC: 460 ÷ 1,5 ≈ 306,6667","(mg·h/l) ÷ (mg/l) = h","Wynik to 306,7 h"],"trap":"Zaokrąglanie wartości MIC przed dzieleniem lub przypisanie jednostki mg/l."},{"id":"num-010","mod":"A","topic":"PK/PD","level":4,"ref":"Ć 10","prompt":"W modelu dydaktycznym stężenia wynoszą 12 mg/l w 0 h i 4 mg/l w 6 h. Między pomiarami przyjmij przebieg liniowy. Przy MIC 2 mg/l oblicz AUC₀–₆/MIC.","kind":"num","val":24.0,"tol":1e-05,"unit":"h","hint":"Oblicz pole trapezu pod odcinkiem prostym.","steps":["Średnia wysokość trapezu to (12 + 4) ÷ 2 = 8 mg/l","Pole w 6 h wynosi 48 mg·h/l","48 ÷ 2 = 24 h"],"trap":"Pomnożenie szczytu przez cały przedział albo ekstrapolacja poza 6 h."},{"id":"num-011","mod":"A","topic":"PK/PD","level":4,"ref":"Ć 10","prompt":"Między 0 a 8 h wolne stężenie spada liniowo z 9 do 1 mg/l. MIC wynosi 3 mg/l. Oblicz procent tego czasu powyżej MIC.","kind":"num","val":75.0,"tol":1e-05,"unit":"%","hint":"Spadek o 8 mg/l trwa 8 godzin.","steps":["Nachylenie wynosi 1 mg/l na godzinę","Stężenie 3 mg/l osiągane jest po (9 − 3) ÷ 1 = 6 h","6 ÷ 8 × 100 = 75%"],"trap":"Użycie średniego stężenia zamiast punktu przecięcia."},{"id":"num-012","mod":"B","topic":"Inhibitory","level":4,"ref":"W 13–14","prompt":"W modelu na jedno nieodwracalne unieczynnienie enzymu przypada średnio 19 cząsteczek inhibitora rozłożonych i jedna zużyta w kompleksie. Ile cząsteczek inhibitora zużyto średnio przy inaktywacji siedmiu cząsteczek enzymu?","kind":"num","val":140.0,"tol":0.0,"unit":"cząsteczek","hint":"Wlicz cząsteczkę pozostającą w kompleksie.","steps":["Na enzym zużywa się 19 + 1 = 20 cząsteczek","7 × 20 = 140","Liczby są fikcyjnym modelem stechiometrii"],"trap":"Wpisanie 133, bo pominięto siedem cząsteczek w kompleksach."},{"id":"num-013","mod":"G","topic":"Historia i epidemiologia","level":3,"ref":"W 2","prompt":"Dwa dydaktyczne szacunki zapadalności wynoszą 1,5 i 6,0 na 100 tys. mieszkańców. Oblicz krotność zmiany od pierwszego do drugiego.","kind":"num","val":4.0,"tol":1e-05,"unit":"razy","hint":"Krotność oblicza się jako iloraz wartości końcowej i początkowej.","steps":["6,0 ÷ 1,5 = 4","Jednostki obu oszacowań się skracają","Wynik mówi o krotności, bez oceny istotności"],"trap":"Podanie różnicy 4,5 albo wzrostu procentowego 300%."},{"id":"num-014","mod":"G","topic":"Historia i epidemiologia","level":4,"ref":"W 2","prompt":"Dydaktyczna zapadalność wzrosła z 7,4 do 9,7 na 100 tys. Oblicz względny wzrost procentowy, do jednego miejsca po przecinku.","kind":"num","val":31.0810810811,"tol":0.051,"unit":"%","hint":"Różnicę odnieś do wartości początkowej.","steps":["9,7 − 7,4 = 2,3 na 100 tys.","2,3 ÷ 7,4 × 100 ≈ 31,081%","Wynik to 31,1%"],"trap":"Użycie mianownika 9,7 lub opisanie wyniku jako punktów procentowych."},{"id":"num-015","mod":"G","topic":"MDR i typ dziki","level":4,"ref":"W 52","prompt":"W pięciu fikcyjnych kategoriach A–E liczby leków z nabytą niewrażliwością wynoszą kolejno 2, 0, 1, 0, 3. W ilu kategoriach występuje przynajmniej jeden taki lek?","kind":"num","val":3.0,"tol":0.0,"unit":"kategorii","hint":"Policz kategorie, w których liczba jest dodatnia.","steps":["A, C i E mają wartość dodatnią","Każdą kategorię policz raz","B i D pomiń"],"trap":"Zsumowanie liczby leków zamiast zliczenia kategorii."},{"id":"num-016","mod":"G","topic":"MDR i typ dziki","level":4,"ref":"W 52","prompt":"W modelu XDR oceniono osiem właściwych kategorii. Jaka jest minimalna liczba kategorii, które muszą zawierać co najmniej jeden lek z nabytą niewrażliwością, aby spełnić warunek XDR?","kind":"num","val":6.0,"tol":0.0,"unit":"kategorii","hint":"Definicja pozwala na maksymalnie dwie kategorie poza zbiorem.","steps":["Od 8 odejmij maksymalnie 2 kategorie","8 − 2 = 6","Każda z sześciu musi zawierać przynajmniej jeden odpowiedni wynik"],"trap":"Wymaganie ośmiu w każdej sytuacji lub liczenie pojedynczych leków."}],"lessons":[{"id":"A","name":"Lekowrażliwość i EUCAST","sub":"Od pomiaru do kategorii","ref":"Ć 2–17; W 6, 57","intro":"Czytaj wynik w kolejności: identyfikacja, metoda i kontrola jakości, pomiar, próg i przypisy, mechanizm, raport. Pomiar liczbowy i kategoria interpretacyjna opisują inne poziomy informacji.","sections":[{"title":"MIC i strefa","text":"MIC to najniższe stężenie hamujące widoczny wzrost przy ważnych kontrolach. Z krążka odczytuje się średnicę strefy w mm. Gradient daje oszacowanie MIC na przecięciu elipsy ze skalą."},{"title":"Metody","text":"Kirby–Bauer i paski gradientowe dają różne typy odczytu. Przed interpretacją sprawdź, czy metoda jest właściwa dla badanej pary drobnoustrój–lek i czy kontrola jakości jest prawidłowa. W przypadku kolistyny wynik z paska lub krążka nie zastępuje oznaczenia MIC metodą mikrorozcieńczeń."},{"title":"Kontrola","text":"E. coli ATCC 25922, P. aeruginosa 27853, S. aureus 29213, E. faecalis 29212, S. pneumoniae 49619 i H. influenzae 49766 to przykłady z ćwiczeń. Weryfikuj zakresy w odpowiedniej tabeli QC. VITEK 2, Phoenix i Sensititre różnią się techniką i zakresem. dRAST raportuje MIC z dodatniej hodowli krwi. Dyfuzyjna metoda EUCAST RAST daje średnice i używa osobnych progów interpretacyjnych."},{"title":"S/I/R","text":"S oznacza wrażliwość przy standardowej ekspozycji, I przy zwiększonej. R oznacza wysokie prawdopodobieństwo niepowodzenia mimo zwiększonej ekspozycji. ATU to niepewność techniczna, IE to niedostateczne dowody, myślnik oznacza, że lek nie jest odpowiedni. Progi w nawiasach wymagają osobnych wytycznych."},{"title":"Progi i PK/PD","text":"MIC po stronie S ma znak ≤, a po stronie R >. Dla średnic stref S ma ≥, a R \u003c. PK/PD: fT > MIC dla β-laktamów, Cmax/MIC jako klasyczny wskaźnik dla aminoglikozydów, AUC₀–₂₄/MIC dla wankomycyny. 1 mg/l = 1 µg/ml. Gdy stężenia zmieniają się liniowo, AUC odcinka to średnia wysokość razy czas."}]},{"id":"B","name":"β-laktamazy i inhibitory","sub":"Hydroliza leku i ochrona cząsteczki","ref":"Ć 18–21, 28–29; W 8–22","intro":"β-laktam musi dotrzeć do PBP i zablokować transpeptydację. β-laktamazy hydrolizują lek, a inhibitor może osłaniać jedynie określony substrat przed wybranym enzymem.","sections":[{"title":"Klasy","text":"Ambler opiera się na budowie. Typowe grupy: A – TEM/SHV/CTX-M, KPC; B – MBL NDM/VIM/IMP; C – AmpC; D – oksacylinazy. Bush–Jacoby opisuje funkcję; typowy ESBL klasy A to 2be, KPC 2f, AmpC 1, oksacylinazy karbapenemazowe 2df."},{"title":"ESBL vs AmpC","text":"typowy ESBL klasy A rozkłada oksyimino-cefalosporyny i aztreonam, oszczędzając cefamycyny i karbapenemy. Synergia z klawulanianem przemawia za ESBL. AmpC często hydrolizuje cefamycyny, klawulanian jej skutecznie nie hamuje i obecność AmpC może maskować synergię. Sprawdź wyjątki substratowe."},{"title":"AmpC i regulacja","text":"klinicznie istotna nadekspresja jest najlepiej udokumentowana dla kompleksu E. cloacae, K. aerogenes i C. freundii. Ryzyko jest zwykle mniejsze u Serratia, Morganella i Providencia. Nabycie plazmidowe może wystąpić m.in. u E. coli i K. pneumoniae. Derepresja daje utrwaloną ekspresję, indukcja przejściową."},{"title":"Karbapenemazy","text":"KPC to serynowa klasa A, MBL wymagają cynku, OXA-48 jest klasy D. Przesiew sygnalizuje ryzyko, testy hydrolizy informują o aktywności, immunochromatografia o antygenie, PCR o genie. Dodatkowe mechanizmy, np. ubytek poryn, mogą zmieniać fenotyp bez karbapenemazy."},{"title":"Inhibitory","text":"klawulanian, sulbaktam i tazobaktam to inhibitory β-laktamowe. Awibaktam i relebaktam to DBO, waborbaktam jest boronianem. Awibaktam hamuje wybrane klasy A/C/D, w tym OXA-48. Aztreonam omija typową hydrolizę przez MBL, a awibaktam chroni go przed współistniejącymi enzymami. Sulbaktam wykazuje własną aktywność wobec Acinetobacter, a durlobaktam chroni go przed wybranymi β-laktamazami."}]},{"id":"C","name":"β-laktamy i mechanizmy komórkowe","sub":"Napływ, wypływ i zmieniony cel","ref":"Ć 16, 22, 28; W 23–29","intro":"Fenotyp może powstać bez hydrolizy cząsteczki. Zmienia się dostęp leku do przedziału docelowego albo powinowactwo celu.","sections":[{"title":"Bariery","text":"poryny dopuszczają cząsteczkę do wnętrza osłony, np. OprD wiąże się z przenikaniem imipenemu. Układy AcrAB–TolC i MexAB–OprM odpowiadają za wyrzut. Ubytek poryn może współistnieć z AmpC lub ESBL."},{"title":"Niefermentujące","text":"u P. aeruginosa znaczenie mają poryny, pompy i AmpC, u A. baumannii m.in. oksacylinazy, u S. maltophilia m.in. L1 (klasa B) i L2 (klasa A). Z samej niefermentacji nie wynika konkretny antybiogram."},{"title":"H. influenzae","text":"BLPAR odpowiada produkcji β-laktamazy i oporności na ampicylinę, BLNAR jest związany ze zmienionym PBP3 mimo ujemnego testu enzymu, BLPACR łączy produkcję enzymu z opornością na amoksycylinę/klawulanian."},{"title":"Gronkowce","text":"penicylinaza BlaZ a zmienione PBP kodowane przez mec to osobne mechanizmy. Cefoksytyna służy przesiewowi u odpowiednich gatunków, a test PBP2a lub PCR może pomóc w potwierdzeniu. Ceftarolina i ceftobiprol mają niezależną interpretację."},{"title":"Pneumokoki","text":"mozaikowe PBP wpływają na powinowactwo β-laktamów. Przesiew oksacylinowy kieruje do dalszych oznaczeń. Wskazanie, w tym zapalenie opon, może zmieniać interpretację tego samego MIC."}]},{"id":"D","name":"Glikopeptydy i enterokoki","sub":"Prekursor ściany i profil populacji","ref":"Ć 27, 30; W 30–36","intro":"Powinowactwo glikopeptydu zależy od końcówki prekursora peptydoglikanu, dostępności celu i organizacji ściany.","sections":[{"title":"Działanie","text":"wankomycyna i teikoplanina wiążą D-Ala-D-Ala. Lipoglikopeptydy zawierają łańcuch lipofilny, który wpływa na oddziaływanie z błoną. Błona zewnętrzna Gram-ujemnych zasadniczo ogranicza dostęp leku."},{"title":"Enterokoki","text":"VanA daje zwykle R/R dla wankomycyny i teikoplaniny. VanB daje zmienną R dla wankomycyny, zwykle z zachowaną wrażliwością na teikoplaninę. Oba zmieniają końcówkę na D-Ala-D-Lac. Naturalny VanC daje D-Ala-D-Ser u m.in. E. gallinarum i E. casseliflavus."},{"title":"Odczyt","text":"w badaniu wankomycyny u odpowiednich enterokoków oceń także wygląd strefy. Rozmyta krawędź lub kolonie mogą wskazywać oporność mimo wystarczającej średnicy. Dla glikopeptydów u gronkowców konieczne jest właściwe MIC."},{"title":"VISA/hVISA/VRSA","text":"VISA i hVISA wiążą się m.in. z przebudową ściany, hVISA kryje subpopulację przy możliwym MIC w S. VRSA często wiąże się z vanA. CDC/CLSI używa innych kategorii i etykiet niż EUCAST dla wankomycyny u S. aureus."},{"title":"HLAR a synergia","text":"wysokopoziomowa oporność na gentamycynę znosi przewidywaną synergię gentamycyny z aktywnym lekiem działającym na ścianę. HLSR ocenia się odrębnie. W nadzorze VRE rozróżniaj zakażenie i kolonizację."}]},{"id":"E","name":"Rybosom 30S i 50S","sub":"Ochrona, metylacja i modyfikacja leku","ref":"Ć 23–26, 30; W 37–43, 48","intro":"Po przypisaniu grupy do podjednostki ustal miejsce wiązania, biochemiczny mechanizm oporności i fenotyp.","sections":[{"title":"30S","text":"aminoglikozydy zaburzają odczyt mRNA. AME modyfikują lek, ArmA modyfikuje 16S rRNA, a ograniczony transport może wyjaśniać niewrażliwość beztlenowców. Tetracykliny blokują dopływ aminoacylo-tRNA. Tet(M/O) chronią rybosom, Tet(K/L) usuwają lek, Tet(X) go inaktywuje."},{"title":"50S","text":"makrolidy, linkozamidy i streptograminy B mają nakładające się rejony wiązania. Linezolid hamuje inicjację, a chloramfenikol peptydylotransferazę. Oporność: mutacje 23S, Cfr, OptrA i PoxtA przy oksazolidynonach, CAT przy chloramfenikolu."},{"title":"Fenotypy","text":"E R i CC R są zgodne z cMLSB. E R i CC S z dodatnim D-testem oznaczają indukowaną oporność na klindamycynę. Przy D− profil M/MSB nie rozstrzyga genu. E S i CC R mogą sugerować fenotyp L albo wymagać kontroli wyniku."},{"title":"Enzymy","text":"Erm i Cfr modyfikują cel. Ere to esterazy działające na lek, Lin może modyfikować linkozamidy, Vgb działa na streptograminy B. Mef to transporter, Msr jest białkiem ABC-F działającym na rybosomie."},{"title":"Pozostałe","text":"ketolidy i streptograminy mają odrębne właściwości w obrębie 50S. Mupirocyna hamuje syntetazę izoleucylo-tRNA, a więc wpływa na syntezę białka poza bezpośrednim wiązaniem podjednostki."}]},{"id":"F","name":"DNA, foliany i błona","sub":"Cele poza rybosomem i PBP","ref":"Ć 30; W 44–48","intro":"Grupy działające na kwasy nukleinowe różnią się bezpośrednim celem. Rozróżnij także ochronę celu, zamianę enzymu i modyfikację osłony.","sections":[{"title":"Fluorochinolony","text":"działają na gyrazę i topoizomerazę IV. W oporności uczestniczą zmiany QRDR, ochrona przez Qnr, modyfikacja części leków przez AAC(6′)-Ib-cr i efflux. Pierwszy cel zależy od leku i gatunku."},{"title":"Ryfampicyna","text":"hamuje bakteryjną polimerazę RNA. RpoB to częsty kierunek modyfikacji celu. Arr to odrębny przykład enzymatycznej inaktywacji opisywany w zestawieniu wykładu."},{"title":"Kotrimoksazol","text":"sulfametoksazol działa na DHPS, trimetoprim na DHFR. Geny sul i dfr mogą kodować niewrażliwe wersje enzymów, które podtrzymują przepływ w szlaku folianów."},{"title":"Kolistyna","text":"wiąże lipid A. Modyfikacja lipidu A może ograniczyć oddziaływanie z lekiem, m.in. przy udziale Mcr. Inne mechanizmy mogą zależeć od zmian regulacji chromosomalnej. Mcr zmienia cel bakterii."},{"title":"Pozostałe punkty uchwytu","text":"fosfomycyna działa wcześnie w szlaku peptydoglikanu, daptomycyna na błonę, metronidazol działa przez reaktywne metabolity, a nitrofurany uszkadzają różne składniki komórki."}]},{"id":"G","name":"Epidemiologia i klasyfikacja","sub":"Od pojedynczego mechanizmu do nadzoru","ref":"Ć 2, 13, 16–17; W 2–7, 49–58","intro":"Wynik izolatu, opis jego mechanizmu i dane populacyjne odpowiadają na różne pytania. Nie łącz kategorii bez jej kryterium.","sections":[{"title":"Historia i nadzór","text":"determinanty oporności istniały przed erą antybiotyków. Penicylinazę opisano przed masowym użyciem penicyliny. MRSA Jevons opublikował w 1961 r., a mcr-1 opisano online w 2015 r. Dla danych EARS-Net czytaj rok, populację, pokrycie i kompletność. W analizie globalnej 2019: 1,27 mln attributable i 4,95 mln associated mają różne scenariusze kontrfaktyczne."},{"title":"Pochodzenie, biochemia, ekspresja","text":"wrodzone/nabyte, inaktywacja leku/zmiana warunków działania oraz konstytutywne/indukowane. Nabycie może odbyć się przez mutację lub HGT. Oporność krzyżowa to jeden mechanizm, współoporność to powiązanie różnych determinant, ko-selekcja to proces populacyjny."},{"title":"MDR/XDR/PDR","text":"zliczaj odpowiednie kategorie nabytej niewrażliwości w konkretnym konsensusie. MDR obejmuje ≥ 3 kategorie, XDR wszystkie poza najwyżej dwiema, PDR wszystkie leki we wszystkich właściwych kategoriach. DTR koncentruje się na lekach pierwszego wyboru w danym zestawie."},{"title":"WT i ECOFF","text":"próg epidemiologiczny wyznacza granicę fenotypową typu dzikiego. WT może odpowiadać I lub oczekiwanej oporności klinicznej. Wynik wbrew oczekiwanemu fenotypowi, np. ampicylina S u K. pneumoniae, wymaga wyjaśnienia."},{"title":"Przeżycie","text":"oporność może podnosić MIC, tolerancja wydłuża czas zabijania populacji bez koniecznej zmiany MIC, a persystencja dotyczy subpopulacji. Heterooporność dotyczy różnic we wrażliwości na stężenie. W nadzorze rozróżniaj kategorię kliniczną od zgłoszenia mechanizmu i stosuj właściwe zasady krajowe."}]}],"sources":[{"id":"EUCAST","name":"Tabele kliniczne v16.1 i obszary niepewności","url":"https://www.eucast.org/fileadmin/eucast/pdf/breakpoints/v_16.1_Breakpoint_Tables.pdf"},{"id":"SIR","name":"EUCAST · definicje S, I, R i ECOFF","url":"https://www.eucast.org/bacteria/clinical-breakpoints-and-interpretation/definition-of-s-i-and-r/"},{"id":"QC","name":"EUCAST · tabele kontroli jakości v16.0","url":"https://www.eucast.org/fileadmin/eucast/pdf/disk_test_documents/2026/v_16.0_EUCAST_QC_tables_routine_and_extended_QC.pdf"},{"id":"MIC","name":"EUCAST · oznaczanie MIC i mikrorozcieńczenia","url":"https://www.eucast.org/bacteria/methodology-and-instructions/mic-determination/"},{"id":"RAST","name":"EUCAST · progi dla RAST","url":"https://www.eucast.org/bacteria/rapid-ast-in-blood-culture/breakpoints-for-rapid-ast/"},{"id":"WT","name":"EUCAST · oczekiwane fenotypy","url":"https://www.eucast.org/bacteria/important-additional-information/expected-phenotypes/"},{"id":"BR","name":"EUCAST · progi w nawiasach","url":"https://www.eucast.org/bacteria/clinical-breakpoints-and-interpretation/breakpoints-in-brackets/"},{"id":"KORLD","name":"KORLD · zasady prezentowania wyników v2.0","url":"https://korld.nil.gov.pl/wp-content/uploads/2025/09/Zasady-prezentowania-wynikow-lekowrazliwosci-v.-2.0.pdf"},{"id":"IDSA","name":"IDSA · wytyczne AMR, część poświęcona AmpC i karbapenemazom","url":"https://www.idsociety.org/practice-guideline/amr-guidance/"},{"id":"BJ","name":"Bush i Jacoby · klasyfikacja funkcjonalna β-laktamaz","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2825993/"},{"id":"EMA","name":"EMA · charakterystyka aztreonamu z awibaktamem","url":"https://www.ema.europa.eu/en/documents/product-information/emblaveo-epar-product-information_en.pdf"},{"id":"VAN","name":"Badanie prekursora peptydoglikanu u enterokoka VanC","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC94760/"},{"id":"CDC","name":"CDC · diagnostyka VISA i VRSA","url":"https://www.cdc.gov/staphylococcus-aureus/php/laboratories/"},{"id":"ABC","name":"Sharkey i wsp. · ochrona rybosomu przez ABC-F","url":"https://pubmed.ncbi.nlm.nih.gov/27006457/"},{"id":"MECH","name":"Munita i Arias · mechanizmy oporności","url":"https://journals.asm.org/doi/10.1128/microbiolspec.VMBF-0016-2015"},{"id":"GR19","name":"GRAM · obciążenie AMR w 2019 r.","url":"https://pubmed.ncbi.nlm.nih.gov/35065702/"},{"id":"GR50","name":"GRAM · analiza 1990–2021 z prognozą do 2050 r.","url":"https://pubmed.ncbi.nlm.nih.gov/39299261/"},{"id":"ECDC","name":"ECDC · nadzór EARS-Net za 2025 r.","url":"https://www.ecdc.europa.eu/en/publications-data/antimicrobial-resistance-eueea-ears-net-annual-epidemiological-report-2025"},{"id":"JEV","name":"Jevons · doniesienie o gronkowcach opornych na metycylinę, 1961","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC1952888/"},{"id":"MCR","name":"Liu i wsp. · opis MCR-1, online 2015, wydanie 2016","url":"https://pubmed.ncbi.nlm.nih.gov/26603172/"},{"id":"MDR","name":"Magiorakos i wsp. · definicje MDR/XDR/PDR","url":"https://pubmed.ncbi.nlm.nih.gov/21793988/"},{"id":"DTR","name":"Kadri i wsp. · DTR w bakteriemii Gram-ujemnej","url":"https://pubmed.ncbi.nlm.nih.gov/30052813/"},{"id":"PERS","name":"Balaban i wsp. · definicje tolerancji, persystencji i oporności","url":"https://www.nature.com/articles/s41579-019-0196-3"},{"id":"HIST","name":"Saikia i Chetia · historia i mechanizmy działania antybiotyków","url":"https://doi.org/10.1007/s12088-024-01285-8"},{"id":"DRAST","name":"QuantaMatrix · charakterystyka systemu dRAST","url":"https://www.quantamatrix.com/drast/"},{"id":"SM","name":"EUCAST · wskazówki dotyczące S. maltophilia","url":"https://www.eucast.org/news-detail/guidance-on-stenotrophomonas-maltophilia-updated-november-2024/"},{"id":"TIG","name":"Analiza farmakokinetyczno-farmakodynamiczna tygecykliny","url":"https://journals.asm.org/doi/10.1128/aac.01615-10"}],"corrections":[{"ref":"Ć 12","name":"dRAST i EUCAST RAST","text":"Na slajdzie dRAST oznacza platformę automatyczną raportującą MIC bezpośrednio z dodatniej hodowli krwi. EUCAST RAST jest odrębną szybką metodą dyfuzyjną. Odczytuje średnicę w mm według swoistych progów.","sources":["DRAST","RAST"]},{"ref":"Ć 13","name":"I i ATU","text":"Slajd sprowadza I do konkretnej wyższej dawki. Zwiększona ekspozycja może też wynikać z drogi podania, czasu wlewu, odstępu dawek lub stężenia w miejscu zakażenia. ATU wymaga decyzji według wskazówki dla pary i możliwości laboratorium, a czasem przekazania informacji o niepewności.","sources":["SIR","EUCAST"]},{"ref":"Ć 14, 16–17","name":"Wersja tabel i progi w nawiasie","text":"Ilustracje w ćwiczeniach pochodzą z v14.0. Przykładowe wiersze piperacylina–tazobaktam dla Enterobacterales i ceftazydym dla Pseudomonas zachowują przytoczone liczby w v16.1. Nawias oznacza próg oparty na ECOFF lub jego przybliżeniu, z ograniczoną interpretacją kliniczną. Przypis może niezależnie ograniczać wskazanie.","sources":["EUCAST","BR"]},{"ref":"Ć 20; W 19","name":"Zakres AmpC","text":"Na obu slajdach grupa małego ryzyka zawiera C. koseri i indolododatnie Proteus. C. koseri nie ma typowego chromosomalnego ampC, a P. vulgaris zwykle go nie ma. Dawne skróty grupujące całe rodzaje zawyżają albo zaniżają ryzyko. Rozdziel też P. aeruginosa od kategorii ryzyka opisanych dla Enterobacterales.","sources":["IDSA"]},{"ref":"Ć 29; W 15, 20","name":"Awibaktam i MBL","text":"Plus w kolumnie MBL dla aztreonamu z awibaktamem dotyczy efektu kombinacji. Awibaktam nie hamuje MBL. Chroni aztreonam przed częścią współistniejących β-laktamaz serynowych, a końcowa aktywność wobec izolatu wymaga odrębnej oceny.","sources":["EMA","IDSA"]},{"ref":"Ć 27; W 33, 48","name":"Końcówka prekursora w VanC","text":"Ogólne zdanie ćwiczeń przypisuje operonom van zmianę na D-Ala-D-Lac. Dotyczy to typowego VanA i VanB. VanC wiąże się z D-Ala-D-Ser, zgodnie z tabelą przekrojową wykładu.","sources":["VAN"]},{"ref":"W 35–36; Ć 6, 9","name":"VISA a kategoria I","text":"MIC 4–8 mg/l stanowi zakres VISA w nomenklaturze CDC/CLSI. Dla tej samej wartości EUCAST przypisuje wankomycynie R u S. aureus zgodnie z progiem S ≤ 2 i R > 2 mg/l. W tym wierszu EUCAST nie występuje kategoria I.","sources":["CDC","EUCAST"]},{"ref":"Ć 25; W 7, 41, 48","name":"Msr i Vga w rodzinie ABC-F","text":"Materiały opisują Msr i Vga jako pompy. Współczesny model dla białek ABC-F to ochrona rybosomu. Mef pozostaje przykładem transportera. Kształt strefy w D-teście nie potwierdza konkretnego genu w profilu M/MSB.","sources":["ABC","MECH"]},{"ref":"W 11–12, 16","name":"Pochodzenie i spektrum ESBL","text":"Model wywodzenia ESBL z penicylinazy tłumaczy część wariantów TEM i SHV. Nie opisuje pochodzenia całej grupy, m.in. rodziny CTX-M. Szerokie stwierdzenie o wszystkich cefalosporynach poszczególnych generacji zastąpiono typowym profilem substratowym z zastrzeżeniem odmian.","sources":["BJ","MECH"]},{"ref":"W 45–47","name":"Reguły dotyczące fluorochinolonów i ryfampicyny","text":"Kolejność zmian w gyrazie i topoizomerazie IV zależy od pary gatunek–lek. Uogólnienie „jedyny mechanizm” dla ryfampicyny pomija np. Arr, wymieniony na W 48. W kluczu rozróżniono mechanizm główny od innych udokumentowanych dróg.","sources":["MECH"]},{"ref":"W 2–5","name":"Prognoza, liczby i oś czasu","text":"Dane z 2019 r. to około 1,27 mln zgonów przypisywanych oporności i 4,95 mln związanych z opornością. Prognoza GRAM do 2050 r. rozróżnia około 1,91 mln przypisywanych i 8,22 mln związanych z AMR w samym 2050 r. Liczby „20 mln rocznie” ze slajdu nie użyto w kluczu. Publikacja Jevons pochodzi z 1961 r. w porównaniu z 1962 r. podanym na W 3.","sources":["GR19","GR50","JEV","ECDC"]},{"ref":"W 52, 55","name":"Klasyfikacje i tolerancja","text":"Konsensus MDR/XDR/PDR opisuje nabytą niewrażliwość według właściwych kategorii. DTR ma odrębną definicję. Zmiany szybkości zabijania mogą zachodzić przy zachowanym MIC i wymagają rozróżnienia tolerancji oraz persystencji od oporności.","sources":["MDR","DTR","PERS"]},{"ref":"W 24","name":"Kotrimoksazol a S. maltophilia","text":"Sformułowanie „lek z wyboru” na wykładzie pomija złożoność decyzji klinicznej. Wskazówki EUCAST i IDSA omawiają gatunek osobno oraz uwzględniają miejsce zakażenia, kolonizację, ciężkość i dostępne opcje. W banku pytania dotyczą mechanizmów i zasad interpretacji.","sources":["SM","EUCAST","IDSA"]},{"ref":"W 35–36; Ć 6, 9","name":"Wankomycyna na granicy S","text":"MIC 2 mg/l dla S. aureus pozostaje w zakresie S w EUCAST. Adnotacja wskazuje położenie na granicy rozkładu szczepów dzikich i możliwość słabszej odpowiedzi klinicznej. Sam wynik 2 mg/l nie zmienia kategorii i nie rozstrzyga wyboru leczenia.","sources":["EUCAST","KORLD"]},{"ref":"W 38","name":"PK/PD tygecykliny","text":"Slajd przedstawia T > MIC jako parametr rozstrzygający dla glicylcyklin. Dla tygecykliny w analizach PK/PD często wykorzystuje się AUC/MIC, w tym fAUC/MIC, zależnie od modelu i przyjętej miary. W aplikacji nie uogólniono parametru na całą podgrupę.","sources":["TIG"]}]}</script>
+<script>"use strict";
+
+const {qs, lessons, sources, corrections} = JSON.parse(document.getElementById("data").textContent);
+const byId = Object.fromEntries(qs.map(q => [q.id, q]));
+const byMod = Object.fromEntries(lessons.map(m => [m.id, m]));
+const sourceById = Object.fromEntries(sources.map(s => [s.id,s]));
+const levels = ["Podstawowy", "Średni", "Trudny", "Ekspercki"];
+const kinds = {mc:"Test ABCDE", num:"Obliczenia", open:"Opisowe"};
+const groups = [
+  ["Nauka", [["home","▦","Pulpit"],["lessons","▤","Materiały"],["bank","⌕","Baza pytań"],["review","↻","Powtórki"]]],
+  ["Postępy", [["exam","◷","Egzamin"],["stats","▥","Statystyki"],["notes","◇","Notatki"]]],
+  ["Informacje", [["sources","≡","Źródła i korekty"],["data","⇅","Zapis danych"]]]
+];
+const sectionNames = Object.fromEntries(groups.flatMap(g => g[1].map(([key,,label]) => [key,label])));
+const root = document.documentElement;
+const main = document.querySelector("main");
+const nav = document.getElementById("nav");
+const toast = document.getElementById("toast");
+const dialog = document.getElementById("dialog");
+const inputFile = document.getElementById("import-file");
+const KEY = "medstudy-amr-2026-v1";
+const DAY = 86400000;
+const intervals = [0,1,3,7,14,30];
+const pageSize = 14;
+const blanks = () => ({text:"",mod:"",topic:"",kind:"",level:"",status:""});
+const empty = () => ({version:1,theme:"light",records:{},flags:{},favorites:{},notes:{},exams:[],daily:{},active:null,last:null});
+const goodNumber = x => typeof x === "number" && Number.isFinite(x);
+const safeText = (x,n=12000) => typeof x === "string" ? x.slice(0,n) : "";
+const isObject = x => x !== null && typeof x === "object" && !Array.isArray(x);
+const cap = (x,max=1000000) => goodNumber(x) ? Math.min(max,Math.max(0,Math.floor(x))) : 0;
+const point = x => goodNumber(x) ? Math.max(0,Math.min(1,x)) : 0;
+const percent = (a,b) => b ? Math.round(100*a/b) : 0;
+const number = (x, digits=2) => Number(x.toFixed(digits)).toLocaleString("pl-PL",{maximumFractionDigits:digits});
+const date = x => x ? new Date(x).toLocaleString("pl-PL",{dateStyle:"medium",timeStyle:"short"}) : "Brak aktywności";
+const dayKey = (d = new Date()) => [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+const known = id => typeof id === "string" && Object.hasOwn(byId,id);
+const modKnown = id => typeof id === "string" && Object.hasOwn(byMod,id);
+const picked = (q,a) => /^(0|1|2|3|4)$/.test(a?.choice ?? "") && q.kind === "mc";
+const defaultAnswer = q => q.kind==="num" ? {text:"",unit:q.unit} : q.kind==="mc" ? {choice:""} : {text:""};
+
+function answerFrom(raw,q) {
+  if (!isObject(raw)) return defaultAnswer(q);
+  if (q.kind==="mc") return {choice:picked(q,raw) ? String(raw.choice) : ""};
+  if (q.kind==="num") return {
+    text:safeText(raw.text,100),
+    unit:unitOptions(q).includes(raw.unit) ? raw.unit : q.unit
+  };
+  return {text:safeText(raw.text)};
+}
+
+function normal(raw) {
+  if (!isObject(raw) || raw.version!==1) throw Error("Nieobsługiwany format kopii.");
+  const clean=empty();
+  clean.theme=raw.theme==="dark"?"dark":"light";
+  for (const q of qs) {
+    const id=q.id, v=raw.records?.[id];
+    if (isObject(v) && cap(v.attempts)>0) {
+      const attempts=cap(v.attempts);
+      const full=cap(v.full,attempts);
+      const partial=cap(v.partial,attempts-full);
+      clean.records[id]={
+        attempts,full,partial,score:point(v.score),box:cap(v.box,5),
+        due:cap(v.due,8e12),at:cap(v.at,8e12)
+      };
+    }
+    if (raw.flags?.[id]===true) clean.flags[id]=true;
+    if (raw.favorites?.[id]===true) clean.favorites[id]=true;
+    const note=safeText(raw.notes?.[id]);
+    if (note) clean.notes[id]=note;
+  }
+  const general=safeText(raw.notes?.general);
+  if (general) clean.notes.general=general;
+  if (isObject(raw.daily)) {
+    for (const [k,v] of Object.entries(raw.daily).filter(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&isObject(v)).sort().slice(-366)) {
+      const n=cap(v.n);
+      clean.daily[k]={n,points:goodNumber(v.points)?Math.max(0,Math.min(n,v.points)):0};
+    }
+  }
+  if (Array.isArray(raw.exams)) {
+    clean.exams=raw.exams.filter(isObject).slice(-100).map(e=>{
+      const ids=Array.isArray(e.ids)?[...new Set(e.ids.filter(known))]:[];
+      const results={};
+      for (const id of ids) {
+        const q=byId[id], r=e.results?.[id];
+        results[id]={
+          a:answerFrom(r?.a,q),
+          answered:r?.answered===true,
+          score:point(r?.score),
+          checks:Array.isArray(r?.checks) && q.kind==="open" ? q.criteria.map((_,i)=>r.checks[i]===true) : []
+        };
+      }
+      return {id:safeText(e.id,80), at:cap(e.at,8e12),ids,results,points:Object.values(results).reduce((a,r)=>a+r.score,0)};
+    }).filter(e=>e.id && e.ids.length);
+  }
+  if (isObject(raw.active) && Array.isArray(raw.active.ids)) {
+    const e=raw.active, ids=[...new Set(e.ids.filter(known))];
+    if (ids.length) {
+      const answers={},checks={};
+      for (const id of ids) {
+        const q=byId[id];
+        answers[id]=answerFrom(e.answers?.[id],q);
+        if (q.kind==="open" && Array.isArray(e.checks?.[id])) checks[id]=q.criteria.map((_,i)=>e.checks[id][i]===true);
+      }
+      clean.active={ids,answers,checks,index:cap(e.index,ids.length-1),deadline:cap(e.deadline,8e12),stage:e.stage==="grading"?"grading":"taking"};
+    }
+  }
+  if (known(raw.last?.id)) clean.last={id:raw.last.id,at:cap(raw.last.at,8e12)};
+  return clean;
+}
+
+let persistence=true;
+let unreadableStorage=false;
+let state=empty();
+try {
+  const serialized=localStorage.getItem(KEY);
+  localStorage.setItem(KEY+"-probe","1");
+  localStorage.removeItem(KEY+"-probe");
+  if (serialized) {
+    try { state=normal(JSON.parse(serialized)); }
+    catch { unreadableStorage=true; }
+  }
+} catch { persistence=false; }
+
+let section="home", filter=blanks(), page=0, currentSession=null, resultId="", flashIndex=0, flashShown=false, flashDueOnly=false, lessonOpen="";
+let examSelections={mods:[],levels:[],kind:"",count:"20",time:"0"};
+let sim={mode:"mic",value:"2",dtest:"pos"};
+let toastTimer;
+let dialogAction;
+
+function escape(x) {
+  return String(x ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function message(text) {
+  clearTimeout(toastTimer);
+  toast.textContent=text;
+  toast.hidden=false;
+  toastTimer=setTimeout(()=>toast.hidden=true,4500);
+}
+
+function save() {
+  if (!persistence || unreadableStorage) return;
+  try { localStorage.setItem(KEY,JSON.stringify(state)); }
+  catch {
+    persistence=false;
+    message("Pamięć lokalna jest niedostępna. Postępy z tej sesji możesz wyeksportować.");
+  }
+}
+
+function confirmAction(title,text,callback) {
+  if (dialog.open) return;
+  document.getElementById("dialog-title").textContent=title;
+  document.getElementById("dialog-text").textContent=text;
+  dialog.returnValue="cancel";
+  dialogAction=callback;
+  dialog.showModal();
+}
+dialog.addEventListener("close",()=> {
+  const next=dialogAction;
+  dialogAction=null;
+  if (dialog.returnValue==="confirm") next?.();
+});
+
+const button = (label,action,style="quiet",more="") => `<button type="button" class="btn ${style}" data-action="${action}" ${more}>${escape(label)}</button>`;
+const pill = (text,cls="") => `<span class="pill ${cls}">${escape(text)}</span>`;
+const heading = (title,intro="") => `<header class="page-title"><h1>${escape(title)}</h1>${intro?`<p>${escape(intro)}</p>`:""}</header>`;
+const hint = text => `<p class="hint">${escape(text)}</p>`;
+const metric = (label,value,detail) => `<div class="metric"><span>${escape(label)}</span><strong>${escape(value)}</strong><small class="metric-detail">${escape(detail)}</small></div>`;
+const choices = (values,actual) => values.map(([k,label])=>`<option value="${escape(k)}"${String(actual)===String(k)?" selected":""}>${escape(label)}</option>`).join("");
+const select = (name,label,values,actual,w="") => `<label class="field ${w}">${escape(label)}<select name="${name}">${choices(values,actual)}</select></label>`;
+const moduleOpts = [["","Wszystkie działy"],...lessons.map(m=>[m.id,m.name])];
+const levelOpts = [["","Wszystkie poziomy"],...levels.map((x,i)=>[i+1,x])];
+const kindOpts = [["","Wszystkie rodzaje"],...Object.entries(kinds)];
+const record = id => state.records[id];
+const status = id => !record(id)?"Nowe":record(id).score===1?"Poprawne":record(id).score>0?"Częściowe":"Błędne";
+const due = id => Boolean(record(id) && record(id).due<=Date.now());
+const mistakes = () => qs.filter(q=>record(q.id) && record(q.id).score<1);
+const dueList = () => qs.filter(q=>due(q.id)).sort((a,b)=>Number(Boolean(state.flags[b.id]))-Number(Boolean(state.flags[a.id])) || record(a.id).due-record(b.id).due);
+
+function summarize(items=qs) {
+  const n={count:items.length, solved:0,correct:0,wrong:0,partial:0,attempts:0,full:0,totalPartial:0};
+  for (const q of items) {
+    const r=record(q.id);
+    if (!r) continue;
+    n.solved++;
+    n.attempts+=r.attempts;
+    n.full+=r.full;
+    n.totalPartial+=r.partial;
+    if (r.score===1) n.correct++;
+    else if (r.score>0) n.partial++;
+    else n.wrong++;
+  }
+  return n;
+}
+
+function prioritized(items) {
+  return [...items].sort((a,b)=>Number(Boolean(state.flags[b.id]))-Number(Boolean(state.flags[a.id])) || (record(a.id)?.score??0)-(record(b.id)?.score??0) || (record(a.id)?.due??0)-(record(b.id)?.due??0));
+}
+
+function shuffled(items) {
+  const copy=[...items];
+  for (let i=copy.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function addAttempt(q,score,now=Date.now()) {
+  const p=record(q.id) || {attempts:0,full:0,partial:0,box:0};
+  const box=score===1 ? Math.min(5,p.box+1) : 0;
+  state.records[q.id]={
+    attempts:p.attempts+1, full:p.full+Number(score===1),partial:p.partial+Number(score>0 && score<1),
+    score,box,at:now,due:now+(box ? intervals[box]*DAY : 0)
+  };
+  state.last={id:q.id,at:now};
+  const key=dayKey(new Date(now)), daily=state.daily[key]||{n:0,points:0};
+  state.daily[key]={n:daily.n+1,points:daily.points+score};
+}
+
+function unitOptions(q) {
+  if (q.unit==="mg/l") return ["mg/l","µg/ml","mg/ml","g/l","h","%"];
+  if (q.unit==="µg/ml") return ["µg/ml","mg/l","mg/ml","g/l","h","%"];
+  if (q.unit==="h") return ["h","min","s","mg/l","bez jednostki"];
+  if (q.unit==="%") return ["%","ułamek","mg/l","h"];
+  if (q.unit==="bez jednostki") return ["bez jednostki","mg/l","h","%"];
+  return [q.unit];
+}
+
+function decimal(text) {
+  const s=String(text ?? "").trim().replace(",",".");
+  if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return null;
+  const n=Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function equivalent(value,unit,target) {
+  if (unit===target) return value;
+  if (target==="mg/l" || target==="µg/ml") {
+    const factors={"mg/l":1,"µg/ml":1,"mg/ml":1000,"g/l":1000};
+    return Object.hasOwn(factors,unit) ? value*factors[unit] : NaN;
+  }
+  if (target==="h") return unit==="min" ? value/60 : unit==="s" ? value/3600 : NaN;
+  if (target==="%" && unit==="ułamek") return value*100;
+  return NaN;
+}
+
+function hasAnswer(q,a) {
+  if (!a) return false;
+  if (q.kind==="mc") return picked(q,a);
+  if (q.kind==="num") return decimal(a.text)!==null;
+  return a.text.trim().length>0;
+}
+
+function autoScore(q,a) {
+  if (!hasAnswer(q,a)) return 0;
+  if (q.kind==="mc") return Number(Number(a.choice)===q.key);
+  const x=equivalent(decimal(a.text),a.unit,q.unit);
+  return Number(Number.isFinite(x) && Math.abs(x-q.val)<=q.tol+Math.max(1,Math.abs(q.val))*1e-10);
+}
+
+function applyTheme() {
+  root.dataset.theme=state.theme;
+  document.querySelectorAll(".theme").forEach(b=>b.setAttribute("aria-pressed",String(state.theme==="dark")));
+}
+function storageWarning() {
+  if (persistence && !unreadableStorage) return "";
+  return `<p class="notice">${unreadableStorage
+    ?"Zapisana kopia ma nieobsługiwany format. Import prawidłowej kopii lub reset może ją zastąpić."
+    :"Przeglądarka zablokowała zapis lokalny. Użyj eksportu JSON przed zamknięciem pliku."}</p>`;
+}
+function navigate(target,focus=true) {
+  section=target;
+  render(focus);
+}
+function render(focus=false) {
+  applyTheme();
+  const activeSection=section==="question"?(currentSession?.origin||"bank"):section==="result"?"exam":section;
+  const navScroll=nav.scrollLeft;
+  nav.innerHTML=groups.map(([label,entries])=>`<div class="nav-group"><div class="nav-caption">${label}</div>${entries.map(([key,icon,title])=>`<button type="button" class="nav-btn" data-nav="${key}" ${activeSection===key?'aria-current="page"':""}><span aria-hidden="true" class="nav-icon">${icon}</span>${title}</button>`).join("")}</div>`).join("");
+  nav.scrollLeft=navScroll;
+  document.getElementById("crumb").textContent=sectionNames[activeSection] || "Pytania";
+  const views={home:homeView,lessons:lessonsView,bank:bankView,review:reviewView,question:studyView,exam:examView,result:resultView,stats:statsView,notes:notesView,sources:sourcesView,data:dataView};
+  main.innerHTML=storageWarning()+views[section]();
+  if (section==="bank") updateBank();
+  if (section==="exam" && !state.active) updateExamCount();
+  if (section==="exam") displayClock();
+  if (focus) {
+    window.scrollTo({top:0});
+    (main.querySelector("h1")||main).setAttribute("tabindex","-1");
+    (main.querySelector("h1")||main).focus({preventScroll:true});
+  }
+}
+
+function moduleRows() {
+  return lessons.map(m=>{
+    const a=summarize(qs.filter(q=>q.mod===m.id));
+    return `<button type="button" class="row-button" data-action="filter-module" data-id="${m.id}"><span class="row-symbol" aria-hidden="true">${m.id}</span><span><span class="module-name">${escape(m.name)}</span><progress max="${a.count}" value="${a.correct}" aria-label="Opanowanie działu ${escape(m.name)}"></progress></span><span class="module-count">${a.correct}/${a.count}</span></button>`;
+  }).join("");
+}
+
+function homeView() {
+  const s=summarize();
+  const today=state.daily[dayKey()]?.n||0;
+  const last=state.last?byId[state.last.id]:null;
+  const weak=lessons.map(m=>[m,mistakes().filter(q=>q.mod===m.id).length]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
+  return `<div class="dashboard">
+    <section class="hero"><div class="hero-art" aria-hidden="true"><div class="plate"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="hero-copy"><div class="hero-kicker">Mikrobiologia lekarska</div><h1>Lekowrażliwość i oporność bakterii</h1>
+    <p>Od odczytu antybiogramu po mechanizmy oporności. Ćwicz na pytaniach, obliczeniach i przypadkach.</p>
+    <div class="actions">${button(currentSession||last?"Kontynuuj naukę":"Rozpocznij naukę","resume","lime")}${button(state.active?"Wróć do egzaminu":"Egzamin próbny","exam","quiet")}</div></div></section>
+    <section class="metrics" aria-label="Podsumowanie postępów">
+    ${metric("Baza pytań",qs.length,`${lessons.length} działów`)}${metric("Rozwiązane",s.solved,`${s.attempts} prób łącznie`)}
+    ${metric("Opanowanie",`${percent(s.correct,s.count)}%`,`${s.correct} pełnych poprawnych`)}
+    ${metric("Do powtórki",dueList().length,`${s.wrong} błędnych · ${s.partial} częściowych`)}</section>
+    <div class="split"><section class="panel"><div class="panel-head"><h2>Działy</h2>${button("Materiały","lessons","quiet small")}</div>${moduleRows()}</section>
+    <div class="stack"><section class="panel"><div class="panel-head"><h2>Powtórki</h2>${pill(today+" prób dziś")}</div>
+    ${weak.length?weak.slice(0,4).map(([m,n])=>`<div class="activity between"><span>${escape(m.name)}</span>${pill(n+" do poprawy","err")}</div>`).join(""):hint("Po pierwszej sesji zobaczysz tu działy z błędami lub częściowymi odpowiedziami.")}
+    <div class="actions" style="margin-top:12px">${button("Otwórz powtórki","review","primary small")}</div></section>
+    <section class="panel"><div class="panel-head"><h2>Ostatnia aktywność</h2></div>
+    ${last?`<div class="activity"><strong>${escape(last.topic)}</strong><p>${escape(date(state.last.at))} · ${status(last.id)}</p></div>` : hint("Zacznij od wybranego działu albo wylosuj zestaw egzaminacyjny.")}
+    </section></div></div></div>`;
+}
+
+function searchable(x) {
+  return String(x).normalize("NFD").replace(/\p{Diacritic}/gu,"").replace(/ł/gi,"l").toLowerCase();
+}
+function bankMatches() {
+  const terms=searchable(filter.text).trim().split(/\s+/).filter(Boolean);
+  return qs.filter(q=>{
+    const r=record(q.id);
+    const lookup=searchable([q.prompt,q.topic,byMod[q.mod].name,q.ref].join(" "));
+    const statuses={"new":!r,"done":Boolean(r),"correct":r?.score===1,"wrong":r?.score===0,"partial":Boolean(r && r.score>0 && r.score<1),"marked":!!state.flags[q.id],"due":due(q.id),"favorite":!!state.favorites[q.id]};
+    return (!filter.mod||q.mod===filter.mod) && (!filter.topic||q.topic===filter.topic) &&
+      (!filter.kind||q.kind===filter.kind) && (!filter.level||String(q.level)===filter.level) &&
+      (!filter.status||statuses[filter.status]) && terms.every(t=>lookup.includes(t));
+  });
+}
+function topicOpts() {
+  return [["","Wszystkie tematy"],...[...new Set(qs.filter(q=>!filter.mod||q.mod===filter.mod).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,"pl")).map(t=>[t,t])];
+}
+function bankView() {
+  const statuses=[["","Wszystkie statusy"],["new","Nowe"],["done","Rozwiązane"],["correct","Poprawne"],["wrong","Błędne"],["partial","Częściowe"],["due","Do powtórki dziś"],["marked","Oznaczone jako trudne"],["favorite","Ulubione"]];
+  return heading("Baza pytań","Wybierz zakres albo otwórz pojedyncze pytanie. Szukaj po treści, temacie lub numerze strony materiału.")+
+    `<section class="panel"><form id="filters" class="form-grid" role="search">
+    <label class="field wide">Szukaj w pytaniach<input type="search" name="text" value="${escape(filter.text)}" placeholder="np. AmpC, VanB, ATU"></label>
+    ${select("mod","Dział",moduleOpts,filter.mod)}${select("topic","Temat",topicOpts(),filter.topic)}
+    ${select("kind","Rodzaj",kindOpts,filter.kind)}${select("level","Trudność",levelOpts,filter.level)}
+    ${select("status","Status",statuses,filter.status)}<div class="actions">${button("Wyczyść filtry","clear-filters","quiet small")}</div></form></section>
+    <section class="panel list-box" id="bank-list" aria-label="Wyniki wyszukiwania"></section>`;
+}
+function updateBank() {
+  const out=document.getElementById("bank-list");
+  if (!out) return;
+  const matches=bankMatches();
+  const maxPage=Math.max(0,Math.ceil(matches.length/pageSize)-1);
+  page=Math.min(maxPage,page);
+  const items=matches.slice(page*pageSize,(page+1)*pageSize);
+  out.innerHTML=`<div class="between"><div role="status" class="search-count">${matches.length} wyników${matches.length?` · strona ${page+1}/${maxPage+1}`:""}</div>${button("Ucz się z wyników","filtered","primary small",matches.length?"":"disabled")}</div>
+  ${items.map(q=>`<button type="button" class="list-item" data-action="study-id" data-id="${q.id}"><span><strong>${escape(q.prompt)}</strong><span class="list-tags">${escape(q.topic)} · ${kinds[q.kind]} · ${levels[q.level-1]}</span></span>${pill(status(q.id),record(q.id)?.score===1?"ok":record(q.id)?.score===0?"err":"")}</button>`).join("") || hint("Brak pytań dla tych filtrów.")}
+  ${maxPage? `<div class="navstrip">${button("Wstecz","bank-prev","quiet small",page?"":"disabled")}${button("Dalej","bank-next","quiet small",page<maxPage?"":"disabled")}</div>` : ""}`;
+}
+
+function startStudy(items,origin="bank",index=0,label="Tryb nauki") {
+  if (!items.length) return message("Brak pytań w tym zestawie.");
+  currentSession={ids:items.map(x=>typeof x==="string"?x:x.id),index,origin,label,drafts:{},attempts:{}};
+  navigate("question");
+}
+function reviewView() {
+  const marked=qs.filter(q=>state.flags[q.id]).length, wrong=mistakes().length, today=dueList().length;
+  return heading("Powtórki","Po pełnej poprawnej odpowiedzi odstęp rośnie do 1, 3, 7, 14 i 30 dni. Zadanie błędne lub częściowe wraca do kolejki na dziś.")+
+    `<div class="split"><section class="panel stack"><h2>Kolejki</h2>
+      <div class="activity between"><span>Zaplanowane na dziś <strong>(${today})</strong></span>${button("Rozpocznij","due","primary small",today?"":"disabled")}</div>
+      <div class="activity between"><span>Powtórz błędy <strong>(${wrong})</strong></span>${button("Rozpocznij","mistakes","quiet small",wrong?"":"disabled")}</div>
+      <div class="activity between"><span>Oznaczone jako trudne <strong>(${marked})</strong></span>${button("Rozpocznij","marked","quiet small",marked?"":"disabled")}</div>
+      <div class="activity between"><span>Losowe trudne i eksperckie</span>${button("10 pytań","hard","quiet small")}</div>
+      <p class="hint">W kolejce „Powtórz błędy” są też odpowiedzi częściowe. Pełna poprawna odpowiedź usuwa pytanie z tej kolejki.</p></section>
+    <section class="panel stack"><div class="between"><h2>Fiszki</h2><span class="counter">${flashItems().length?`${flashIndex+1} / ${flashItems().length}`:"0 / 0"}</span></div>
+    <label class="check"><input type="checkbox" name="flash-due" ${flashDueOnly?"checked":""}> Tylko fiszki do powtórki dziś</label>${flashView()}</section></div>`;
+}
+function flashItems() {return (flashDueOnly?dueList():qs).filter(q=>q.kind!=="num");}
+function flashView() {
+  const q=flashItems()[flashIndex];
+  if (!q) return hint("Brak fiszek w tym widoku.");
+  const answer=q.kind==="mc"?q.opts[q.key]+" · "+q.model:q.model;
+  return `<p class="flash-copy"><strong>${escape(q.prompt)}</strong></p>
+  ${flashShown?`<div class="feedback"><p>${escape(answer)}</p></div>`:""}
+  <div class="actions">${button(flashShown?"Zasłoń odpowiedź":"Pokaż odpowiedź","flash-toggle","primary small")}${button("Następna","flash-next","quiet small")}${button("Rozwiąż pytanie","flash-study","quiet small")}</div>`;
+}
+function answerFields(q,a,locked=false) {
+  const d=locked?" disabled":"";
+  if (q.kind==="mc") {
+    return `<fieldset><legend>Wybierz jedną odpowiedź</legend>
+      ${q.opts.map((value,i)=>{
+        const sel=String(i)===a.choice;
+        const extra=locked?(i===q.key?"correct":sel?"incorrect":""):"";
+        return `<label class="answer-option ${extra}"><input type="radio" name="choice" value="${i}"${sel?" checked":""}${d}>
+          <span class="letter">${"ABCDE"[i]}</span><span>${escape(value)}
+          ${locked&&i===q.key?'<strong class="source"> · Poprawna</strong>':locked&&sel?'<strong class="source"> · Twój wybór</strong>':""}</span></label>`;
+      }).join("")}</fieldset>`;
+  }
+  if (q.kind==="num") return `<div class="form-grid"><label class="field wide">Wynik liczbowy<input name="numeric" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 2,5" value="${escape(a.text)}" maxlength="100"${d}></label>
+  <label class="field">Jednostka<select name="unit"${d}>${choices(unitOptions(q).map(x=>[x,x]),a.unit)}</select></label></div>`;
+  return `<label class="field">${locked?"Twoja odpowiedź":"Zapisz odpowiedź opisową"}<textarea name="written" maxlength="12000" ${locked?"readonly":""} placeholder="Uzasadnij odpowiedź pełnymi zdaniami.">${escape(a.text)}</textarea></label>`;
+}
+
+function criteriaView(q,checks=[],locked=false) {
+  return `<fieldset class="criteria"><legend>Kryteria oceniania</legend>
+   ${q.criteria.map((line,i)=>`<label class="check"><input type="checkbox" name="criterion" value="${i}" ${checks[i]?"checked":""} ${locked?"disabled":""}> <span>${escape(line)}</span></label>`).join("")}</fieldset>`;
+}
+
+function relevant(q) {
+  const idsByModule={
+    A:["EUCAST","SIR","QC","MIC","RAST","BR"],
+    B:["BJ","IDSA","EMA","EUCAST"],
+    C:["MECH","KORLD","EUCAST"],
+    D:["VAN","CDC","EUCAST"],
+    E:["MECH","ABC","KORLD","EUCAST"],
+    F:["MECH","MCR"],
+    G:["SIR","WT","MDR","DTR","PERS","GR19","ECDC","JEV"]
+  };
+  return idsByModule[q.mod].map(id=>sourceById[id]);
+}
+function sourceLinks(list) {
+  return `<div class="source-links">${list.map(s=>`<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.name)}</a>`).join("")}</div>`;
+}
+
+function solution(q,attempt,editable=false) {
+  const score=attempt?.score;
+  const assessed=typeof score==="number";
+  const css=!assessed?"":score===1?"success":score>0?"partial":"wrong";
+  const label=!assessed?"Odpowiedź modelowa":!attempt.answered?"Pominięte":score===1?"Poprawna odpowiedź":score>0?`Częściowo poprawna · ${number(score)} pkt`:"Błędna odpowiedź";
+  let detail;
+  if (q.kind==="num") {
+    const places=q.tol===0.051?1:6;
+    detail=`<p><strong>Wynik ${number(q.val,places)} ${escape(q.unit)}</strong></p><ol class="simple-list">${q.steps.map(s=>`<li>${escape(s)}</li>`).join("")}</ol>`;
+  } else if (q.kind==="open") {
+    detail=`<p>${escape(q.model)}</p>${criteriaView(q,attempt?.checks,!editable)}
+      ${editable?hint("Zaznacz tylko kryteria spełnione w Twojej odpowiedzi. Każde ma taką samą wagę."):""}`;
+  } else {
+    detail=`<p><strong>${"ABCDE"[q.key]}. ${escape(q.opts[q.key])}</strong></p><p>${escape(q.model)}</p>`;
+  }
+  return `<section class="feedback ${css}" ${assessed?'aria-label="Wynik odpowiedzi"':""}><h3>${label}</h3>
+    ${detail}<p><strong>${q.kind==="num"?"Typowa pomyłka":"Pułapka"}</strong> · ${escape(q.trap)}</p>
+    <div class="source">Materiał · ${escape(q.ref)}</div>
+    <details><summary>Źródła do tego działu</summary>${sourceLinks(relevant(q))}</details>
+  </section>`;
+}
+function getStudyQuestion() {
+  return byId[currentSession.ids[currentSession.index]];
+}
+function learnPosition(delta) {
+  currentSession.index=Math.max(0,Math.min(currentSession.ids.length-1,currentSession.index+delta));
+  render(true);
+}
+function markButton(label,action,id,active) {
+  return button(label,action,active?"small":"quiet small",`data-id="${id}" aria-pressed="${active}"`);
+}
+function studyView() {
+  const session=currentSession;
+  if (!session) return heading("Tryb nauki");
+  const q=getStudyQuestion(), a=session.drafts[q.id]||defaultAnswer(q);
+  const attempt=session.attempts[q.id];
+  const pending=attempt?.pending;
+  const done=attempt && !pending;
+  const top=`<div class="question-top between">${button("← Wróć","study-back","quiet small")}<span class="counter">${escape(session.label)} · ${session.index+1}/${session.ids.length}</span></div>`;
+  return `<div class="question-shell">${top}<article class="card">
+   <div class="between"><div class="question-labels">${pill(q.topic)}${pill(levels[q.level-1],q.level>=3?"hard":"")}${pill(kinds[q.kind])}</div></div>
+   <h1 class="question-title">${escape(q.prompt)}</h1>
+   <form id="study-form">
+     ${answerFields(q,a,Boolean(attempt))}
+     ${!attempt&&q.kind==="num"?`<details class="note-details"><summary>Podpowiedź</summary><p>${escape(q.hint)}</p></details>`:""}
+     ${attempt?solution(q,attempt,pending):""}
+     <div class="actions" style="margin-top:13px">
+     ${done?button("Ponów pytanie","redo","quiet small"):`<button class="btn primary" type="submit">${pending?"Zapisz samoocenę":q.kind==="open"?"Porównaj z odpowiedzią":"Sprawdź"}</button>`}
+     ${markButton(state.flags[q.id]?"★ Trudne":"☆ Oznacz trudne","mark",q.id,Boolean(state.flags[q.id]))}
+     ${markButton(state.favorites[q.id]?"♥ W ulubionych":"♡ Dodaj do ulubionych","favorite",q.id,Boolean(state.favorites[q.id]))}</div>
+   </form>
+   <details class="note-details"><summary>Notatka do pytania</summary><label class="field">Twoja notatka
+    <textarea data-note="${q.id}" maxlength="12000" placeholder="Co chcesz zapamiętać?">${escape(state.notes[q.id])}</textarea></label></details>
+   </article>
+   <div class="navstrip">${button("← Poprzednie","study-prev","quiet",session.index>0?"":"disabled")}
+   <span class="counter">${status(q.id)}</span>
+   ${session.index+1<session.ids.length?button("Następne →","study-next","primary"):button("Zakończ sesję","study-end","primary")}</div></div>`;
+}
+
+function examCandidates() {
+  const s=examSelections;
+  return qs.filter(q=>(!s.mods.length||s.mods.includes(q.mod))&&(!s.kind||s.kind===q.kind)&&(!s.levels.length||s.levels.includes(String(q.level))));
+}
+function examSelection(form) {
+  const values=new FormData(form);
+  return {mods:values.getAll("mods"),levels:values.getAll("levels"),kind:values.get("kind"),count:values.get("count"),time:values.get("time")};
+}
+function examCheckboxes(name,label,options,selected) {
+  return `<fieldset class="exam-options"><legend>${label}</legend>
+    <div class="check-grid">${options.map(([id,text])=>`<label class="check"><input type="checkbox" name="${name}" value="${id}" ${selected.includes(String(id))?"checked":""}> <span>${escape(text)}</span></label>`).join("")}</div></fieldset>`;
+}
+function updateExamCount() {
+  const count=document.getElementById("exam-count");
+  if (count) count.textContent=`${examCandidates().length} dostępnych pytań dla tych ustawień.`;
+}
+function startExam(items,minutes) {
+  if (state.active) return message("Zakończ trwający egzamin przed rozpoczęciem następnego.");
+  const ids=items.map(q=>q.id);
+  if (!ids.length) return message("Brak pytań w wybranym zakresie.");
+  state.active={ids,answers:{},checks:{},index:0,deadline:minutes?Date.now()+minutes*60000:0,stage:"taking"};
+  save();
+  navigate("exam");
+}
+function examView() {
+  const e=state.active;
+  if (e?.stage==="grading") return gradingView(e);
+  if (e) return takingView(e);
+  return heading("Egzamin próbny","Wybierz dział, trudność i czas. Rozwiązania i punktację zobaczysz po oddaniu egzaminu.")+
+   `<div class="split"><section class="panel"><form id="exam-setup" class="stack">
+   ${examCheckboxes("mods","Działy",moduleOpts.slice(1),examSelections.mods)}
+   ${examCheckboxes("levels","Trudność",levelOpts.slice(1),examSelections.levels)}
+   <p class="hint">Pozostaw daną grupę bez zaznaczeń, aby uwzględnić wszystkie pozycje.</p>
+   <div class="form-grid">${select("kind","Rodzaj",kindOpts,examSelections.kind)}
+   <label class="field">Liczba pytań<input name="count" type="number" min="1" max="${qs.length}" value="${escape(examSelections.count)}" required></label>
+   <label class="field wide">Limit w minutach (0 = bez limitu)<input name="time" type="number" min="0" max="360" value="${escape(examSelections.time)}" required></label></div>
+   <p class="hint" id="exam-count" aria-live="polite"></p>
+   <div class="actions"><button type="submit" class="btn primary">Rozpocznij egzamin</button></div></form></section>
+   <section class="panel stack"><h2>Punktacja</h2><p>Za każde pytanie możesz zdobyć 1 punkt. Pytania opisowe oceniasz po oddaniu według jawnych kryteriów. Każde spełnione kryterium daje taką samą część punktu.</p><p class="hint">Możesz zmieniać odpowiedzi i skakać między pytaniami. Po upływie limitu aplikacja odda zapisane odpowiedzi.</p></section></div>
+   ${state.exams.length?`<section class="panel list-box"><div class="panel-head"><h2>Ostatnie egzaminy</h2></div>${examHistory(5)}</section>`:""}`;
+}
+function takingView(e) {
+  const q=byId[e.ids[e.index]], a=e.answers[q.id]||defaultAnswer(q);
+  const answered=e.ids.filter(id=>hasAnswer(byId[id],e.answers[id])).length;
+  return `<div class="between question-top"><div><h1 style="font-size:clamp(1.7rem,4vw,2.4rem)">Egzamin w toku</h1><p class="source"><span id="exam-answered">${answered}</span>/${e.ids.length} zapisanych odpowiedzi</p></div>
+    <span class="time" id="clock">${e.deadline?"":"Bez limitu"}</span></div>
+    <div class="exam-grid"><article class="card"><div class="question-labels">${pill(q.topic)}${pill(kinds[q.kind])}${pill(levels[q.level-1])}</div>
+    <h2 class="question-title">Pytanie ${e.index+1}. ${escape(q.prompt)}</h2>
+    <form id="exam-answer">${answerFields(q,a)}</form>
+    <div class="navstrip">${button("← Poprzednie","exam-prev","quiet",e.index?"":"disabled")}
+    ${button("Następne →","exam-next","primary",e.index+1<e.ids.length?"":"disabled")}</div></article>
+    <aside class="panel"><h3>Mapa pytań</h3><div class="map">
+    ${e.ids.map((id,i)=>`<button type="button" class="${hasAnswer(byId[id],e.answers[id])?"answered":""}" data-action="exam-jump" data-n="${i}" aria-label="Pytanie ${i+1}" ${i===e.index?'aria-current="step"':""}>${i+1}</button>`).join("")}
+    </div><div class="actions">${button("Oddaj egzamin","submit-exam","primary small")}${button("Wróć na pulpit","home","quiet small")}</div></aside></div>`;
+}
+function gradingView(e) {
+  const written=e.ids.filter(id=>byId[id].kind==="open" && hasAnswer(byId[id],e.answers[id]));
+  return heading("Samoocena odpowiedzi opisowych","Egzamin został oddany. Zaznacz spełnione kryteria, aby wliczyć zadania opisowe do wyniku.")+
+    `<div class="stack">${written.map(id=>{
+      const q=byId[id];
+      return `<article class="panel" data-grade="${q.id}"><h2 class="question-title">${escape(q.prompt)}</h2>${answerFields(q,e.answers[id],true)}
+      ${solution(q,{checks:e.checks[id]||[]},true)}</article>`;
+    }).join("")}<div class="actions">${button("Zapisz wynik egzaminu","finish-exam","primary")}</div></div>`;
+}
+function closeTaking() {
+  const e=state.active;
+  if (!e || e.stage!=="taking") return;
+  if (e.ids.some(id=>byId[id].kind==="open" && hasAnswer(byId[id],e.answers[id]))) {
+    e.stage="grading";
+    save();
+    if (section==="exam") render(true);
+    else message("Egzamin został oddany. Samoocena czeka w sekcji Egzamin.");
+  } else finishExam();
+}
+function finishExam() {
+  const e=state.active;
+  if (!e) return;
+  const now=Date.now(), results={};
+  for (const id of e.ids) {
+    const q=byId[id], a=e.answers[id]||defaultAnswer(q);
+    const answered=hasAnswer(q,a), checks=e.checks[id]||[];
+    const score=!answered ? 0 : q.kind==="open" ? checks.filter(Boolean).length/q.criteria.length : autoScore(q,a);
+    results[id]={a,score,answered,checks};
+    if (answered) addAttempt(q,score,now);
+  }
+  const points=Object.values(results).reduce((a,r)=>a+r.score,0);
+  const id=String(now)+"-"+Math.random().toString(36).slice(2,8);
+  state.exams.push({id,at:now,points,results,ids:e.ids});
+  state.exams=state.exams.slice(-100);
+  state.active=null;
+  save();
+  resultId=id;
+  if (section==="exam") navigate("result");
+  else message("Egzamin zakończony. Wynik znajdziesz w sekcji Egzamin.");
+}
+function displayClock() {
+  const e=state.active, el=document.getElementById("clock");
+  if (!e||!e.deadline||e.stage!=="taking") return;
+  const left=Math.max(0,Math.ceil((e.deadline-Date.now())/1000));
+  if (el) el.textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;
+  if (!left) {
+    if (section==="exam" && dialog.open) dialog.close("cancel");
+    closeTaking();
+  }
+}
+function jumpExam(position) {
+  const e=state.active;
+  if (!e || e.stage!=="taking") return;
+  e.index=Math.max(0,Math.min(e.ids.length-1,position));
+  save();
+  render(true);
+}
+function examHistory(limit=100) {
+  return [...state.exams].reverse().slice(0,limit).map(e=>`<button type="button" class="list-item" data-action="result" data-id="${escape(e.id)}"><span>
+    <strong>${escape(date(e.at))}</strong><span class="list-tags">${number(e.points)} / ${e.ids.length} pkt</span></span>${pill(percent(e.points,e.ids.length)+"%")}</button>`).join("")||hint("Po zakończeniu egzaminu pojawi się tu jego wynik.");
+}
+function resultView() {
+  const e=state.exams.find(x=>x.id===resultId);
+  if (!e) return heading("Wynik egzaminu")+button("Wróć do egzaminów","exam","primary");
+  const weak=e.ids.filter(id=>e.results[id].score<1);
+  const missing=e.ids.filter(id=>!e.results[id].answered).length;
+  return heading("Wynik egzaminu",date(e.at))+
+    `<section class="metrics" aria-label="Punktacja">${metric("Wynik",percent(e.points,e.ids.length)+"%",number(e.points)+" / "+e.ids.length+" pkt")}
+    ${metric("Pełne odpowiedzi",e.ids.length-weak.length,"po 1 pkt")}${metric("Do poprawy",weak.length-missing,"błędne i częściowe")}${metric("Pominięte",missing,"0 pkt w egzaminie")}</section>
+    <div class="actions" style="margin-bottom:14px">${button("Powtórz błędy z egzaminu","retry-exam","primary",weak.length?"":"disabled")}${button("Nowy egzamin","exam")}</div>
+    <section class="stack">${e.ids.map((id,i)=>{
+      const q=byId[id], r=e.results[id]; const klass=!r.answered?"":r.score===1?"ok":r.score>0?"hard":"err";
+      return `<details class="panel"><summary>${i+1}. ${escape(q.prompt)} ${pill(!r.answered?"Pominięte":number(r.score)+" pkt",klass)}</summary>
+      <div style="margin-top:10px">${r.answered?answerFields(q,r.a,true):hint("W egzaminie nie zapisano odpowiedzi na to pytanie.")}${solution(q,r)}</div></details>`;
+    }).join("")}</section>`;
+}
+function lessonsView() {
+  const anchors=`<div class="actions" style="margin-top:11px">${lessons.map(m=>button(m.name,"jump-lesson","quiet small",`data-id="${m.id}"`)).join("")}</div>`;
+  const content=lessons.map(m=>`<details class="panel lesson-card" id="lesson-${m.id}" ${lessonOpen===m.id?"open":""}>
+    <summary>${escape(m.name)}</summary><div class="intro"><strong>${escape(m.sub)}</strong><p>${escape(m.intro)}</p></div>
+    <div class="lesson-body">${m.sections.map(s=>`<section><h3>${escape(s.title)}</h3><p>${escape(s.text)}</p></section>`).join("")}</div>
+    <div class="between" style="margin-top:12px"><span class="source">${escape(m.ref)}</span>${button("Ucz się z tego działu","filter-module","primary small",`data-id="${m.id}"`)}</div></details>`).join("");
+  return heading("Materiały do nauki","Siedem działów obejmuje oba PDF-y. Odsyłacze wskazują fizyczne strony plików, licząc od pierwszej strony.")+
+    `<div class="stack"><section class="panel"><h2>Spis działów</h2>${anchors}</section>${content}
+    <div class="split"><section class="panel stack"><div><h2>Symulator antybiogramu</h2><p class="hint">Przykładowe progi dydaktyczne. Zmień pomiar i sprawdź wpływ ATU.</p></div>
+      <form id="sim-form" class="form-grid">${select("sim-mode","Metoda",[["mic","MIC (mg/l)"],["zone","Strefa (mm)"]],sim.mode,"wide")}
+      <label class="field">Pomiar<input name="sim-value" inputmode="decimal" value="${escape(sim.value)}"></label></form>
+      <div id="sim-out" class="feedback" aria-live="polite">${simOutput()}</div></section>
+    <section class="panel stack"><div><h2>Odczyt D-testu</h2><p class="hint">Schemat strefy klindamycyny. E – erytromycyna, CC – klindamycyna.</p></div>
+      ${select("d-test","Wariant",[["pos","Strefa spłaszczona"],["neg","Strefa symetryczna"]],sim.dtest)}
+      <div id="d-test-output">${dtestOutput()}</div></section></div>
+    ${quickReference()}</div>`;
+}
+function quickReference() {
+  const formulas=[
+    ["MIC","Najniższe stężenie hamujące widoczny wzrost", "1 mg/l = 1 µg/ml"],
+    ["fT > MIC","Czas wolnego stężenia powyżej MIC ÷ długość okresu × 100%","β-laktamy"],
+    ["Cmax/MIC","Szczyt stężenia ÷ MIC, obie wartości w tej samej jednostce","Aminoglikozydy"],
+    ["AUC₀–₂₄/MIC","Pole pod krzywą w 24 h ÷ MIC. Iloraz ma wymiar czasu","Wankomycyna"],
+    ["Zmiana względna","(wartość końcowa − początkowa) ÷ początkowa × 100%","Porównania zapadalności"]
+  ];
+  const traps=[
+    "Sprawdź, czy nierówność jest ostra. Przy R > 4 wynik 4 mg/l jest jeszcze poza R.",
+    "Przed nadaniem S, I lub R przeczytaj ATU, przypis gatunkowy i wskazanie.",
+    "Przy dodatnim D-teście porównaj stronę spłaszczenia strefy z położeniem krążka erytromycyny.",
+    "Odróżnij bezpośrednią inaktywację leku od zmiany jego celu. Erm i Mcr modyfikują struktury bakterii.",
+    "Rozpoznaj, co wykrywa test. Fenotyp przesiewowy, hydroliza, antygen oraz DNA dostarczają różnych informacji.",
+    "Sprawdź kompletność panelu przed przypisaniem PDR. Kategorii nabytej niewrażliwości nie zastępuje liczba pojedynczych leków."
+  ];
+  return `<div class="split"><section class="panel"><div class="panel-head"><h2>Wzory i jednostki</h2></div>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Miara</th><th scope="col">Odczyt lub wzór</th><th scope="col">Kontekst</th></tr></thead><tbody>
+    ${formulas.map(([k,a,b])=>`<tr><th scope="row">${escape(k)}</th><td>${escape(a)}</td><td>${escape(b)}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="panel"><div class="panel-head"><h2>Pułapki egzaminacyjne</h2></div>
+    <ul class="simple-list">${traps.map(t=>`<li>${escape(t)}</li>`).join("")}</ul></section></div>`;
+}
+function simOutput() {
+  const mic=sim.mode==="mic", x=decimal(sim.value);
+  const info=mic?"S ≤ 1 mg/l · R > 4 mg/l · ATU = 4 mg/l":"S ≥ 22 mm · R < 17 mm · ATU = 17–18 mm";
+  if (x===null||x<=0||(!mic&&!Number.isInteger(x))) return `<p>${info}</p><p>Wpisz poprawny dodatni pomiar${mic?".":" w pełnych milimetrach."}</p>`;
+  const atu=mic?x===4:x>=17&&x<=18;
+  const cat=atu?"ATU":(mic?x<=1:x>=22)?"S":(mic?x>4:x<17)?"R":"I";
+  const meanings={S:"Wrażliwy przy standardowej ekspozycji.",I:"Wrażliwy przy zwiększonej ekspozycji.",R:"Wysokie prawdopodobieństwo niepowodzenia mimo zwiększonej ekspozycji.",ATU:"Obszar niepewności technicznej. Wymaga postępowania zgodnie z instrukcją dla danej pary."};
+  return `<p>${info}</p><p><strong>${cat}</strong> · ${meanings[cat]}</p>`;
+}
+function dtestOutput() {
+  const positive=sim.dtest==="pos";
+  return `<div class="sim-plate" role="img" aria-label="${positive?"Strefa wokół CC spłaszczona od strony E":"Symetryczna strefa wokół CC"}">
+  <i class="sim-zone ${positive?"induced":""}"></i><span class="sim-disc">E</span><span class="sim-disc cc">CC</span></div>
+  <p>${positive?"Dodatni D-test. Spłaszczenie od strony E jest zgodne z indukowaną opornością na klindamycynę.":"Ujemny D-test. W zestawie E R i CC S profil może być zgodny z M/MSB. Sam schemat nie identyfikuje mechanizmu molekularnego."}</p>`;
+}
+function statsTable(rows) {
+  return `<div class="table-wrap"><table><thead><tr><th scope="col">Zakres</th><th scope="col">Opanowane</th>
+    <th scope="col">Próby</th><th scope="col">Pełna skuteczność</th></tr></thead><tbody>
+    ${rows.map(([name,items])=>{const s=summarize(items);return `<tr><th scope="row">${escape(name)}</th>
+    <td>${s.correct}/${s.count}</td><td>${s.attempts}</td><td>${s.attempts?percent(s.full,s.attempts)+"%":"—"}</td></tr>`;}).join("")}
+    </tbody></table></div>`;
+}
+function statsView() {
+  const s=summarize(), daily=[];
+  const now=new Date();
+  for (let i=6;i>=0;i--) {
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+    const v=state.daily[dayKey(d)];
+    daily.push({label:d.toLocaleDateString("pl-PL",{weekday:"short"}).replace(".",""),value:v?.n?percent(v.points,v.n):null});
+  }
+  return heading("Statystyki","Opanowanie liczy pytania z ostatnią pełną poprawną odpowiedzią. Pełna skuteczność liczy wszystkie próby zakończone wynikiem 1 pkt.")+
+  `<section class="metrics" aria-label="Statystyki ogólne">${metric("Pełna skuteczność",s.attempts?percent(s.full,s.attempts)+"%":"—",s.full+" pełnych odpowiedzi")}
+  ${metric("Próby",s.attempts,`${s.totalPartial} częściowe`)}${metric("Opanowanie",percent(s.correct,s.count)+"%",`${s.correct}/${s.count} pytań`)}
+  ${metric("Egzaminy",state.exams.length,state.exams.length?`Ostatni wynik ${percent(state.exams.at(-1).points,state.exams.at(-1).ids.length)}%`:"Brak prób egzaminacyjnych")}</section>
+  <div class="stack"><div class="split"><section class="panel"><div class="panel-head"><h2>Według działów</h2></div>
+  ${statsTable(lessons.map(m=>[m.name,qs.filter(q=>q.mod===m.id)]))}</section>
+  <section class="panel"><div class="panel-head"><h2>Ostatnie 7 dni</h2></div><p class="hint">Średni procent punktów z prób. Kreska oznacza dzień bez prób.</p>
+  <div class="spark" role="img" aria-label="${escape(daily.map(x=>x.label+" "+(x.value===null?"brak prób":x.value+"%")).join(", "))}">
+  ${daily.map(x=>`<div aria-hidden="true"><span>${x.value===null?"—":x.value+"%"}</span><b style="height:${x.value===null?0:x.value*.67+2}px"></b><span>${escape(x.label)}</span></div>`).join("")}</div>
+  </section></div>
+  <div class="split"><section class="panel"><div class="panel-head"><h2>Według trudności</h2></div>
+  ${statsTable(levels.map((l,i)=>[l,qs.filter(q=>q.level===i+1)]))}</section>
+  <section class="panel"><div class="panel-head"><h2>Egzaminy próbne</h2></div>${examHistory(8)}</section></div>
+  <section class="panel"><div class="panel-head"><h2>Według tematów</h2></div>
+  ${statsTable([...new Set(qs.map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,"pl")).map(t=>[t,qs.filter(q=>q.topic===t)]))}</section></div>`;
+}
+function notesView() {
+  const noteIds=qs.filter(q=>state.notes[q.id]);
+  const favorites=qs.filter(q=>state.favorites[q.id]);
+  const entries=list=>list.map(q=>`<button type="button" class="list-item" data-action="single-study" data-id="${q.id}"><span><strong>${escape(q.prompt)}</strong><span class="list-tags">${escape(state.notes[q.id]?.slice(0,125)||q.topic)}</span></span><span aria-hidden="true">→</span></button>`).join("");
+  return heading("Notatki i ulubione","Notatki zapisują się podczas pisania. Do pytania możesz dodać notatkę w trybie nauki.")+
+  `<div class="stack"><section class="panel"><label class="field">Notatnik ogólny<textarea data-note="general" maxlength="12000" placeholder="Własne skróty, zależności albo plan powtórek…">${escape(state.notes.general)}</textarea></label></section>
+  <div class="split"><section class="panel"><div class="panel-head"><h2>Notatki do pytań</h2></div>${entries(noteIds)||hint("Brak zapisanych notatek do pytań.")}</section>
+  <section class="panel"><div class="panel-head"><h2>Ulubione pytania</h2></div>${entries(favorites)||hint("Dodaj pytanie do ulubionych podczas nauki.")}</section></div></div>`;
+}
+function sourcesView() {
+  return heading("Źródła i korekty","Zakres oparto na dwóch załącznikach. W pytaniach i materiałach podano fizyczne strony PDF, co ma znaczenie zwłaszcza dla wykładu z nieciągłą numeracją slajdów.")+
+  `<div class="stack"><section class="panel"><h2>Materiały kursu</h2>
+  <ul class="simple-list"><li><strong>Ć</strong> · Lekowrażliwość – ćwiczenia, 30 stron.</li><li><strong>W</strong> · Mechanizmy oporności – wykład, 58 stron.</li></ul>
+  <p class="hint">Kryteria kliniczne odniesiono do EUCAST v16.1 obowiązującej w drugiej połowie 2026 r. Przykładowe dane liczbowe do obliczeń mają charakter dydaktyczny. Wzory przeliczania jednostek i pola trapezu dodano jako pomoc obliczeniową.</p></section>
+  <section class="panel"><div class="panel-head"><h2>Rozbieżności i doprecyzowania</h2></div>
+  ${corrections.map(c=>`<div class="activity"><div class="between"><strong>${escape(c.name)}</strong>${pill(c.ref)}</div>
+  <p>${escape(c.text)}</p>${sourceLinks(c.sources.map(id=>sourceById[id]))}</div>`).join("")}</section>
+  <section class="panel"><div class="panel-head"><h2>Publikacje i standardy</h2></div>
+   <ul class="simple-list">${sources.map(s=>`<li><a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.name)}</a></li>`).join("")}</ul></section></div>`;
+}
+function dataView() {
+  return heading("Zapis danych","Pytania i materiały znajdują się w pliku HTML. Postępy są przypisane do przeglądarki i jej lokalnego zapisu.")+
+  `<div class="split"><section class="panel stack"><h2>Kopia postępów</h2>
+   <p>Eksport obejmuje statystyki, egzaminy, notatki i oznaczenia. Przed przeniesieniem pliku do innego folderu lub otwarciem w innej przeglądarce pobierz kopię.</p>
+   <div class="actions">${button("Eksportuj JSON","export","primary")}${button("Importuj JSON","import")}</div>
+   ${hint(persistence&&!unreadableStorage?"Zapis lokalny jest włączony.":"Możesz wyeksportować stan bieżącej sesji.")}</section>
+  <section class="panel stack"><h2>Reset statystyk</h2>
+   <p>Wyzerowanie usuwa próby, wyniki, terminy powtórek i trwający egzamin. Notatki, ulubione i oznaczenia trudności pozostają dostępne.</p>
+   <div class="actions">${button("Wyzeruj statystyki","reset","danger")}</div></section></div>`;
+}
+function exportState() {
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=`MedStudy-postepy-${dayKey()}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  message("Pobrano kopię postępów w formacie JSON.");
+}
+inputFile.addEventListener("change",async ()=>{
+  const file=inputFile.files[0];
+  inputFile.value="";
+  if (!file) return;
+  let next;
+  try {
+    if (file.size>64*1024*1024) throw Error("Plik przekracza 64 MB.");
+    next=normal(JSON.parse(await file.text()));
+  } catch {
+    return message("Import się nie powiódł. Wybierz prawidłową kopię JSON tej platformy.");
+  }
+  confirmAction("Wczytać postępy z kopii?","Import zastąpi aktualny zapis. Bieżące postępy możesz wcześniej zabezpieczyć eksportem.",()=>{
+    state=next;
+    currentSession=null;
+    resultId="";
+    flashIndex=0;
+    flashShown=false;
+    unreadableStorage=false;
+    save();
+    navigate("data");
+    message("Wczytano postępy z kopii.");
+  });
+});
+
+function updateExamAnswered(e) {
+  const count=document.getElementById("exam-answered");
+  if (count) count.textContent=e.ids.filter(id=>hasAnswer(byId[id],e.answers[id])).length;
+  const q=byId[e.ids[e.index]];
+  document.querySelector(`.map button[data-n="${e.index}"]`)?.classList.toggle("answered",hasAnswer(q,e.answers[q.id]));
+}
+function collect(form,q) {
+  const d=new FormData(form);
+  if (q.kind==="mc") return {choice:String(d.get("choice")??"")};
+  if (q.kind==="num") return {text:safeText(d.get("numeric"),100),unit:String(d.get("unit")||q.unit)};
+  return {text:safeText(d.get("written"))};
+}
+
+document.addEventListener("input",event=>{
+  const el=event.target;
+  const form=el.form;
+  if (form?.id==="filters") {
+    filter[el.name]=el.value;
+    if (el.name==="mod") {
+      filter.topic="";
+      form.elements.topic.innerHTML=choices(topicOpts(),"");
+    }
+    page=0;
+    updateBank();
+  }
+  if (form?.id==="study-form" && currentSession && ["choice","numeric","unit","written"].includes(el.name)) {
+    const q=getStudyQuestion();
+    if (!currentSession.attempts[q.id]) currentSession.drafts[q.id]=collect(form,q);
+  }
+  if (form?.id==="exam-answer" && state.active) {
+    const e=state.active, q=byId[e.ids[e.index]];
+    e.answers[q.id]=collect(form,q);
+    save();
+    updateExamAnswered(e);
+  }
+  if (form?.id==="exam-setup") {
+    examSelections=examSelection(form);
+    updateExamCount();
+  }
+  const id=el.closest("[data-grade]")?.dataset.grade;
+  if (id && el.name==="criterion" && state.active?.stage==="grading") {
+    const checks=state.active.checks[id]||[];
+    checks[Number(el.value)]=el.checked;
+    state.active.checks[id]=checks;
+    save();
+  }
+  if (el.dataset.note) {
+    if (el.value.trim()) state.notes[el.dataset.note]=safeText(el.value);
+    else delete state.notes[el.dataset.note];
+    save();
+  }
+  if (form?.id==="sim-form") {
+    if (el.name==="sim-mode") {
+      sim.mode=el.value;
+      sim.value=el.value==="mic"?"2":"19";
+      form.elements["sim-value"].value=sim.value;
+    }
+    else sim.value=el.value;
+    document.getElementById("sim-out").innerHTML=simOutput();
+  }
+  if (el.name==="d-test") {
+    sim.dtest=el.value;
+    document.getElementById("d-test-output").innerHTML=dtestOutput();
+  }
+  if (el.name==="flash-due") {
+    flashDueOnly=el.checked;
+    flashIndex=0;
+    flashShown=false;
+    render();
+    main.querySelector("[name=flash-due]")?.focus({preventScroll:true});
+  }
+});
+function resultFocus() {
+  const t=main.querySelector(".feedback h3");
+  if (t) {
+    t.tabIndex=-1;
+    t.focus();
+  }
+}
+document.addEventListener("submit",event=>{
+  const form=event.target;
+  if (!["study-form","filters","exam-setup","exam-answer","sim-form"].includes(form.id)) return;
+  event.preventDefault();
+  if (form.id==="study-form") {
+    const q=getStudyQuestion(), prev=currentSession.attempts[q.id];
+    if (prev?.pending) {
+      const set=new Set(new FormData(form).getAll("criterion").map(Number));
+      const checks=q.criteria.map((_,i)=>set.has(i));
+      const score=checks.filter(Boolean).length/checks.length;
+      currentSession.attempts[q.id]={answered:true,score,checks};
+      addAttempt(q,score);
+      save();
+    } else if (!prev) {
+      const a=collect(form,q);
+      if (!hasAnswer(q,a)) {
+        const errors={mc:"Wybierz jedną odpowiedź.",num:"Wpisz liczbę, używając przecinka albo kropki.",open:"Wpisz swoją odpowiedź przed odsłonięciem modelu."};
+        message(errors[q.kind]);
+        form.querySelector("input,textarea")?.focus();
+        return;
+      }
+      currentSession.drafts[q.id]=a;
+      if (q.kind==="open") currentSession.attempts[q.id]={pending:true};
+      else {
+        const score=autoScore(q,a);
+        currentSession.attempts[q.id]={answered:true,score};
+        addAttempt(q,score);
+        save();
+      }
+    }
+    render();
+    resultFocus();
+  }
+  if (form.id==="exam-setup") {
+    examSelections=examSelection(form);
+    const items=examCandidates(), n=Number(examSelections.count), t=Number(examSelections.time);
+    if (!items.length) return message("Brak pytań w wybranym zakresie. Zmień ustawienia egzaminu.");
+    if (!Number.isInteger(n)||n<1||n>items.length) return message(`Wybierz liczbę pytań od 1 do ${items.length} lub poszerz filtry.`);
+    startExam(shuffled(items).slice(0,n),t);
+  }
+});
+
+const simpleNav=new Set(["home","lessons","review","exam","data"]);
+document.addEventListener("click",event=>{
+  const el=event.target.closest("[data-action],[data-nav]");
+  if (!el || el.disabled) return;
+  const navKey=el.dataset.nav;
+  if (navKey && Object.hasOwn(sectionNames,navKey)) return navigate(navKey);
+  const act=el.dataset.action, id=el.dataset.id;
+  if (simpleNav.has(act)) return navigate(act);
+  switch (act) {
+    case "theme":
+      state.theme=state.theme==="dark"?"light":"dark";
+      applyTheme(); save(); break;
+    case "resume": {
+      if (currentSession) return navigate("question");
+      const items=state.last?qs.filter(q=>q.mod===byId[state.last.id].mod):qs;
+      const i=state.last?items.findIndex(q=>q.id===state.last.id):0;
+      const next=items.findIndex((q,index)=>index>i&&!record(q.id));
+      startStudy(items,"bank",Math.max(0,next<0?i:next)); break;
+    }
+    case "clear-filters":
+      filter=blanks();page=0;render();
+      main.querySelector("input[type=search]")?.focus();break;
+    case "filter-module":
+      filter={...blanks(),mod:id};page=0;navigate("bank");break;
+    case "bank-prev":
+    case "bank-next":
+      page+=act==="bank-prev"?-1:1;
+      updateBank();
+      main.querySelector(".list-item")?.focus();
+      break;
+    case "filtered": startStudy(bankMatches());break;
+    case "study-id": {
+      const items=bankMatches();
+      const start=items.findIndex(q=>q.id===id);
+      if (start>=0) startStudy(items,"bank",start);
+      break;
+    }
+    case "single-study": startStudy([id],"notes");break;
+    case "study-prev": learnPosition(-1);break;
+    case "study-next": learnPosition(1);break;
+    case "study-back": navigate(currentSession.origin);break;
+    case "study-end": {
+      const origin=currentSession.origin;
+      currentSession=null;
+      navigate(origin);
+      break;
+    }
+    case "redo": {
+      const q=getStudyQuestion();
+      delete currentSession.attempts[q.id]; delete currentSession.drafts[q.id];
+      render();
+      main.querySelector("#study-form input,#study-form textarea")?.focus();
+      break;
+    }
+    case "mark":
+    case "favorite": {
+      const map=act==="mark"?state.flags:state.favorites;
+      const active=!map[id];
+      if (active) map[id]=true;
+      else delete map[id];
+      el.setAttribute("aria-pressed",String(active));
+      el.textContent=act==="mark"?(active?"★ Trudne":"☆ Oznacz trudne"):(active?"♥ W ulubionych":"♡ Dodaj do ulubionych");
+      el.classList.toggle("quiet",!active);
+      save();break;
+    }
+    case "due": startStudy(dueList(),"review",0,"Powtórki na dziś");break;
+    case "marked": startStudy(prioritized(qs.filter(q=>state.flags[q.id])),"review",0,"Pytania trudne");break;
+    case "mistakes": startStudy(prioritized(mistakes()),"review",0,"Powtórz błędy");break;
+    case "hard": startStudy(shuffled(qs.filter(q=>q.level>=3)).slice(0,10),"review",0,"Trudne i eksperckie");break;
+    case "flash-next":
+    case "flash-toggle":
+      if (act==="flash-next") {flashIndex=(flashIndex+1)%flashItems().length;flashShown=false;}
+      else flashShown=!flashShown;
+      render();
+      main.querySelector(`[data-action="${act}"]`)?.focus({preventScroll:true});
+      break;
+    case "flash-study": startStudy([flashItems()[flashIndex]],"review",0,"Fiszki");break;
+    case "jump-lesson": {
+      lessonOpen=id;
+      const t=document.getElementById("lesson-"+id);
+      if (t) {t.open=true;t.querySelector("summary")?.focus({preventScroll:true});t.scrollIntoView({block:"start"});}
+      break;
+    }
+    case "exam-prev": jumpExam(state.active.index-1);break;
+    case "exam-next": jumpExam(state.active.index+1);break;
+    case "exam-jump": jumpExam(Number(el.dataset.n));break;
+    case "submit-exam": {
+      const e=state.active, skip=e.ids.filter(k=>!hasAnswer(byId[k],e.answers[k])).length;
+      confirmAction("Oddać egzamin?",skip?`${skip} pytań nie ma zapisanej odpowiedzi i otrzyma 0 pkt.`:"Wszystkie pytania mają zapisane odpowiedzi.",closeTaking);
+      break;
+    }
+    case "finish-exam": finishExam();break;
+    case "result": resultId=id;navigate("result");break;
+    case "retry-exam": {
+      const e=state.exams.find(x=>x.id===resultId);
+      startStudy(e.ids.filter(id=>e.results[id].score<1),"exam",0,"Błędy z egzaminu");break;
+    }
+    case "export": exportState();break;
+    case "import": inputFile.click();break;
+    case "reset":
+      confirmAction("Wyzerować statystyki?","Próby, egzaminy i harmonogram powtórek zostaną usunięte z bieżącego zapisu.",()=>{
+        state={...state,records:{},exams:[],daily:{},active:null,last:null};
+        currentSession=null;resultId="";unreadableStorage=false;save();render(true);
+        message("Statystyki zostały wyzerowane.");
+      });
+      break;
+  }
+});
+
+render();
+displayClock();
+setInterval(displayClock,1000);
+</script>
+</body>
+</html>

@@ -1,6 +1,36 @@
 /* Katalog modułów MED.STUDY – dopisz wpis przy dodawaniu nowego kursu. */
 window.MED_STUDY_CATALOG = [
   {
+    "id": "mikrobiologia-lekowrazliwosc-i-opornosc",
+    "subject": "Mikrobiologia",
+    "title": "Lekowrażliwość i oporność bakterii",
+    "category": "Kompetencje kliniczne",
+    "description": "Interpretacja antybiogramów według EUCAST, mechanizmy oporności i nadzór epidemiologiczny. Zawiera fiszki, symulacje oraz egzamin próbny.",
+    "path": "modules/mikrobiologia-lekowrazliwosc-i-opornosc/index.html",
+    "icon": "microbe",
+    "color": "plum",
+    "tags": [
+      "Antybiogram",
+      "EUCAST",
+      "MIC",
+      "Oporność bakterii"
+    ],
+    "counts": {
+      "lessons": 7,
+      "questions": 144,
+      "cards": 128,
+      "cases": 2
+    },
+    "added": "2026-12-11",
+    "updated": "2026-12-11",
+    "format": "Platforma · nauka i trening",
+    "edition": "platform",
+    "progress": {
+      "storageKey": "medstudy-amr-2026-v1",
+      "adapter": "records-v1"
+    }
+  },
+  {
     "id": "mikrobiologia-lekarska-wyklady",
     "subject": "Mikrobiologia",
     "title": "Mikrobiologia lekarska — wykłady",
