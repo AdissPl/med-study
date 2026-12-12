@@ -1,6 +1,36 @@
 /* Katalog modułów MED.STUDY – dopisz wpis przy dodawaniu nowego kursu. */
 window.MED_STUDY_CATALOG = [
   {
+    "id": "mikrobiologia-wirusologia-ogolna",
+    "subject": "Mikrobiologia",
+    "title": "Wirusologia ogólna",
+    "category": "Kompetencje kliniczne",
+    "description": "Budowa i klasyfikacja wirusów, cykl zakażenia, diagnostyka, leki, epidemiologia i profilaktyka. Zawiera atlas wiedzy, fiszki i egzamin próbny.",
+    "path": "modules/mikrobiologia-wirusologia-ogolna/index.html",
+    "icon": "microbe",
+    "color": "plum",
+    "tags": [
+      "Wirusologia",
+      "Diagnostyka",
+      "Epidemiologia",
+      "Profilaktyka"
+    ],
+    "counts": {
+      "lessons": 10,
+      "questions": 151,
+      "cards": 30,
+      "cases": 0
+    },
+    "added": "2026-12-12",
+    "updated": "2026-12-12",
+    "format": "Platforma · nauka i trening",
+    "edition": "platform",
+    "progress": {
+      "storageKey": "medstudy-wirusologia-2026-v1",
+      "adapter": "attempts"
+    }
+  },
+  {
     "id": "mikrobiologia-lekowrazliwosc-i-opornosc",
     "subject": "Mikrobiologia",
     "title": "Lekowrażliwość i oporność bakterii",

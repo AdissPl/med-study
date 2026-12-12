@@ -79,7 +79,12 @@ function progress(m){
  }else if(adapter==="answers"||adapter==="checked"){
   const field=adapter==="answers"?"answers":"checked", a=d?.[field]; if(object(a)){keys=Object.keys(a).filter(k=>adapter==="checked"?a[k]===true:object(a[k])&&typeof a[k].correct==="boolean"&&Object.hasOwn(a[k],"value"));done=keys.length;if(adapter==="answers")last=keys.reduce((v,k)=>Math.max(v,num(a[k]?.ts)),0)}
  }else if(["events","attempts","history"].includes(adapter)){
-  const a=d?.[adapter];if(Array.isArray(a)){done=new Set(a.filter(v=>object(v)&&(typeof v.id==="string"||typeof v.id==="number")).map(v=>String(v.id))).size;last=a.reduce((v,x)=>Math.max(v,num(x?.at??x?.time??x?.t)),0)}
+  const entries=d?.[adapter];
+  if(Array.isArray(entries)){
+   const attempts=entries.filter(entry=>object(entry)&&(typeof entry.id==="string"||typeof entry.id==="number"));
+   done=new Set(attempts.map(entry=>String(entry.id))).size;
+   last=entries.reduce((latest,entry)=>Math.max(latest,num(entry?.at??entry?.time??entry?.t??entry?.ts)),0);
+  }
  }else return none;
  done=Math.min(done,total);return {done,total,label,last,pct:total?Math.round(done/total*100):0,tracked:true,activity:done>0};
 }
